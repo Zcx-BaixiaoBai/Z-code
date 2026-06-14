@@ -1,0 +1,60 @@
+{
+  "results": [
+    [
+      "#46 <html lang> 跟随设置 (期望 en 或 zh-CN)",
+      true,
+      "lang='en'"
+    ],
+    [
+      "#47 ZCodeLogo 有 role/aria-label/<title>",
+      true,
+      "找到 1 个 zcode svg"
+    ],
+    [
+      "#40a CU=active 时 banner 出现",
+      true,
+      "banner=present"
+    ],
+    [
+      "#40b banner CSS pointer-events: none",
+      true,
+      "computed pointer-events='none'"
+    ],
+    [
+      "#44a /work 收到 assistant 回复",
+      true,
+      "len=170 head='I could not find a confident match in the knowledge base for: \"Onboard me to the codebase test 123\"\\n\\nTry a more specific'"
+    ],
+    [
+      "#44b work 回复非 composeAnswer mock",
+      true,
+      "looks_simulated=False text head='I could not find a confident match in the knowledge base for: \"Onboard me to the codebase test 123\"\\n\\nTry a more specific query, or ask an admin to add relevant documents.'"
+    ],
+    [
+      "#41 QA 答案含相关关键词",
+      false,
+      "找不到答案元素"
+    ],
+    [
+      "#29a Settings 有 default_kb input",
+      true,
+      "dk_input=found"
+    ],
+    [
+      "#45a admin 视图显示 user_count",
+      false,
+      "body[:200]='Z-code is using Computer Use\\nACTIVE\\n· terminal\\nZ-code\\nWORKSPACE\\nWork\\nQA\\nWorkspace\\nKB\\nADMIN\\nUsers\\nSettings\\nA\\nAdministrator\\nadmin\\nIdentities\\nCreate identity\\nCreate\\nadmin\\n1\\nSelect an identity to configur'"
+    ],
+    [
+      "#45b alice 视图不显示 user_count 列",
+      true,
+      "body[:300]='Z-code\\nWORKSPACE\\nWork\\nQA\\nWorkspace\\nKB\\nADMIN\\nUsers\\nSettings\\nA\\nAdministrator\\nadmin\\nIdentities\\nCreate identity\\nCreate\\nadmin\\n0\\nSelect an identity to configure resource permissions and account assignments.'"
+    ],
+    [
+      "#45c alice 只看到自己",
+      false,
+      "body 中包含 alice_4b9440"
+    ]
+  ],
+  "console_errors": []
+}

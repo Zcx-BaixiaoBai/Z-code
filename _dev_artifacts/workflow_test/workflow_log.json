@@ -1,0 +1,152 @@
+[
+  {
+    "category": "LOGIN",
+    "step": "form rendered",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "category": "LOGIN",
+    "step": "empty fields disable submit",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "category": "LOGIN",
+    "step": "bad credentials rejected",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "category": "LOGIN",
+    "step": "valid login -> /work",
+    "status": "PASS",
+    "detail": "URL=http://127.0.0.1:3000/work"
+  },
+  {
+    "category": "WORK",
+    "step": "Goal toggle aria-pressed",
+    "status": "PASS",
+    "detail": "true -> false"
+  },
+  {
+    "category": "WORK",
+    "step": "click Send",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "category": "WORK",
+    "step": "streaming response received",
+    "status": "WARN",
+    "detail": "len=679"
+  },
+  {
+    "category": "QA",
+    "step": "click Ask",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "category": "QA",
+    "step": "QA answer rendered",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "category": "KB",
+    "step": "refresh tree",
+    "status": "PASS",
+    "detail": "aria=Refresh knowledge base tree"
+  },
+  {
+    "category": "WORKSPACE",
+    "step": "switch Browser",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "category": "WORKSPACE",
+    "step": "switch Files",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "category": "WORKSPACE",
+    "step": "switch Code",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "category": "SETTINGS",
+    "step": "Save preferences",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "category": "SETTINGS",
+    "step": "switch Models & Skills",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "category": "SETTINGS",
+    "step": "switch Workspace",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "category": "SETTINGS",
+    "step": "switch Admin",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "category": "ADMIN",
+    "step": "refresh identities",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "category": "NAV",
+    "step": "sidebar QA -> /qa",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "category": "NAV",
+    "step": "sidebar KB -> /kb",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "category": "NAV",
+    "step": "sidebar Work -> /work",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "category": "NAV",
+    "step": "sidebar Workspace -> /workspace",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "category": "NAV",
+    "step": "sidebar Settings -> /settings",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "category": "NAV",
+    "step": "sidebar Users -> /admin/users",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "category": "WORK",
+    "step": "Escape closes Model dropdown",
+    "status": "PASS",
+    "detail": ""
+  }
+]

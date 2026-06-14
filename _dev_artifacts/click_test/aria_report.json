@@ -1,0 +1,407 @@
+{
+  "/work": {
+    "total_buttons": 13,
+    "with_aria_label": 11,
+    "icon_only_no_aria": 0,
+    "icon_only_title_only": 0,
+    "buttons": [
+      {
+        "text": "",
+        "aria_label": "Toggle sidebar",
+        "title": "",
+        "is_icon_only": true,
+        "aria_pressed": null
+      },
+      {
+        "text": "∞",
+        "aria_label": "Token status",
+        "title": "Token usage (click for details)",
+        "is_icon_only": false,
+        "aria_pressed": null
+      },
+      {
+        "text": "",
+        "aria_label": "Sign out",
+        "title": "Sign out",
+        "is_icon_only": true,
+        "aria_pressed": null
+      },
+      {
+        "text": "New conversation",
+        "aria_label": "",
+        "title": "New conversation",
+        "is_icon_only": false,
+        "aria_pressed": null
+      },
+      {
+        "text": "History0",
+        "aria_label": "",
+        "title": "History",
+        "is_icon_only": false,
+        "aria_pressed": null
+      },
+      {
+        "text": "Goal",
+        "aria_label": "Toggle Goal inclusion in this turn",
+        "title": "Send the current goal with this turn",
+        "is_icon_only": false,
+        "aria_pressed": "true"
+      },
+      {
+        "text": "Plan",
+        "aria_label": "Toggle Plan mode",
+        "title": "Agent auto-plans, you can adjust",
+        "is_icon_only": false,
+        "aria_pressed": "true"
+      },
+      {
+        "text": "Computer Use",
+        "aria_label": "Toggle Computer Use for this turn",
+        "title": "Include Computer Use for this turn",
+        "is_icon_only": false,
+        "aria_pressed": "false"
+      },
+      {
+        "text": "GPT-5.4",
+        "aria_label": "Model: GPT-5.4. Click to change model",
+        "title": "",
+        "is_icon_only": false,
+        "aria_pressed": null
+      },
+      {
+        "text": "Permissions1",
+        "aria_label": "Permissions (1 granted). Click to change",
+        "title": "",
+        "is_icon_only": false,
+        "aria_pressed": null
+      },
+      {
+        "text": "Reasoning: medium",
+        "aria_label": "Reasoning effort: medium. Click to change",
+        "title": "Reasoning effort (Codex CLI parity)",
+        "is_icon_only": false,
+        "aria_pressed": null
+      },
+      {
+        "text": "Sandbox: worktree",
+        "aria_label": "Sandbox mode: worktree. Click to change",
+        "title": "Sandbox mode (Codex CLI parity)",
+        "is_icon_only": false,
+        "aria_pressed": null
+      },
+      {
+        "text": "",
+        "aria_label": "Send",
+        "title": "Send",
+        "is_icon_only": true,
+        "aria_pressed": null
+      }
+    ]
+  },
+  "/qa": {
+    "total_buttons": 8,
+    "with_aria_label": 4,
+    "icon_only_no_aria": 0,
+    "icon_only_title_only": 0,
+    "buttons": [
+      {
+        "text": "",
+        "aria_label": "Toggle sidebar",
+        "title": "",
+        "is_icon_only": true,
+        "aria_pressed": null
+      },
+      {
+        "text": "∞",
+        "aria_label": "Token status",
+        "title": "Token usage (click for details)",
+        "is_icon_only": false,
+        "aria_pressed": null
+      },
+      {
+        "text": "",
+        "aria_label": "Sign out",
+        "title": "Sign out",
+        "is_icon_only": true,
+        "aria_pressed": null
+      },
+      {
+        "text": "",
+        "aria_label": "Ask",
+        "title": "Ask",
+        "is_icon_only": true,
+        "aria_pressed": null
+      },
+      {
+        "text": "What is the onboarding process for new e",
+        "aria_label": "",
+        "title": "",
+        "is_icon_only": false,
+        "aria_pressed": null
+      },
+      {
+        "text": "Summarize the design system guidelinesRe",
+        "aria_label": "",
+        "title": "",
+        "is_icon_only": false,
+        "aria_pressed": null
+      },
+      {
+        "text": "Find the deployment runbookRead-only",
+        "aria_label": "",
+        "title": "",
+        "is_icon_only": false,
+        "aria_pressed": null
+      },
+      {
+        "text": "List the API endpoints for the user serv",
+        "aria_label": "",
+        "title": "",
+        "is_icon_only": false,
+        "aria_pressed": null
+      }
+    ]
+  },
+  "/kb": {
+    "total_buttons": 5,
+    "with_aria_label": 5,
+    "icon_only_no_aria": 0,
+    "icon_only_title_only": 0,
+    "buttons": [
+      {
+        "text": "",
+        "aria_label": "Toggle sidebar",
+        "title": "",
+        "is_icon_only": true,
+        "aria_pressed": null
+      },
+      {
+        "text": "∞",
+        "aria_label": "Token status",
+        "title": "Token usage (click for details)",
+        "is_icon_only": false,
+        "aria_pressed": null
+      },
+      {
+        "text": "",
+        "aria_label": "Sign out",
+        "title": "Sign out",
+        "is_icon_only": true,
+        "aria_pressed": null
+      },
+      {
+        "text": "",
+        "aria_label": "New folder",
+        "title": "New folder",
+        "is_icon_only": true,
+        "aria_pressed": null
+      },
+      {
+        "text": "",
+        "aria_label": "Refresh knowledge base tree",
+        "title": "Refresh tree",
+        "is_icon_only": true,
+        "aria_pressed": null
+      }
+    ]
+  },
+  "/workspace": {
+    "total_buttons": 10,
+    "with_aria_label": 7,
+    "icon_only_no_aria": 0,
+    "icon_only_title_only": 0,
+    "buttons": [
+      {
+        "text": "",
+        "aria_label": "Toggle sidebar",
+        "title": "",
+        "is_icon_only": true,
+        "aria_pressed": null
+      },
+      {
+        "text": "∞",
+        "aria_label": "Token status",
+        "title": "Token usage (click for details)",
+        "is_icon_only": false,
+        "aria_pressed": null
+      },
+      {
+        "text": "",
+        "aria_label": "Sign out",
+        "title": "Sign out",
+        "is_icon_only": true,
+        "aria_pressed": null
+      },
+      {
+        "text": "Browser",
+        "aria_label": "",
+        "title": "",
+        "is_icon_only": false,
+        "aria_pressed": null
+      },
+      {
+        "text": "Files",
+        "aria_label": "",
+        "title": "",
+        "is_icon_only": false,
+        "aria_pressed": null
+      },
+      {
+        "text": "Code",
+        "aria_label": "",
+        "title": "",
+        "is_icon_only": false,
+        "aria_pressed": null
+      },
+      {
+        "text": "",
+        "aria_label": "Close panel",
+        "title": "Close",
+        "is_icon_only": true,
+        "aria_pressed": null
+      },
+      {
+        "text": "",
+        "aria_label": "Go to workspace root",
+        "title": "Home",
+        "is_icon_only": true,
+        "aria_pressed": null
+      },
+      {
+        "text": "",
+        "aria_label": "Refresh file list",
+        "title": "Refresh file list",
+        "is_icon_only": true,
+        "aria_pressed": null
+      },
+      {
+        "text": "README.md18 B",
+        "aria_label": "File README.md, 18 B",
+        "title": "",
+        "is_icon_only": false,
+        "aria_pressed": null
+      }
+    ]
+  },
+  "/settings": {
+    "total_buttons": 9,
+    "with_aria_label": 3,
+    "icon_only_no_aria": 0,
+    "icon_only_title_only": 0,
+    "buttons": [
+      {
+        "text": "",
+        "aria_label": "Toggle sidebar",
+        "title": "",
+        "is_icon_only": true,
+        "aria_pressed": null
+      },
+      {
+        "text": "∞",
+        "aria_label": "Token status",
+        "title": "Token usage (click for details)",
+        "is_icon_only": false,
+        "aria_pressed": null
+      },
+      {
+        "text": "",
+        "aria_label": "Sign out",
+        "title": "Sign out",
+        "is_icon_only": true,
+        "aria_pressed": null
+      },
+      {
+        "text": "Reload",
+        "aria_label": "",
+        "title": "Reload",
+        "is_icon_only": false,
+        "aria_pressed": null
+      },
+      {
+        "text": "General",
+        "aria_label": "",
+        "title": "",
+        "is_icon_only": false,
+        "aria_pressed": null
+      },
+      {
+        "text": "Models & Skills",
+        "aria_label": "",
+        "title": "",
+        "is_icon_only": false,
+        "aria_pressed": null
+      },
+      {
+        "text": "Workspace",
+        "aria_label": "",
+        "title": "",
+        "is_icon_only": false,
+        "aria_pressed": null
+      },
+      {
+        "text": "Admin",
+        "aria_label": "",
+        "title": "",
+        "is_icon_only": false,
+        "aria_pressed": null
+      },
+      {
+        "text": "Save preferences",
+        "aria_label": "",
+        "title": "",
+        "is_icon_only": false,
+        "aria_pressed": null
+      }
+    ]
+  },
+  "/admin/users": {
+    "total_buttons": 6,
+    "with_aria_label": 4,
+    "icon_only_no_aria": 0,
+    "icon_only_title_only": 0,
+    "buttons": [
+      {
+        "text": "",
+        "aria_label": "Toggle sidebar",
+        "title": "",
+        "is_icon_only": true,
+        "aria_pressed": null
+      },
+      {
+        "text": "∞",
+        "aria_label": "Token status",
+        "title": "Token usage (click for details)",
+        "is_icon_only": false,
+        "aria_pressed": null
+      },
+      {
+        "text": "",
+        "aria_label": "Sign out",
+        "title": "Sign out",
+        "is_icon_only": true,
+        "aria_pressed": null
+      },
+      {
+        "text": "",
+        "aria_label": "Refresh identities list",
+        "title": "Refresh identities",
+        "is_icon_only": true,
+        "aria_pressed": null
+      },
+      {
+        "text": "Create",
+        "aria_label": "",
+        "title": "",
+        "is_icon_only": false,
+        "aria_pressed": null
+      },
+      {
+        "text": "admin1",
+        "aria_label": "",
+        "title": "",
+        "is_icon_only": false,
+        "aria_pressed": null
+      }
+    ]
+  }
+}

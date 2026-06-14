@@ -1,0 +1,133 @@
+[
+  [
+    "D1_register_link",
+    true
+  ],
+  [
+    "D2_routes",
+    [
+      "/work",
+      "/qa",
+      "/workspace",
+      "/kb",
+      "/admin/users",
+      "/settings"
+    ]
+  ],
+  [
+    "D3_section_labels",
+    [
+      "MAIN",
+      "SETTINGS"
+    ]
+  ],
+  [
+    "D4_theme",
+    {
+      "htmlClass": "",
+      "bodyBg": "rgb(10, 10, 10)",
+      "colorScheme": "dark"
+    }
+  ],
+  [
+    "D5_cu_idle",
+    {
+      "present": false,
+      "text": "",
+      "expected": false
+    }
+  ],
+  [
+    "D5_cu_active",
+    {
+      "present": true,
+      "text": "Z-code is using Computer Use\nACTIVE\n· terminal",
+      "expected": true
+    }
+  ],
+  [
+    "D5_cu_blocked",
+    {
+      "present": true,
+      "text": "Z-code is blocked on Computer Use\nBLOCKED\n· terminal",
+      "expected": true
+    }
+  ],
+  [
+    "D5_cu_idle",
+    {
+      "present": false,
+      "text": "",
+      "expected": false
+    }
+  ],
+  [
+    "D6_workspace_body",
+    "Z-code\nMAIN\nWork\nQA\nWorkspace\nKB\nSETTINGS\nUsers\nSettings\nA\nAdministrator\nadmin\nWorkspace\nCockpit for Goal, Plan, and Computer Use (read-only here)\nComputer Use: idle\nBrowser\nFiles\nCode\n0%\nGoal\nv4 test goal\nauto\nPlan\n1\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  ],
+  [
+    "D7_kb_body",
+    "Z-code\nMAIN\nWork\nQA\nWorkspace\nKB\nSETTINGS\nUsers\nSettings\nA\nAdministrator\nadmin\nKnowledge Base\nv4KB\nUpload\nTitle\tType\tSize\tStatus\tSummary\nSelect a knowledge base node to view documents.\nSelect a document to manage indexing, keywords, and relations."
+  ],
+  [
+    "D8_settings_tabs",
+    [
+      "Reload",
+      "General",
+      "Models & Skills",
+      "Workspace",
+      "Admin",
+      "Save preferences"
+    ]
+  ],
+  [
+    "D9_lang_options",
+    [
+      "en",
+      "zh",
+      "dark",
+      "light"
+    ]
+  ],
+  [
+    "D10_admin_users_body",
+    "Z-code\nMAIN\nWork\nQA\nWorkspace\nKB\nSETTINGS\nUsers\nSettings\nA\nAdministrator\nadmin\nIdentities\nCreate identity\nCreate\nadmin\n1\nv4 id-test\n0\nSelect an identity to configure resource permissions and account assignments."
+  ],
+  [
+    "D11_401_redirect",
+    "http://127.0.0.1:3000/work"
+  ],
+  [
+    "D12_404_body",
+    "Z-code\n\nEnterprise knowledge workspace\n\nUsername\nPassword\nSign in\nNew here? Create an account"
+  ],
+  [
+    "D13_mobile_sidebar",
+    null
+  ],
+  [
+    "D14_history_drawer",
+    false
+  ],
+  [
+    "D15_logout_modal",
+    false
+  ],
+  [
+    "D15_modal_after_esc",
+    false
+  ],
+  [
+    "D17_console_errors",
+    [
+      "error: Access to fetch at 'http://localhost:8000/api/v1/qa/history' from origin 'http://127.0.0.1:3000' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+      "error: Failed to load resource: net::ERR_FAILED",
+      "error: Access to fetch at 'http://localhost:8000/api/v1/qa/history' from origin 'http://127.0.0.1:3000' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+      "error: Failed to load resource: net::ERR_FAILED"
+    ]
+  ],
+  [
+    "D18_suggestion_bubble",
+    "no-card"
+  ]
+]

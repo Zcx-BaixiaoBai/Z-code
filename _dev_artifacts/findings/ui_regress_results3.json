@@ -1,0 +1,12 @@
+[
+  [
+    "E1 API 触发 500 (NameError 暴露)",
+    true,
+    "code=500 body={\"detail\":\"name 'relevant_chunks' is not defined\"}"
+  ],
+  [
+    "E1 浏览器侧 QA 触发后端 500 → 错误信息对用户可见",
+    true,
+    "ans head='Failed to fetch'"
+  ]
+]

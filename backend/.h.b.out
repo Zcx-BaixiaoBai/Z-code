@@ -1,0 +1,181 @@
+INFO:     127.0.0.1:63669 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63670 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63671 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63672 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63673 - "POST /api/v1/auth/login HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:63674 - "GET /api/v1/auth/me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:63675 - "GET /api/v1/auth/me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:63676 - "POST /api/v1/auth/register HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:63677 - "POST /api/v1/auth/register HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:63678 - "POST /api/v1/auth/register HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:63679 - "POST /api/v1/auth/register HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:63680 - "POST /api/v1/auth/register HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63681 - "POST /api/v1/auth/register HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:63682 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63683 - "POST /api/v1/auth/register HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63684 - "POST /api/v1/auth/register HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63685 - "POST /api/v1/auth/register HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63686 - "POST /api/v1/auth/register HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63687 - "POST /api/v1/auth/register HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63688 - "POST /api/v1/auth/register HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63689 - "POST /api/v1/kb/ HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:63690 - "POST /api/v1/kb/some_fake/upload HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:63691 - "PUT /api/v1/settings/admin HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:63692 - "PUT /api/v1/settings/operator HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63693 - "GET /api/v1/auth/users HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63694 - "GET /api/v1/auth/users HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63695 - "GET /api/v1/auth/identities HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63696 - "GET /api/v1/auth/identities HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63697 - "POST /api/v1/auth/identities HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:63698 - "POST /api/v1/kb/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63699 - "POST /api/v1/kb/5d0f62f6-a15c-4820-8bd1-3af24b538362/upload HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63700 - "POST /api/v1/qa/ask HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63701 - "POST /api/v1/qa/history/e2dbe093-a0e1-4b38-b5b3-ce6c96a2670c/feedback HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:63702 - "PUT /api/v1/settings/operator HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63703 - "GET /api/v1/settings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63704 - "PUT /api/v1/settings/admin HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:63705 - "PUT /api/v1/settings/admin HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63706 - "PUT /api/v1/settings/admin HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:63707 - "GET /api/v1/workspace/files?path=. HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63708 - "GET /api/v1/workspace/files?path=../.. HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:63709 - "PUT /api/v1/workspace/computer-use HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63710 - "GET /api/v1/workspace/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63711 - "PUT /api/v1/workspace/computer-use HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63712 - "DELETE /api/v1/kb/5d0f62f6-a15c-4820-8bd1-3af24b538362 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63713 - "GET /api/v1/kb/5d0f62f6-a15c-4820-8bd1-3af24b538362/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63714 - "POST /api/v1/qa/ask HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:63715 - "POST /api/v1/qa/ask HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63716 - "PUT /api/v1/settings/admin HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:63717 - "PUT /api/v1/settings/admin HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:63718 - "PUT /api/v1/settings/admin HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:63719 - "PUT /api/v1/settings/admin HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:63720 - "PUT /api/v1/settings/admin HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:63721 - "POST /api/v1/auth/register HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63722 - "POST /api/v1/auth/register HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63723 - "POST /api/v1/auth/register HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63724 - "POST /api/v1/auth/register HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63725 - "POST /api/v1/auth/register HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63726 - "POST /api/v1/auth/register HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63727 - "POST /api/v1/auth/register HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:63728 - "PUT /api/v1/workspace/goal HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63729 - "GET /api/v1/workspace/status HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:63730 - "PUT /api/v1/workspace/plan HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63731 - "PUT /api/v1/workspace/plan HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63732 - "PUT /api/v1/workspace/plan HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63733 - "PUT /api/v1/workspace/computer-use HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63734 - "PUT /api/v1/workspace/computer-use HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63735 - "PUT /api/v1/workspace/computer-use HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63736 - "PUT /api/v1/workspace/computer-use HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63737 - "PUT /api/v1/settings/operator HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:63738 - "PUT /api/v1/settings/operator HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:63739 - "PUT /api/v1/settings/operator HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63740 - "PUT /api/v1/settings/operator HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63741 - "PUT /api/v1/settings/operator HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63742 - "POST /api/v1/kb/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63743 - "POST /api/v1/kb/b3b49be1-0131-4610-8cd0-a28f30d8b5db/upload HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63744 - "PUT /api/v1/kb/documents/82316b70-11a1-4014-a54f-e0655b6e977e/keywords HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:63745 - "PUT /api/v1/kb/documents/82316b70-11a1-4014-a54f-e0655b6e977e/keywords HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:63746 - "PUT /api/v1/kb/documents/82316b70-11a1-4014-a54f-e0655b6e977e/keywords HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63747 - "PUT /api/v1/kb/documents/82316b70-11a1-4014-a54f-e0655b6e977e/keywords HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:63748 - "PUT /api/v1/kb/documents/82316b70-11a1-4014-a54f-e0655b6e977e/keywords HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63749 - "POST /api/v1/kb/documents/82316b70-11a1-4014-a54f-e0655b6e977e/relations HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:63750 - "POST /api/v1/kb/documents/82316b70-11a1-4014-a54f-e0655b6e977e/relations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63751 - "POST /api/v1/kb/documents/82316b70-11a1-4014-a54f-e0655b6e977e/relations HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:63752 - "POST /api/v1/auth/register HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:63753 - "POST /api/v1/auth/register HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:63754 - "POST /api/v1/auth/register HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:63755 - "POST /api/v1/auth/register HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:63756 - "POST /api/v1/auth/register HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:63757 - "POST /api/v1/auth/register HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:63758 - "POST /api/v1/auth/register HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:63759 - "POST /api/v1/auth/register HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:63760 - "POST /api/v1/auth/register HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:63761 - "POST /api/v1/auth/register HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:63762 - "POST /api/v1/auth/register HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:63763 - "POST /api/v1/auth/register HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:63764 - "POST /api/v1/auth/login HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:63765 - "GET /api/v1/auth/me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:63766 - "GET /api/v1/workspace/files?path= HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:63767 - "GET /api/v1/workspace/files?path=. HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:63768 - "GET /api/v1/workspace/files?path=/ HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:63769 - "GET /api/v1/workspace/files?path=// HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:63770 - "GET /api/v1/workspace/files?path=.%5C..%5C.. HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:63771 - "GET /api/v1/workspace/files?path=C%3A/Windows HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:63772 - "GET /api/v1/workspace/files?path=%252e%252e HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:63773 - "POST /api/v1/qa/ask HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63774 - "POST /api/v1/qa/history/4ebc2922-5df7-47ce-84d6-4866d1109a38/feedback HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63775 - "POST /api/v1/qa/history/4ebc2922-5df7-47ce-84d6-4866d1109a38/feedback HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63776 - "POST /api/v1/qa/history/4ebc2922-5df7-47ce-84d6-4866d1109a38/feedback HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63777 - "POST /api/v1/qa/history/4ebc2922-5df7-47ce-84d6-4866d1109a38/feedback HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:63778 - "POST /api/v1/qa/history/4ebc2922-5df7-47ce-84d6-4866d1109a38/feedback HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:63779 - "PUT /api/v1/settings/admin HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63780 - "POST /api/v1/auth/identities HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63781 - "POST /api/v1/auth/identities/e27f5c6f-5879-4475-9267-d3b3922f0f3d/permissions HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:63782 - "POST /api/v1/auth/identities/e27f5c6f-5879-4475-9267-d3b3922f0f3d/permissions HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:63783 - "POST /api/v1/auth/identities/e27f5c6f-5879-4475-9267-d3b3922f0f3d/permissions HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:63800 - "OPTIONS /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63800 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63800 - "OPTIONS /api/v1/workspace/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63800 - "OPTIONS /api/v1/workspace/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63800 - "GET /api/v1/workspace/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63800 - "GET /api/v1/workspace/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63800 - "OPTIONS /api/v1/settings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63800 - "GET /api/v1/workspace/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63800 - "GET /api/v1/settings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63800 - "GET /api/v1/settings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63800 - "GET /api/v1/workspace/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63810 - "PUT /api/v1/workspace/computer-use HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63800 - "GET /api/v1/workspace/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63811 - "PUT /api/v1/workspace/computer-use HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63805 - "GET /api/v1/workspace/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63840 - "PUT /api/v1/workspace/computer-use HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63805 - "GET /api/v1/workspace/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63842 - "PUT /api/v1/workspace/computer-use HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63805 - "GET /api/v1/workspace/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63806 - "OPTIONS /api/v1/workspace/files?path=. HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63805 - "GET /api/v1/workspace/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63807 - "OPTIONS /api/v1/workspace/files?path=. HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63808 - "OPTIONS /api/v1/workspace/files?path=. HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63809 - "OPTIONS /api/v1/workspace/files?path=. HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63805 - "GET /api/v1/workspace/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63806 - "GET /api/v1/workspace/files?path=. HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63809 - "GET /api/v1/workspace/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63805 - "GET /api/v1/workspace/files?path=. HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63809 - "GET /api/v1/workspace/files?path=. HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63806 - "GET /api/v1/workspace/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63805 - "GET /api/v1/workspace/files?path=. HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63806 - "OPTIONS /api/v1/kb/tree HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63809 - "OPTIONS /api/v1/kb/tree HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63805 - "GET /api/v1/workspace/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63808 - "GET /api/v1/kb/tree HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63809 - "GET /api/v1/workspace/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63805 - "GET /api/v1/kb/tree HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63805 - "GET /api/v1/workspace/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63809 - "GET /api/v1/settings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63805 - "GET /api/v1/settings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63808 - "GET /api/v1/workspace/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63809 - "GET /api/v1/kb/tree HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63808 - "GET /api/v1/kb/tree HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63809 - "GET /api/v1/settings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63808 - "GET /api/v1/workspace/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63809 - "GET /api/v1/workspace/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63805 - "GET /api/v1/settings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63808 - "GET /api/v1/kb/tree HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63805 - "GET /api/v1/kb/tree HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63808 - "OPTIONS /api/v1/auth/identities HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63809 - "OPTIONS /api/v1/auth/users HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63805 - "GET /api/v1/workspace/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63806 - "OPTIONS /api/v1/auth/identities HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63861 - "OPTIONS /api/v1/auth/users HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63809 - "GET /api/v1/auth/users HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63808 - "GET /api/v1/auth/identities HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63805 - "GET /api/v1/workspace/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63809 - "GET /api/v1/auth/identities HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63861 - "GET /api/v1/auth/users HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63809 - "OPTIONS /api/v1/qa/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63861 - "GET /api/v1/workspace/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63805 - "GET /api/v1/kb/tree HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63809 - "GET /api/v1/workspace/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63806 - "GET /api/v1/kb/tree HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63808 - "GET /api/v1/qa/history HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:63808 - "GET /api/v1/qa/history HTTP/1.1" 500 Internal Server Error

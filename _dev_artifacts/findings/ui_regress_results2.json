@@ -1,0 +1,17 @@
+[
+  [
+    "#41 QA 答案含相关关键词 (E1 修复后)",
+    true,
+    "ans[:200]='I could not find a confident match in the knowledge base for: \"What is the engineering stack?\"\\n\\nTry a more specific query, or ask an admin to add relevant documents.\\nconfidence 0%'"
+  ],
+  [
+    "#45a admin 视图显示 user_count=1 (admin identity)",
+    true,
+    "admin_row=('1',)"
+  ],
+  [
+    "#45b alice 视图不泄露 admin identity 真实 user_count",
+    true,
+    "admin_row=('0',)"
+  ]
+]

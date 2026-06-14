@@ -1,0 +1,1018 @@
+[
+  {
+    "page": "login",
+    "idx": 1,
+    "tag": "A",
+    "text": "New here? Register an account",
+    "aria": "",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "login_01.png"
+  },
+  {
+    "page": "register",
+    "idx": 1,
+    "tag": "A",
+    "text": "Already have an account? Sign in",
+    "aria": "",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "register_01.png"
+  },
+  {
+    "page": "work",
+    "idx": 1,
+    "tag": "BUTTON",
+    "text": "",
+    "aria": "Toggle sidebar",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "work_01.png"
+  },
+  {
+    "page": "work",
+    "idx": 2,
+    "tag": "BUTTON",
+    "text": "∞",
+    "aria": "Token status",
+    "score": 10,
+    "issues": [],
+    "modal_opened": true,
+    "screenshot": "work_02.png"
+  },
+  {
+    "page": "work",
+    "idx": 3,
+    "tag": "BUTTON",
+    "text": "esc",
+    "aria": "Close status",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "work_03.png"
+  },
+  {
+    "page": "work",
+    "idx": 4,
+    "tag": "BUTTON",
+    "text": "New conversation",
+    "aria": "",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "work_04.png"
+  },
+  {
+    "page": "work",
+    "idx": 5,
+    "tag": "BUTTON",
+    "text": "Plan",
+    "aria": "Toggle Plan mode",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "work_05.png"
+  },
+  {
+    "page": "work",
+    "idx": 6,
+    "tag": "BUTTON",
+    "text": "Computer Use",
+    "aria": "Toggle Computer Use for this turn",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "work_06.png"
+  },
+  {
+    "page": "work",
+    "idx": 7,
+    "tag": "BUTTON",
+    "text": "Foo Model",
+    "aria": "Model: Foo Model. Click to change model",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "work_07.png"
+  },
+  {
+    "page": "work",
+    "idx": 8,
+    "tag": "BUTTON",
+    "text": "Foo Modeltest",
+    "aria": "",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "work_08.png"
+  },
+  {
+    "page": "work",
+    "idx": 9,
+    "tag": "BUTTON",
+    "text": "Reasoning: medium",
+    "aria": "Reasoning effort: medium. Click to change",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "work_09.png"
+  },
+  {
+    "page": "work",
+    "idx": 10,
+    "tag": "BUTTON",
+    "text": "Reasoning: lowFastest, cheapest. Good fo",
+    "aria": "",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "work_10.png"
+  },
+  {
+    "page": "work",
+    "idx": 11,
+    "tag": "BUTTON",
+    "text": "Test approval",
+    "aria": "Simulate a tool call that needs approval",
+    "score": 10,
+    "issues": [],
+    "modal_opened": true,
+    "screenshot": "work_11.png"
+  },
+  {
+    "page": "work",
+    "idx": 12,
+    "tag": "BUTTON",
+    "text": "Sandbox: read-onlyInspect + plan only. N",
+    "aria": "",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "work_12.png"
+  },
+  {
+    "page": "work",
+    "idx": 13,
+    "tag": "A",
+    "text": "",
+    "aria": "",
+    "score": 8,
+    "issues": [
+      "no_aria_no_text"
+    ],
+    "modal_opened": false,
+    "screenshot": "work_13.png"
+  },
+  {
+    "page": "work",
+    "idx": 14,
+    "tag": "A",
+    "text": "",
+    "aria": "",
+    "score": 8,
+    "issues": [
+      "no_aria_no_text"
+    ],
+    "modal_opened": false,
+    "screenshot": "work_14.png"
+  },
+  {
+    "page": "work",
+    "idx": 15,
+    "tag": "A",
+    "text": "Workspace",
+    "aria": "",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "work_15.png"
+  },
+  {
+    "page": "work",
+    "idx": 16,
+    "tag": "A",
+    "text": "KB",
+    "aria": "",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "work_16.png"
+  },
+  {
+    "page": "work",
+    "idx": 17,
+    "tag": "A",
+    "text": "Users",
+    "aria": "",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "work_17.png"
+  },
+  {
+    "page": "work",
+    "idx": 18,
+    "tag": "A",
+    "text": "Settings",
+    "aria": "",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "work_18.png"
+  },
+  {
+    "page": "qa",
+    "idx": 1,
+    "tag": "BUTTON",
+    "text": "",
+    "aria": "Toggle sidebar",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "qa_01.png"
+  },
+  {
+    "page": "qa",
+    "idx": 2,
+    "tag": "BUTTON",
+    "text": "∞",
+    "aria": "Token status",
+    "score": 10,
+    "issues": [],
+    "modal_opened": true,
+    "screenshot": "qa_02.png"
+  },
+  {
+    "page": "qa",
+    "idx": 3,
+    "tag": "BUTTON",
+    "text": "esc",
+    "aria": "Close status",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "qa_03.png"
+  },
+  {
+    "page": "qa",
+    "idx": 4,
+    "tag": "BUTTON",
+    "text": "What is the onboarding process for new e",
+    "aria": "",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "qa_04.png"
+  },
+  {
+    "page": "qa",
+    "idx": 5,
+    "tag": "BUTTON",
+    "text": "Summarize the design system guidelinesRe",
+    "aria": "",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "qa_05.png"
+  },
+  {
+    "page": "qa",
+    "idx": 6,
+    "tag": "BUTTON",
+    "text": "Find the deployment runbookRead-only",
+    "aria": "",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "qa_06.png"
+  },
+  {
+    "page": "qa",
+    "idx": 7,
+    "tag": "BUTTON",
+    "text": "List the API endpoints for the user serv",
+    "aria": "",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "qa_07.png"
+  },
+  {
+    "page": "qa",
+    "idx": 8,
+    "tag": "A",
+    "text": "",
+    "aria": "",
+    "score": 8,
+    "issues": [
+      "no_aria_no_text"
+    ],
+    "modal_opened": false,
+    "screenshot": "qa_08.png"
+  },
+  {
+    "page": "qa",
+    "idx": 9,
+    "tag": "A",
+    "text": "QA",
+    "aria": "",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "qa_09.png"
+  },
+  {
+    "page": "qa",
+    "idx": 10,
+    "tag": "A",
+    "text": "Workspace",
+    "aria": "",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "qa_10.png"
+  },
+  {
+    "page": "qa",
+    "idx": 11,
+    "tag": "A",
+    "text": "KB",
+    "aria": "",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "qa_11.png"
+  },
+  {
+    "page": "qa",
+    "idx": 12,
+    "tag": "A",
+    "text": "Users",
+    "aria": "",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "qa_12.png"
+  },
+  {
+    "page": "qa",
+    "idx": 13,
+    "tag": "A",
+    "text": "Settings",
+    "aria": "",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "qa_13.png"
+  },
+  {
+    "page": "kb",
+    "idx": 1,
+    "tag": "BUTTON",
+    "text": "",
+    "aria": "Toggle sidebar",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "kb_01.png"
+  },
+  {
+    "page": "kb",
+    "idx": 2,
+    "tag": "BUTTON",
+    "text": "∞",
+    "aria": "Token status",
+    "score": 10,
+    "issues": [],
+    "modal_opened": true,
+    "screenshot": "kb_02.png"
+  },
+  {
+    "page": "kb",
+    "idx": 3,
+    "tag": "BUTTON",
+    "text": "esc",
+    "aria": "Close status",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "kb_03.png"
+  },
+  {
+    "page": "kb",
+    "idx": 4,
+    "tag": "BUTTON",
+    "text": "",
+    "aria": "",
+    "score": 8,
+    "issues": [
+      "no_aria_no_text"
+    ],
+    "modal_opened": false,
+    "screenshot": "kb_04.png"
+  },
+  {
+    "page": "kb",
+    "idx": 5,
+    "tag": "BUTTON",
+    "text": "",
+    "aria": "Refresh knowledge base tree",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "kb_05.png"
+  },
+  {
+    "page": "kb",
+    "idx": 6,
+    "tag": "BUTTON",
+    "text": "",
+    "aria": "",
+    "score": 8,
+    "issues": [
+      "no_aria_no_text"
+    ],
+    "modal_opened": false,
+    "screenshot": "kb_06.png"
+  },
+  {
+    "page": "kb",
+    "idx": 7,
+    "tag": "BUTTON",
+    "text": "",
+    "aria": "",
+    "score": 8,
+    "issues": [
+      "no_aria_no_text"
+    ],
+    "modal_opened": false,
+    "screenshot": "kb_07.png"
+  },
+  {
+    "page": "kb",
+    "idx": 8,
+    "tag": "BUTTON",
+    "text": "",
+    "aria": "Delete StreamKB",
+    "score": 10,
+    "issues": [],
+    "modal_opened": true,
+    "screenshot": "kb_08.png"
+  },
+  {
+    "page": "kb",
+    "idx": 9,
+    "tag": "A",
+    "text": "",
+    "aria": "",
+    "score": 8,
+    "issues": [
+      "no_aria_no_text"
+    ],
+    "modal_opened": false,
+    "screenshot": "kb_09.png"
+  },
+  {
+    "page": "kb",
+    "idx": 10,
+    "tag": "A",
+    "text": "QA",
+    "aria": "",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "kb_10.png"
+  },
+  {
+    "page": "kb",
+    "idx": 11,
+    "tag": "A",
+    "text": "Workspace",
+    "aria": "",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "kb_11.png"
+  },
+  {
+    "page": "kb",
+    "idx": 12,
+    "tag": "A",
+    "text": "KB",
+    "aria": "",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "kb_12.png"
+  },
+  {
+    "page": "kb",
+    "idx": 13,
+    "tag": "A",
+    "text": "Users",
+    "aria": "",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "kb_13.png"
+  },
+  {
+    "page": "kb",
+    "idx": 14,
+    "tag": "A",
+    "text": "Settings",
+    "aria": "",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "kb_14.png"
+  },
+  {
+    "page": "workspace",
+    "idx": 1,
+    "tag": "BUTTON",
+    "text": "",
+    "aria": "Toggle sidebar",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "workspace_01.png"
+  },
+  {
+    "page": "workspace",
+    "idx": 2,
+    "tag": "BUTTON",
+    "text": "∞",
+    "aria": "Token status",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "workspace_02.png"
+  },
+  {
+    "page": "workspace",
+    "idx": 3,
+    "tag": "BUTTON",
+    "text": "",
+    "aria": "Sign out",
+    "score": 10,
+    "issues": [],
+    "modal_opened": true,
+    "screenshot": "workspace_03.png"
+  },
+  {
+    "page": "workspace",
+    "idx": 4,
+    "tag": "BUTTON",
+    "text": "Browser",
+    "aria": "",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "workspace_04.png"
+  },
+  {
+    "page": "workspace",
+    "idx": 5,
+    "tag": "BUTTON",
+    "text": "Files",
+    "aria": "",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "workspace_05.png"
+  },
+  {
+    "page": "workspace",
+    "idx": 6,
+    "tag": "BUTTON",
+    "text": "Code",
+    "aria": "",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "workspace_06.png"
+  },
+  {
+    "page": "workspace",
+    "idx": 7,
+    "tag": "BUTTON",
+    "text": "",
+    "aria": "Close panel",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "workspace_07.png"
+  },
+  {
+    "page": "workspace",
+    "idx": 8,
+    "tag": "-",
+    "text": "",
+    "aria": "",
+    "score": 5,
+    "issues": [
+      "no_aria_no_text"
+    ],
+    "modal_opened": false,
+    "screenshot": ""
+  },
+  {
+    "page": "workspace",
+    "idx": 9,
+    "tag": "-",
+    "text": "",
+    "aria": "",
+    "score": 5,
+    "issues": [
+      "no_aria_no_text"
+    ],
+    "modal_opened": false,
+    "screenshot": ""
+  },
+  {
+    "page": "workspace",
+    "idx": 10,
+    "tag": "-",
+    "text": "",
+    "aria": "",
+    "score": 5,
+    "issues": [
+      "no_aria_no_text"
+    ],
+    "modal_opened": false,
+    "screenshot": ""
+  },
+  {
+    "page": "workspace",
+    "idx": 11,
+    "tag": "A",
+    "text": "",
+    "aria": "",
+    "score": 8,
+    "issues": [
+      "no_aria_no_text"
+    ],
+    "modal_opened": false,
+    "screenshot": "workspace_11.png"
+  },
+  {
+    "page": "workspace",
+    "idx": 12,
+    "tag": "A",
+    "text": "QA",
+    "aria": "",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "workspace_12.png"
+  },
+  {
+    "page": "workspace",
+    "idx": 13,
+    "tag": "A",
+    "text": "Workspace",
+    "aria": "",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "workspace_13.png"
+  },
+  {
+    "page": "workspace",
+    "idx": 14,
+    "tag": "A",
+    "text": "KB",
+    "aria": "",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "workspace_14.png"
+  },
+  {
+    "page": "workspace",
+    "idx": 15,
+    "tag": "A",
+    "text": "Users",
+    "aria": "",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "workspace_15.png"
+  },
+  {
+    "page": "workspace",
+    "idx": 16,
+    "tag": "A",
+    "text": "Settings",
+    "aria": "",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "workspace_16.png"
+  },
+  {
+    "page": "settings",
+    "idx": 1,
+    "tag": "BUTTON",
+    "text": "",
+    "aria": "Toggle sidebar",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "settings_01.png"
+  },
+  {
+    "page": "settings",
+    "idx": 2,
+    "tag": "BUTTON",
+    "text": "∞",
+    "aria": "Token status",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "settings_02.png"
+  },
+  {
+    "page": "settings",
+    "idx": 3,
+    "tag": "BUTTON",
+    "text": "",
+    "aria": "Sign out",
+    "score": 10,
+    "issues": [],
+    "modal_opened": true,
+    "screenshot": "settings_03.png"
+  },
+  {
+    "page": "settings",
+    "idx": 4,
+    "tag": "BUTTON",
+    "text": "Reload",
+    "aria": "",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "settings_04.png"
+  },
+  {
+    "page": "settings",
+    "idx": 5,
+    "tag": "BUTTON",
+    "text": "General",
+    "aria": "",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "settings_05.png"
+  },
+  {
+    "page": "settings",
+    "idx": 6,
+    "tag": "BUTTON",
+    "text": "Models & Skills",
+    "aria": "",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "settings_06.png"
+  },
+  {
+    "page": "settings",
+    "idx": 7,
+    "tag": "BUTTON",
+    "text": "Workspace",
+    "aria": "",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "settings_07.png"
+  },
+  {
+    "page": "settings",
+    "idx": 8,
+    "tag": "BUTTON",
+    "text": "Admin",
+    "aria": "",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "settings_08.png"
+  },
+  {
+    "page": "settings",
+    "idx": 9,
+    "tag": "BUTTON",
+    "text": "Save admin config",
+    "aria": "",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "settings_09.png"
+  },
+  {
+    "page": "settings",
+    "idx": 10,
+    "tag": "A",
+    "text": "",
+    "aria": "",
+    "score": 8,
+    "issues": [
+      "no_aria_no_text"
+    ],
+    "modal_opened": false,
+    "screenshot": "settings_10.png"
+  },
+  {
+    "page": "settings",
+    "idx": 11,
+    "tag": "A",
+    "text": "QA",
+    "aria": "",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "settings_11.png"
+  },
+  {
+    "page": "settings",
+    "idx": 12,
+    "tag": "A",
+    "text": "Workspace",
+    "aria": "",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "settings_12.png"
+  },
+  {
+    "page": "settings",
+    "idx": 13,
+    "tag": "A",
+    "text": "KB",
+    "aria": "",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "settings_13.png"
+  },
+  {
+    "page": "settings",
+    "idx": 14,
+    "tag": "A",
+    "text": "Users",
+    "aria": "",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "settings_14.png"
+  },
+  {
+    "page": "settings",
+    "idx": 15,
+    "tag": "A",
+    "text": "Settings",
+    "aria": "",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "settings_15.png"
+  },
+  {
+    "page": "admin_users",
+    "idx": 1,
+    "tag": "BUTTON",
+    "text": "",
+    "aria": "Toggle sidebar",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "admin_users_01.png"
+  },
+  {
+    "page": "admin_users",
+    "idx": 2,
+    "tag": "BUTTON",
+    "text": "∞",
+    "aria": "Token status",
+    "score": 10,
+    "issues": [],
+    "modal_opened": true,
+    "screenshot": "admin_users_02.png"
+  },
+  {
+    "page": "admin_users",
+    "idx": 3,
+    "tag": "BUTTON",
+    "text": "esc",
+    "aria": "Close status",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "admin_users_03.png"
+  },
+  {
+    "page": "admin_users",
+    "idx": 4,
+    "tag": "BUTTON",
+    "text": "",
+    "aria": "Refresh identities list",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "admin_users_04.png"
+  },
+  {
+    "page": "admin_users",
+    "idx": 5,
+    "tag": "BUTTON",
+    "text": "Create",
+    "aria": "",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "admin_users_05.png"
+  },
+  {
+    "page": "admin_users",
+    "idx": 6,
+    "tag": "BUTTON",
+    "text": "admin1",
+    "aria": "",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "admin_users_06.png"
+  },
+  {
+    "page": "admin_users",
+    "idx": 7,
+    "tag": "A",
+    "text": "",
+    "aria": "",
+    "score": 8,
+    "issues": [
+      "no_aria_no_text"
+    ],
+    "modal_opened": false,
+    "screenshot": "admin_users_07.png"
+  },
+  {
+    "page": "admin_users",
+    "idx": 8,
+    "tag": "A",
+    "text": "QA",
+    "aria": "",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "admin_users_08.png"
+  },
+  {
+    "page": "admin_users",
+    "idx": 9,
+    "tag": "A",
+    "text": "Workspace",
+    "aria": "",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "admin_users_09.png"
+  },
+  {
+    "page": "admin_users",
+    "idx": 10,
+    "tag": "A",
+    "text": "KB",
+    "aria": "",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "admin_users_10.png"
+  },
+  {
+    "page": "admin_users",
+    "idx": 11,
+    "tag": "A",
+    "text": "Users",
+    "aria": "",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "admin_users_11.png"
+  },
+  {
+    "page": "admin_users",
+    "idx": 12,
+    "tag": "A",
+    "text": "Settings",
+    "aria": "",
+    "score": 10,
+    "issues": [],
+    "modal_opened": false,
+    "screenshot": "admin_users_12.png"
+  }
+]

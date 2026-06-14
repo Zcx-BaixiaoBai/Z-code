@@ -1,0 +1,1117 @@
+{
+  "C1_css_vars": {
+    "--bg-primary": "#0a0a0a",
+    "--bg-secondary": "#111113",
+    "--bg-tertiary": "#18181b",
+    "--bg-elevated": "#1e1e21",
+    "--border-subtle": "rgba(255, 255, 255, 0.06)",
+    "--border-default": "rgba(255, 255, 255, 0.1)",
+    "--text-primary": "#ececec",
+    "--text-secondary": "#a0a0a0",
+    "--text-tertiary": "#666666",
+    "--accent": "#2563eb",
+    "--accent-hover": "#3b82f6",
+    "--accent-muted": "rgba(37, 99, 235, 0.15)",
+    "--success": "#22c55e",
+    "--warning": "#eab308",
+    "--error": "#ef4444"
+  },
+  "C2_contrast": [
+    {
+      "role": "--text-primary",
+      "fg": "rgb(236, 236, 236)",
+      "bg": "rgb(10, 10, 10)",
+      "ratio": 16.76
+    },
+    {
+      "role": "--text-secondary",
+      "fg": "rgb(160, 160, 160)",
+      "bg": "rgb(10, 10, 10)",
+      "ratio": 7.57
+    },
+    {
+      "role": "--text-tertiary",
+      "fg": "rgb(102, 102, 102)",
+      "bg": "rgb(10, 10, 10)",
+      "ratio": 3.45
+    }
+  ],
+  "C3_body_font": {
+    "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif",
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "lineHeight": "24px",
+    "letterSpacing": "normal",
+    "textRendering": "auto",
+    "webkitFontSmoothing": "antialiased",
+    "mozOsxFontSmoothing": null
+  },
+  "C4_font_histogram": [
+    [
+      "16px|400|Inter, -apple-system, BlinkMac",
+      29
+    ],
+    [
+      "14px|400|Inter, -apple-system, BlinkMac",
+      14
+    ],
+    [
+      "12px|500|Inter, -apple-system, BlinkMac",
+      5
+    ],
+    [
+      "16px|400|ui-sans-serif, system-ui, sans",
+      4
+    ],
+    [
+      "12px|400|Inter, -apple-system, BlinkMac",
+      4
+    ],
+    [
+      "14px|500|Inter, -apple-system, BlinkMac",
+      4
+    ],
+    [
+      "11px|400|Inter, -apple-system, BlinkMac",
+      4
+    ],
+    [
+      "14px|700|Inter, -apple-system, BlinkMac",
+      3
+    ],
+    [
+      "11px|600|Inter, -apple-system, BlinkMac",
+      2
+    ],
+    [
+      "14px|600|Inter, -apple-system, BlinkMac",
+      1
+    ],
+    [
+      "24px|600|Inter, -apple-system, BlinkMac",
+      1
+    ],
+    [
+      "10px|600|Inter, -apple-system, BlinkMac",
+      1
+    ]
+  ],
+  "C5_layout_work": {
+    "body": {
+      "sel": "body",
+      "w": 1366,
+      "h": 850,
+      "x": 0,
+      "y": 0,
+      "display": "block",
+      "position": "static"
+    },
+    "aside": {
+      "sel": "aside",
+      "w": 240,
+      "h": 850,
+      "x": 0,
+      "y": 0,
+      "display": "flex",
+      "position": "static"
+    },
+    "main": {
+      "sel": "main",
+      "w": 1126,
+      "h": 850,
+      "x": 240,
+      "y": 0,
+      "display": "flex",
+      "position": "static"
+    },
+    "header": null,
+    "composer": {
+      "sel": ".composer-shell",
+      "w": 672,
+      "h": 155,
+      "x": 467,
+      "y": 346,
+      "display": "block",
+      "position": "relative"
+    },
+    "input": {
+      "sel": ".composer-input",
+      "w": 670,
+      "h": 57,
+      "x": 468,
+      "y": 385,
+      "display": "inline-block",
+      "position": "static"
+    }
+  },
+  "C6_composer_fields": [
+    {
+      "tag": "button",
+      "type": "button",
+      "name": null,
+      "id": null,
+      "placeholder": null,
+      "maxLength": null,
+      "required": null,
+      "disabled": null,
+      "readOnly": null,
+      "ariaLabel": null,
+      "text": "Goal",
+      "visible": true,
+      "x": 478,
+      "y": 355,
+      "w": 76.796875,
+      "h": 30
+    },
+    {
+      "tag": "button",
+      "type": "button",
+      "name": null,
+      "id": null,
+      "placeholder": null,
+      "maxLength": null,
+      "required": null,
+      "disabled": null,
+      "readOnly": null,
+      "ariaLabel": null,
+      "text": "Plan",
+      "visible": true,
+      "x": 560.796875,
+      "y": 355,
+      "w": 75.421875,
+      "h": 30
+    },
+    {
+      "tag": "button",
+      "type": "button",
+      "name": null,
+      "id": null,
+      "placeholder": null,
+      "maxLength": null,
+      "required": null,
+      "disabled": null,
+      "readOnly": null,
+      "ariaLabel": null,
+      "text": "Computer Use",
+      "visible": true,
+      "x": 642.21875,
+      "y": 355,
+      "w": 129.859375,
+      "h": 30
+    },
+    {
+      "tag": "button",
+      "type": "button",
+      "name": null,
+      "id": null,
+      "placeholder": null,
+      "maxLength": null,
+      "required": null,
+      "disabled": null,
+      "readOnly": null,
+      "ariaLabel": null,
+      "text": "GPT-5.4",
+      "visible": true,
+      "x": 793.078125,
+      "y": 355,
+      "w": 100.296875,
+      "h": 24
+    },
+    {
+      "tag": "button",
+      "type": "button",
+      "name": null,
+      "id": null,
+      "placeholder": null,
+      "maxLength": null,
+      "required": null,
+      "disabled": null,
+      "readOnly": null,
+      "ariaLabel": null,
+      "text": "Permissions\n1",
+      "visible": true,
+      "x": 899.375,
+      "y": 355,
+      "w": 147.015625,
+      "h": 30
+    },
+    {
+      "tag": "textarea",
+      "type": "textarea",
+      "name": null,
+      "id": null,
+      "placeholder": "Hand a task to Z-code — toggle Goal, Plan, or Computer Use above for context",
+      "maxLength": null,
+      "required": null,
+      "disabled": null,
+      "readOnly": null,
+      "ariaLabel": null,
+      "text": "",
+      "visible": true,
+      "x": 468,
+      "y": 385,
+      "w": 670,
+      "h": 57
+    },
+    {
+      "tag": "button",
+      "type": "button",
+      "name": null,
+      "id": null,
+      "placeholder": null,
+      "maxLength": null,
+      "required": null,
+      "disabled": null,
+      "readOnly": null,
+      "ariaLabel": null,
+      "text": "Test approval",
+      "visible": true,
+      "x": 969.984375,
+      "y": 456,
+      "w": 114.015625,
+      "h": 32
+    },
+    {
+      "tag": "button",
+      "type": "button",
+      "name": null,
+      "id": null,
+      "placeholder": null,
+      "maxLength": null,
+      "required": null,
+      "disabled": true,
+      "readOnly": null,
+      "ariaLabel": "Send",
+      "text": "",
+      "visible": true,
+      "x": 1092,
+      "y": 454,
+      "w": 36,
+      "h": 36
+    }
+  ],
+  "C7_qa_fields": [
+    {
+      "tag": "button",
+      "type": "submit",
+      "name": null,
+      "id": null,
+      "placeholder": null,
+      "maxLength": null,
+      "text": "",
+      "visible": true
+    },
+    {
+      "tag": "button",
+      "type": "submit",
+      "name": null,
+      "id": null,
+      "placeholder": null,
+      "maxLength": null,
+      "text": "",
+      "visible": true
+    },
+    {
+      "tag": "textarea",
+      "type": "textarea",
+      "name": null,
+      "id": null,
+      "placeholder": "Ask a question about your knowledge base…",
+      "maxLength": null,
+      "text": "",
+      "visible": true
+    },
+    {
+      "tag": "button",
+      "type": "button",
+      "name": null,
+      "id": null,
+      "placeholder": null,
+      "maxLength": null,
+      "text": "",
+      "visible": true
+    },
+    {
+      "tag": "button",
+      "type": "submit",
+      "name": null,
+      "id": null,
+      "placeholder": null,
+      "maxLength": null,
+      "text": "What is the onboarding process for new e",
+      "visible": true
+    },
+    {
+      "tag": "button",
+      "type": "submit",
+      "name": null,
+      "id": null,
+      "placeholder": null,
+      "maxLength": null,
+      "text": "Summarize the design system guidelines\nR",
+      "visible": true
+    },
+    {
+      "tag": "button",
+      "type": "submit",
+      "name": null,
+      "id": null,
+      "placeholder": null,
+      "maxLength": null,
+      "text": "Find the deployment runbook\nRead-only",
+      "visible": true
+    },
+    {
+      "tag": "button",
+      "type": "submit",
+      "name": null,
+      "id": null,
+      "placeholder": null,
+      "maxLength": null,
+      "text": "List the API endpoints for the user serv",
+      "visible": true
+    }
+  ],
+  "C8_settings_fields": {
+    "general": [
+      {
+        "tag": "button",
+        "type": "submit",
+        "placeholder": null,
+        "text": "",
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "placeholder": null,
+        "text": "",
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "placeholder": null,
+        "text": "Reload",
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "placeholder": null,
+        "text": "General",
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "placeholder": null,
+        "text": "Models & Skills",
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "placeholder": null,
+        "text": "Workspace",
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "placeholder": null,
+        "text": "Admin",
+        "visible": true
+      },
+      {
+        "tag": "select",
+        "type": "select-one",
+        "placeholder": null,
+        "text": "English\nChinese",
+        "visible": true
+      },
+      {
+        "tag": "select",
+        "type": "select-one",
+        "placeholder": null,
+        "text": "Dark\nLight",
+        "visible": true
+      },
+      {
+        "tag": "input",
+        "type": "checkbox",
+        "placeholder": null,
+        "text": "on",
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "placeholder": null,
+        "text": "Save preferences",
+        "visible": true
+      }
+    ],
+    "models": [
+      {
+        "tag": "button",
+        "type": "submit",
+        "placeholder": null,
+        "text": "",
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "placeholder": null,
+        "text": "",
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "placeholder": null,
+        "text": "Reload",
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "placeholder": null,
+        "text": "General",
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "placeholder": null,
+        "text": "Models & Skills",
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "placeholder": null,
+        "text": "Workspace",
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "placeholder": null,
+        "text": "Admin",
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "placeholder": null,
+        "text": "Configure in Admin tab ",
+        "visible": true
+      }
+    ],
+    "workspace": [
+      {
+        "tag": "button",
+        "type": "submit",
+        "placeholder": null,
+        "text": "",
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "placeholder": null,
+        "text": "",
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "placeholder": null,
+        "text": "Reload",
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "placeholder": null,
+        "text": "General",
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "placeholder": null,
+        "text": "Models & Skills",
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "placeholder": null,
+        "text": "Workspace",
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "placeholder": null,
+        "text": "Admin",
+        "visible": true
+      },
+      {
+        "tag": "select",
+        "type": "select-one",
+        "placeholder": null,
+        "text": "All knowledge bases",
+        "visible": true
+      }
+    ],
+    "admin": [
+      {
+        "tag": "button",
+        "type": "submit",
+        "placeholder": null,
+        "text": "",
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "placeholder": null,
+        "text": "",
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "placeholder": null,
+        "text": "Reload",
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "placeholder": null,
+        "text": "General",
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "placeholder": null,
+        "text": "Models & Skills",
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "placeholder": null,
+        "text": "Workspace",
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "placeholder": null,
+        "text": "Admin",
+        "visible": true
+      },
+      {
+        "tag": "textarea",
+        "type": "textarea",
+        "placeholder": null,
+        "text": "{\n  \"models\": [],\n  \"skills\": [],\n  \"mcp",
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "placeholder": null,
+        "text": "Save admin config",
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "type": "submit",
+        "placeholder": null,
+        "text": "Reload",
+        "visible": true
+      }
+    ]
+  },
+  "C9_admin_users_fields": [
+    {
+      "tag": "button",
+      "type": "submit",
+      "placeholder": null,
+      "maxLength": null,
+      "text": "",
+      "visible": true
+    },
+    {
+      "tag": "button",
+      "type": "submit",
+      "placeholder": null,
+      "maxLength": null,
+      "text": "",
+      "visible": true
+    },
+    {
+      "tag": "button",
+      "type": "submit",
+      "placeholder": null,
+      "maxLength": null,
+      "text": "",
+      "visible": true
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "placeholder": "Identity name",
+      "maxLength": null,
+      "text": "",
+      "visible": true
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "placeholder": "Description (optional)",
+      "maxLength": null,
+      "text": "",
+      "visible": true
+    },
+    {
+      "tag": "button",
+      "type": "submit",
+      "placeholder": null,
+      "maxLength": null,
+      "text": "Create",
+      "visible": true
+    },
+    {
+      "tag": "button",
+      "type": "submit",
+      "placeholder": null,
+      "maxLength": null,
+      "text": "admin\n1",
+      "visible": true
+    }
+  ],
+  "C10_kb_fields": [
+    {
+      "tag": "button",
+      "type": "submit",
+      "placeholder": null,
+      "text": "",
+      "visible": true
+    },
+    {
+      "tag": "button",
+      "type": "submit",
+      "placeholder": null,
+      "text": "",
+      "visible": true
+    },
+    {
+      "tag": "button",
+      "type": "submit",
+      "placeholder": null,
+      "text": "",
+      "visible": true
+    },
+    {
+      "tag": "button",
+      "type": "submit",
+      "placeholder": null,
+      "text": "",
+      "visible": true
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "placeholder": "Search documents...",
+      "text": "",
+      "visible": true
+    },
+    {
+      "tag": "input",
+      "type": "file",
+      "placeholder": null,
+      "text": "",
+      "visible": false
+    }
+  ],
+  "C11_a11y": {
+    "/work": {
+      "labels": 0,
+      "labelledInputs": 0,
+      "totalInputs": 1,
+      "headings": 1,
+      "buttonsNoLabel": 1,
+      "imgs": 0,
+      "imgsNoAlt": 0,
+      "landmarks": 3
+    },
+    "/qa": {
+      "labels": 0,
+      "labelledInputs": 0,
+      "totalInputs": 1,
+      "headings": 1,
+      "buttonsNoLabel": 1,
+      "imgs": 0,
+      "imgsNoAlt": 0,
+      "landmarks": 3
+    },
+    "/workspace": {
+      "labels": 0,
+      "labelledInputs": 0,
+      "totalInputs": 0,
+      "headings": 0,
+      "buttonsNoLabel": 4,
+      "imgs": 0,
+      "imgsNoAlt": 0,
+      "landmarks": 4
+    },
+    "/kb": {
+      "labels": 1,
+      "labelledInputs": 1,
+      "totalInputs": 2,
+      "headings": 0,
+      "buttonsNoLabel": 3,
+      "imgs": 0,
+      "imgsNoAlt": 0,
+      "landmarks": 3
+    },
+    "/admin/users": {
+      "labels": 0,
+      "labelledInputs": 0,
+      "totalInputs": 2,
+      "headings": 0,
+      "buttonsNoLabel": 2,
+      "imgs": 0,
+      "imgsNoAlt": 0,
+      "landmarks": 3
+    },
+    "/settings": {
+      "labels": 4,
+      "labelledInputs": 3,
+      "totalInputs": 3,
+      "headings": 0,
+      "buttonsNoLabel": 1,
+      "imgs": 0,
+      "imgsNoAlt": 0,
+      "landmarks": 3
+    }
+  },
+  "C12_modals": [
+    {
+      "name": "logout",
+      "clicked": false,
+      "state": null,
+      "esc_closes": true,
+      "overlay_click_closes": true
+    },
+    {
+      "name": "kb_delete",
+      "node_found": true,
+      "snippet": "<div class=\"flex-1 overflow-auto p-2\"><div><div class=\"group flex items-center gap-1 rounded-lg px-2 py-1.5 text-sm cursor-pointer transition-colors duration-100 \" draggable=\"true\" style=\"padding-left",
+      "trash_clicked": true,
+      "modal": {
+        "present": true,
+        "title": "Delete KB node",
+        "zIndex": "50",
+        "buttons": [
+          "Cancel",
+          "Delete"
+        ]
+      }
+    },
+    {
+      "name": "test_approval",
+      "triggered": true,
+      "state": {
+        "inlineBar": {
+          "present": true,
+          "text": "Permission requested: terminal.exec\nRun `pytest -q` in workspace · Read-only flags\nDeny\nApprove",
+          "zIndex": "auto"
+        },
+        "modal": {
+          "present": true,
+          "title": "Approve terminal.exec?",
+          "zIndex": "50"
+        }
+      }
+    }
+  ],
+  "C13_zindex": [
+    {
+      "zIndex": "60",
+      "tag": "DIV",
+      "cls": "toast-container",
+      "position": "fixed"
+    }
+  ],
+  "C14_focus_order": [
+    {
+      "tag": "button",
+      "type": "submit",
+      "text": "",
+      "id": null,
+      "cls": "rounded-lg p-1.5 transition-colors duration-150"
+    },
+    {
+      "tag": "a",
+      "type": null,
+      "text": "Work",
+      "id": null,
+      "cls": "nav-item nav-item-active"
+    },
+    {
+      "tag": "a",
+      "type": null,
+      "text": "QA",
+      "id": null,
+      "cls": "nav-item "
+    },
+    {
+      "tag": "a",
+      "type": null,
+      "text": "Workspace",
+      "id": null,
+      "cls": "nav-item "
+    },
+    {
+      "tag": "a",
+      "type": null,
+      "text": "KB",
+      "id": null,
+      "cls": "nav-item "
+    },
+    {
+      "tag": "a",
+      "type": null,
+      "text": "Users",
+      "id": null,
+      "cls": "nav-item "
+    },
+    {
+      "tag": "a",
+      "type": null,
+      "text": "Settings",
+      "id": null,
+      "cls": "nav-item "
+    },
+    {
+      "tag": "button",
+      "type": "submit",
+      "text": "",
+      "id": null,
+      "cls": "rounded-lg p-1.5 transition-colors duration-150"
+    },
+    {
+      "tag": "button",
+      "type": "button",
+      "text": "Goal",
+      "id": null,
+      "cls": "composer-pill composer-pill-on"
+    },
+    {
+      "tag": "button",
+      "type": "button",
+      "text": "Plan",
+      "id": null,
+      "cls": "composer-pill composer-pill-on"
+    },
+    {
+      "tag": "button",
+      "type": "button",
+      "text": "Computer Use",
+      "id": null,
+      "cls": "composer-pill "
+    },
+    {
+      "tag": "button",
+      "type": "button",
+      "text": "GPT-5.4",
+      "id": null,
+      "cls": "composer-pill"
+    },
+    {
+      "tag": "button",
+      "type": "button",
+      "text": "Permissions\n1",
+      "id": null,
+      "cls": "composer-pill "
+    },
+    {
+      "tag": "textarea",
+      "type": "textarea",
+      "text": "Hand a task to Z-code — toggle",
+      "id": null,
+      "cls": "composer-input"
+    },
+    {
+      "tag": "button",
+      "type": "button",
+      "text": "Test approval",
+      "id": null,
+      "cls": "btn-ghost text-xs"
+    },
+    {
+      "tag": "button",
+      "type": "submit",
+      "text": "Onboard me to the codebase\nPla",
+      "id": null,
+      "cls": "flex-1 text-left"
+    },
+    {
+      "tag": "button",
+      "type": "submit",
+      "text": "",
+      "id": null,
+      "cls": "btn-ghost p-1.5"
+    },
+    {
+      "tag": "button",
+      "type": "submit",
+      "text": "Run the test suite and fix wha",
+      "id": null,
+      "cls": "flex-1 text-left"
+    },
+    {
+      "tag": "button",
+      "type": "submit",
+      "text": "",
+      "id": null,
+      "cls": "btn-ghost p-1.5"
+    },
+    {
+      "tag": "button",
+      "type": "submit",
+      "text": "Open a PR with the new feature",
+      "id": null,
+      "cls": "flex-1 text-left"
+    }
+  ],
+  "C15_toast": {
+    "admin_clicked": true,
+    "invalid_typed": true,
+    "save_clicked": true,
+    "toasts": [
+      {
+        "type": "toast-item toast-error",
+        "text": "Expected property name or '}' in JSON at position 1 (line 1 column 2)",
+        "bg": "rgb(30, 30, 33)",
+        "border": "rgba(255, 255, 255, 0.06)",
+        "zIndex": "60",
+        "position": "fixed"
+      }
+    ]
+  },
+  "C16_density": {
+    "/work": {
+      "totalChars": 553,
+      "nonEmptyLines": 30,
+      "visibleLeafElems": 26
+    },
+    "/qa": {
+      "totalChars": 538,
+      "nonEmptyLines": 23,
+      "visibleLeafElems": 23
+    },
+    "/kb": {
+      "totalChars": 252,
+      "nonEmptyLines": 18,
+      "visibleLeafElems": 20
+    },
+    "/workspace": {
+      "totalChars": 606,
+      "nonEmptyLines": 38,
+      "visibleLeafElems": 30
+    },
+    "/admin/users": {
+      "totalChars": 198,
+      "nonEmptyLines": 18,
+      "visibleLeafElems": 16
+    },
+    "/settings": {
+      "totalChars": 400,
+      "nonEmptyLines": 32,
+      "visibleLeafElems": 24
+    }
+  },
+  "C17_console_errors": [
+    "error: Access to fetch at 'http://localhost:8000/api/v1/qa/history' from origin 'http://127.0.0.1:3000' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "error: Failed to load resource: net::ERR_FAILED",
+    "error: Access to fetch at 'http://localhost:8000/api/v1/qa/history' from origin 'http://127.0.0.1:3000' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "error: Failed to load resource: net::ERR_FAILED",
+    "error: Access to fetch at 'http://localhost:8000/api/v1/qa/history' from origin 'http://127.0.0.1:3000' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "error: Failed to load resource: net::ERR_FAILED",
+    "error: Access to fetch at 'http://localhost:8000/api/v1/qa/history' from origin 'http://127.0.0.1:3000' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "error: Failed to load resource: net::ERR_FAILED",
+    "error: Access to fetch at 'http://localhost:8000/api/v1/qa/history' from origin 'http://127.0.0.1:3000' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "error: Failed to load resource: net::ERR_FAILED",
+    "error: Access to fetch at 'http://localhost:8000/api/v1/qa/history' from origin 'http://127.0.0.1:3000' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "error: Failed to load resource: net::ERR_FAILED"
+  ],
+  "C18_bundle": {
+    "css": [],
+    "scripts": [
+      "http://127.0.0.1:3000/@vite/client",
+      "http://127.0.0.1:3000/src/main.tsx"
+    ],
+    "imgs": []
+  },
+  "C19_cu_banner": null,
+  "C20_focus_styles": [
+    {
+      "sel": "input[type=text]",
+      "name": "text input",
+      "found": false
+    },
+    {
+      "sel": "textarea",
+      "name": "textarea",
+      "outline": "rgb(236, 236, 236) none 3px",
+      "outlineColor": "rgb(236, 236, 236)",
+      "outlineWidth": "3px",
+      "boxShadow": "none"
+    },
+    {
+      "sel": "button.btn-primary",
+      "name": "btn-primary",
+      "found": false
+    },
+    {
+      "sel": "button.btn-secondary",
+      "name": "btn-secondary",
+      "found": false
+    },
+    {
+      "sel": "button.btn-ghost",
+      "name": "btn-ghost",
+      "outline": "rgb(160, 160, 160) auto 3px",
+      "outlineColor": "rgb(160, 160, 160)",
+      "outlineWidth": "3px",
+      "boxShadow": "none"
+    },
+    {
+      "sel": "a.nav-item",
+      "name": "nav-item",
+      "outline": "rgb(236, 236, 236) auto 3px",
+      "outlineColor": "rgb(236, 236, 236)",
+      "outlineWidth": "3px",
+      "boxShadow": "none"
+    },
+    {
+      "sel": ".composer-pill",
+      "name": "composer-pill",
+      "outline": "rgb(236, 236, 236) auto 3px",
+      "outlineColor": "rgb(236, 236, 236)",
+      "outlineWidth": "3px",
+      "boxShadow": "none"
+    }
+  ]
+}

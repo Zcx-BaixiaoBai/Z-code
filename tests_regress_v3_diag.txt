@@ -1,0 +1,95 @@
+﻿
+# v8 fix (B3): wrap cookie/responsive block so a single 401 doesn't kill the suite
+try:
+    't kill the suite
+    try:
+    # v7-字段-1: JWT httpOnly cookie dual-mode auth
+    # C1: login with set_cookie=true returns Set-Cookie header
+    import http.cookiejar as _cj
+    jar = _cj.CookieJar()
+    opener = _ur.build_opener(_ur.HTTPCookieProcessor(jar))
+    r = _ur.Request(f"{B}/auth/login?set_cookie=true",
+                    data=json.dumps({"username": "admin", "password": "adminPass12"}).encode(),
+                    method="POST", headers={"Content-Type": "application/json"})
+    resp = opener.open(r, timeout=10)
+    cookies = [c.name for c in jar]
+    rec("C1_cookie_set_on_login", "zcode_session" in cookies, f"cookies={cookies}")
+    # C2: cookie has HttpOnly flag
+    for c in jar:
+        if c.name == "zcode_session":
+            rec("C2_cookie_httponly", c._rest.get("HttpOnly") is not None or bool(getattr(c, "_httponly", None)), f"HttpOnly={c._rest.get('HttpOnly')}")
+            break
+    # C3: GET /me with only the cookie (no Authorization header) -> 200
+    cj_token = next((c.value for c in jar if c.name == "zcode_session"), None)
+    r = _ur.Request(f"{B}/auth/me", method="GET")
+    # Explicitly do NOT add Authorization header; rely on cookie jar.
+    resp = opener.open(r, timeout=10)
+    code, body = resp.status, resp.read().decode()
+    rec("C3_me_with_cookie_only_200", code == 200 and json.loads(body).get("username") == "admin", f"{code} {body[:80]}")
+
+    # C4: invalid cookie still 401
+    r = _ur.Request(f"{B}/auth/me", method="GET",
+                    headers={"Cookie": "zcode_session=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhbGljZSJ9.bad"})
+    try:
+        resp = _ur.urlopen(r, timeout=10)
+        code = resp.status
+    except _ur.error.HTTPError as e:
+        code = e.code
+    rec("C4_invalid_cookie_401", code == 401, f"{code}")
+
+    # C5: POST /logout clears the cookie
+    r = _ur.Request(f"{B}/auth/logout", method="POST")
+    resp = opener.open(r, timeout=10)
+    set_cookie_header = resp.headers.get("Set-Cookie", "")
+    rec("C5_logout_clears_cookie",
+        "zcode_session=" in set_cookie_header and ("Max-Age=0" in set_cookie_header or "expires=" in set_cookie_header.lower()),
+        f"set_cookie={set_cookie_header[:120]}")
+
+    # C6: backend has the cookie endpoint + dual-mode get_current_user
+    ar_src = open(r"C:\Users\22481\Documents\Z-code\backend\app\routers\auth_router.py", "r", encoding="utf-8").read()
+    rec("C6_router_set_cookie", "set_cookie" in ar_src and "_SESSION_COOKIE" in ar_src, "cookie helpers present")
+    rec("C6_router_logout", "/logout" in ar_src, "POST /auth/logout")
+    rec("C6_router_get_user_uses_cookie", "_SESSION_COOKIE" in ar_src and "request.cookies.get" in ar_src, "get_current_user reads cookie")
+
+    # C7: api.ts uses credentials: 'include'
+    api_src = open(r"C:\Users\22481\Documents\Z-code\frontend\src\services\api.ts", "r", encoding="utf-8").read()
+    rec("C7_api_credentials_include", "credentials: 'include'" in api_src, "credentials: include")
+    rec("C7_api_logout", "logout: () => client.post" in api_src, "authApi.logout")
+
+    # C8: Layout calls authApi.logout
+    lo_src = open(r"C:\Users\22481\Documents\Z-code\frontend\src\components\Layout.tsx", "r", encoding="utf-8").read()
+    rec("C8_layout_uses_api_logout", "await authApi.logout()" in lo_src, "Layout awaits logout")
+
+    # v5-响应式-1: mobile responsive
+    rec("R1_layout_isNarrow", "isNarrow" in lo_src and "drawerOpen" in lo_src, "drawer + isNarrow state")
+    rec("R1_layout_hamburger", "Menu" in lo_src and "Open navigation" in lo_src, "hamburger button")
+    rec("R1_layout_backdrop", "Close navigation" in lo_src, "drawer backdrop")
+    rec("R1_layout_resize_listener", "addEventListener('resize'" in lo_src, "resize listener")
+
+    css_src = open(r"C:\Users\22481\Documents\Z-code\frontend\src\index.css", "r", encoding="utf-8").read()
+    rec("R2_css_max_width_768", "@media (max-width: 768px)" in css_src, "@media (max-width: 768px)")
+    rec("R2_css_modal_responsive", "modal-content" in css_src and "calc(100vw - 24px)" in css_src, "modal responsive")
+
+except Exception as _exc:
+    import traceback as _tb
+    rec('cookie_responsive_block_crash', False, f'{type(_exc).__name__}: {str(_exc)[:120]}')
+    _tb.print_exc()
+
+except Exception as _exc:
+    import traceback as _tb
+    rec('cookie_responsive_block_crash', False, f'{type(_exc).__name__}: {str(_exc)[:120]}')
+    _tb.print_exc()
+
+print()
+print("=" * 70)
+fails = [n for n, s, _ in results if s == "FAIL"]
+print(f"TOTAL: {len(results)}, PASS: {len(results) - len(fails)}, FAIL: {len(fails)}")
+if fails:
+    print("FAILED:", fails)
+    sys.exit(1)
+print("ALL PASS")
+proc.terminate()
+try: proc.wait(timeout=5)
+except: proc.kill()
+
+

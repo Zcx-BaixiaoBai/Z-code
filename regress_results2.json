@@ -1,0 +1,42 @@
+[
+  [
+    "B13 register 限流存在 (60s/5次 触发 429)",
+    false,
+    "8 次都 200"
+  ],
+  [
+    "C2 alice 上传到 fake KB 403 (kb.write)",
+    true,
+    "403 body={\"detail\":\"No permission to modify knowledge base\"}"
+  ],
+  [
+    "E1 /qa/ask 返回 200 + 真正相关答案",
+    true,
+    "answer='Here is what I found in the knowledge base for \"What is the engineering stack?\":\\n\\nRelevant knowledge base content:\\n\\n1. The Z-code engineering stack includes FastAPI, React 18, TypeScript, Vite, Tailwi'"
+  ],
+  [
+    "E2 答案含相关关键词",
+    true,
+    "answer[:160]='Here is what I found in the knowledge base for \"What is the engineering stack?\":\\n\\nRelevant knowledge base content:\\n\\n1. The Z-code engineering stack includes Fas'"
+  ],
+  [
+    "E3 置信度非 0.85 写死",
+    true,
+    "confidence=0.67"
+  ],
+  [
+    "E4 top source 真相关",
+    true,
+    "top='The Z-code engineering stack includes FastAPI, React 18, TypeScript, Vite, Tailwind CSS, and SQLAlchemy with SQLite. It is built on the QwenPaw framework.'"
+  ],
+  [
+    "F6 admin 写非法结构被 Pydantic 422 (有 schema 校验)",
+    true,
+    "422 body={\"detail\":[{\"type\":\"list_type\",\"loc\":[\"body\",\"models\"],\"msg\":\"Input should be a valid list\",\"input\":\"oops\"}]}"
+  ],
+  [
+    "F6b admin 写合法结构 200",
+    true,
+    "200 body={\"models\":[{\"id\":\"m1\",\"label\":\"Foo Model\",\"hint\":\"test\",\"name\":\"foo\"}]}"
+  ]
+]

@@ -1,0 +1,301 @@
+{
+  "pages": [
+    {
+      "path": "/work",
+      "name": "04_work",
+      "screenshot": "_dev_artifacts\\codex_compare\\04_work.png"
+    },
+    {
+      "path": "/qa",
+      "name": "05_qa",
+      "screenshot": "_dev_artifacts\\codex_compare\\05_qa.png"
+    },
+    {
+      "path": "/kb",
+      "name": "06_kb",
+      "screenshot": "_dev_artifacts\\codex_compare\\06_kb.png"
+    },
+    {
+      "path": "/workspace",
+      "name": "07_workspace",
+      "screenshot": "_dev_artifacts\\codex_compare\\07_workspace.png"
+    },
+    {
+      "path": "/settings",
+      "name": "08_settings",
+      "screenshot": "_dev_artifacts\\codex_compare\\08_settings.png"
+    },
+    {
+      "path": "/users",
+      "name": "09_users",
+      "screenshot": "_dev_artifacts\\codex_compare\\09_users.png"
+    }
+  ],
+  "features": [
+    {
+      "label": "Login API -> 200 (admin/adminPass12)",
+      "status": "PASS"
+    },
+    {
+      "label": "Logged in -> http://127.0.0.1:3000/work",
+      "status": "PASS"
+    },
+    {
+      "label": "Theme toggle",
+      "status": "FAIL",
+      "detail": "before=None after=None clicked=None"
+    },
+    {
+      "label": "Command Palette opens on Ctrl+K (dialog=1, inputs=1)",
+      "status": "PASS"
+    },
+    {
+      "label": "Command Palette accepts text filter",
+      "status": "PASS"
+    },
+    {
+      "label": "Page renders: /work",
+      "status": "PASS"
+    },
+    {
+      "label": "Page renders: /qa",
+      "status": "PASS"
+    },
+    {
+      "label": "Page renders: /kb",
+      "status": "PASS"
+    },
+    {
+      "label": "Page renders: /workspace",
+      "status": "PASS"
+    },
+    {
+      "label": "Page renders: /settings",
+      "status": "PASS"
+    },
+    {
+      "label": "Page renders: /users",
+      "status": "PASS"
+    },
+    {
+      "label": "Model picker labels present on Work",
+      "status": "PASS"
+    },
+    {
+      "label": "Prompt input accepts text",
+      "status": "PASS"
+    },
+    {
+      "label": "Work send executed (message-like elements: 3)",
+      "status": "PASS"
+    },
+    {
+      "label": "Computer-use banner element present in DOM",
+      "status": "PASS"
+    },
+    {
+      "label": "Computer-use toggle clicked",
+      "status": "PASS"
+    },
+    {
+      "label": "Sign-out modal opens (Cancel to dismiss)",
+      "status": "PASS"
+    },
+    {
+      "label": "Toast notification surfaced (2 found)",
+      "status": "PASS"
+    },
+    {
+      "label": "No hamburger trigger in narrow viewport",
+      "status": "FAIL",
+      "detail": ""
+    },
+    {
+      "label": "Light theme render: /work",
+      "status": "PASS"
+    },
+    {
+      "label": "Light theme render: /qa",
+      "status": "PASS"
+    },
+    {
+      "label": "Light theme render: /users",
+      "status": "PASS"
+    },
+    {
+      "label": "GET /api/v1/auth/me -> 200",
+      "status": "PASS"
+    },
+    {
+      "label": "GET /api/v1/settings/operator",
+      "status": "FAIL",
+      "detail": "status=405 body={\"detail\":\"Method Not Allowed\"}"
+    },
+    {
+      "label": "GET /api/v1/workspace/status -> 200",
+      "status": "PASS"
+    },
+    {
+      "label": "GET /api/v1/work/history -> 200",
+      "status": "PASS"
+    },
+    {
+      "label": "GET /api/v1/kb/tree -> 200",
+      "status": "PASS"
+    },
+    {
+      "label": "GET /api/v1/qa/history -> 200",
+      "status": "PASS"
+    },
+    {
+      "label": "POST /api/v1/qa/ask -> 200",
+      "status": "PASS"
+    },
+    {
+      "label": "Streaming endpoint reachable (SSE/text, events=True, len=784)",
+      "status": "PASS"
+    }
+  ],
+  "errors": [
+    {
+      "label": "Theme toggle",
+      "detail": "before=None after=None clicked=None"
+    },
+    {
+      "label": "No hamburger trigger in narrow viewport",
+      "detail": ""
+    },
+    {
+      "label": "GET /api/v1/settings/operator",
+      "detail": "status=405 body={\"detail\":\"Method Not Allowed\"}"
+    }
+  ],
+  "console": [
+    {
+      "type": "warning",
+      "text": "⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` futur"
+    },
+    {
+      "type": "warning",
+      "text": "⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-"
+    },
+    {
+      "type": "warning",
+      "text": "⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` futur"
+    },
+    {
+      "type": "warning",
+      "text": "⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-"
+    },
+    {
+      "type": "warning",
+      "text": "⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` futur"
+    },
+    {
+      "type": "warning",
+      "text": "⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-"
+    },
+    {
+      "type": "warning",
+      "text": "⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` futur"
+    },
+    {
+      "type": "warning",
+      "text": "⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-"
+    },
+    {
+      "type": "warning",
+      "text": "⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` futur"
+    },
+    {
+      "type": "warning",
+      "text": "⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-"
+    },
+    {
+      "type": "warning",
+      "text": "⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` futur"
+    },
+    {
+      "type": "warning",
+      "text": "⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-"
+    },
+    {
+      "type": "warning",
+      "text": "⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` futur"
+    },
+    {
+      "type": "warning",
+      "text": "⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-"
+    },
+    {
+      "type": "warning",
+      "text": "⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` futur"
+    },
+    {
+      "type": "warning",
+      "text": "⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-"
+    },
+    {
+      "type": "warning",
+      "text": "⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` futur"
+    },
+    {
+      "type": "warning",
+      "text": "⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-"
+    },
+    {
+      "type": "warning",
+      "text": "⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` futur"
+    },
+    {
+      "type": "warning",
+      "text": "⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-"
+    },
+    {
+      "type": "warning",
+      "text": "⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` futur"
+    },
+    {
+      "type": "warning",
+      "text": "⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-"
+    },
+    {
+      "type": "warning",
+      "text": "⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` futur"
+    },
+    {
+      "type": "warning",
+      "text": "⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-"
+    },
+    {
+      "type": "warning",
+      "text": "⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` futur"
+    },
+    {
+      "type": "warning",
+      "text": "⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-"
+    },
+    {
+      "type": "warning",
+      "text": "⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` futur"
+    },
+    {
+      "type": "warning",
+      "text": "⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-"
+    }
+  ],
+  "api": [
+    {
+      "endpoint": "/auth/login",
+      "status": 200,
+      "user": {
+        "id": "378d7e4f-027b-4bdc-90a7-3b0ec5f316cd",
+        "username": "admin",
+        "display_name": "Administrator",
+        "identity_id": "bd206d47-6bcd-4aa4-a254-10f3418d1089"
+      }
+    }
+  ],
+  "passed": 27,
+  "failed": 3
+}

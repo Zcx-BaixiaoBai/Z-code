@@ -1,0 +1,80 @@
+[
+  {
+    "category": "LOGIN",
+    "severity": "OK",
+    "summary": "Login page has Register entry",
+    "detail": ""
+  },
+  {
+    "category": "LOGIN",
+    "severity": "OK",
+    "summary": "admin login successful",
+    "detail": "redirected to /work"
+  },
+  {
+    "category": "WORK",
+    "severity": "OK",
+    "summary": "top pills present: {'total': 19, 'hasGoal': True, 'hasPlan': True, 'hasCU': True}",
+    "detail": ""
+  },
+  {
+    "category": "QA",
+    "severity": "OK",
+    "summary": "/qa answer preview: 'Here is what I found in the knowledge base for \"Summarize the engineering stack\":\\n\\nRelevant knowledge base content:\\n\\n1. '",
+    "detail": ""
+  },
+  {
+    "category": "KB",
+    "severity": "OK",
+    "summary": "KB tree panel rendered: True",
+    "detail": ""
+  },
+  {
+    "category": "WORKSPACE",
+    "severity": "OK",
+    "summary": "workspace shows: goal=True plan=True computer-use=True",
+    "detail": ""
+  },
+  {
+    "category": "SETTINGS",
+    "severity": "OK",
+    "summary": "settings tabs: ['∞', 'Reload', 'General', 'Models & Skills', 'Workspace', 'Admin', 'Save preferences']",
+    "detail": ""
+  },
+  {
+    "category": "SETTINGS",
+    "severity": "OK",
+    "summary": "admin tab shows JSON editor (286 chars preloaded)",
+    "detail": ""
+  },
+  {
+    "category": "ADMIN",
+    "severity": "OK",
+    "summary": "/admin/users: identities panel=True, shows user_count=True",
+    "detail": ""
+  },
+  {
+    "category": "A11Y",
+    "severity": "OK",
+    "summary": "<html lang>='zh-CN'",
+    "detail": ""
+  },
+  {
+    "category": "A11Y",
+    "severity": "OK",
+    "summary": "ZCodeLogo a11y attributes present=True",
+    "detail": ""
+  },
+  {
+    "category": "CU-BANNER",
+    "severity": "OK",
+    "summary": "CU banner appears and is pointer-events: none (will not block clicks)",
+    "detail": ""
+  },
+  {
+    "category": "CONSOLE",
+    "severity": "OK",
+    "summary": "no console errors during the run",
+    "detail": ""
+  }
+]

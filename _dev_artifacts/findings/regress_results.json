@@ -1,0 +1,222 @@
+[
+  [
+    "A1 GET /health",
+    true,
+    "200 {\"status\":\"healthy\"}"
+  ],
+  [
+    "A2 GET / 根",
+    true,
+    "200 {\"message\":\"Z-code Enterprise API\",\"version\":\"1.0.0\"}"
+  ],
+  [
+    "B1 admin 登录 (DEFAULT_ADMIN bootstrap)",
+    true,
+    "200"
+  ],
+  [
+    "B2 admin token 用 test-secret-12345678 签发",
+    true,
+    "HS256 sig 校验 OK"
+  ],
+  [
+    "B3 错口令 401",
+    true,
+    "401"
+  ],
+  [
+    "B4 /me 无 token 401",
+    true,
+    "401"
+  ],
+  [
+    "B5 /me 错 token 401",
+    true,
+    "401"
+  ],
+  [
+    "B6 register 空口令拒绝",
+    true,
+    "422"
+  ],
+  [
+    "B7 register \"a\" 拒绝",
+    true,
+    "422"
+  ],
+  [
+    "B8 register \"aaaaaaaa\" 拒绝 (无数字)",
+    true,
+    "422"
+  ],
+  [
+    "B9 register \"12345678\" 拒绝 (无字母)",
+    true,
+    "422"
+  ],
+  [
+    "B10 register 合法 200",
+    true,
+    "200 body={\"id\":\"746b9cdd-c3ee-418f-987f-fdef660b1d1d\",\"username\":\"regr_470f02\",\"message\":\"registered\"}"
+  ],
+  [
+    "B11 重复用户名 400",
+    true,
+    "400"
+  ],
+  [
+    "B12 登录新用户 200",
+    true,
+    "200"
+  ],
+  [
+    "B13 register 限流 (第6次应 429)",
+    false,
+    "6 次都没触发 429"
+  ],
+  [
+    "C1 alice 创建 KB 403",
+    true,
+    "403"
+  ],
+  [
+    "C2 alice 上传 403",
+    true,
+    "403 body={\"detail\":\"No permission to modify knowledge base\"}"
+  ],
+  [
+    "C3 alice 改 admin settings 403",
+    false,
+    "422"
+  ],
+  [
+    "C4 alice 改自己 operator 200",
+    true,
+    "200"
+  ],
+  [
+    "C5 alice list users 只见自己 (#11)",
+    true,
+    "users=['regr_470f02']"
+  ],
+  [
+    "C6 admin list users 看到全部",
+    true,
+    "count=15"
+  ],
+  [
+    "C7 admin list identities 带 user_count",
+    true,
+    "admin_entry={'id': 'f985ac9d-a779-4b4a-a42c-0514ae8c6398', 'name': 'admin', 'description': 'Default admin identity', 'user_count': 1}"
+  ],
+  [
+    "C8 alice list identities 不带 user_count",
+    true,
+    "admin_alice={'id': 'f985ac9d-a779-4b4a-a42c-0514ae8c6398', 'name': 'admin', 'description': 'Default admin identity'}"
+  ],
+  [
+    "C9 alice 创建 identity 403",
+    true,
+    "403"
+  ],
+  [
+    "D1 admin 创建 KB 200",
+    true,
+    "200"
+  ],
+  [
+    "D2 上传 \"regr test!.txt\" 200",
+    true,
+    "200 body={\"id\":\"86e8ac14-f1e4-42cc-8b26-572eea991b63\",\"title\":\"regr_test_.txt\",\"status\":\"processing\",\"message\":\"uploaded\"}"
+  ],
+  [
+    "D3 title 已净化 (无 ! 和空格)",
+    true,
+    "title=\"regr_test_.txt\""
+  ],
+  [
+    "E1 /qa/ask 200",
+    true,
+    "200 body={\"answer\":\"Here is what I found in the knowledge base for \\\"What is the engineering stack?\\\":\\n\\nRelevant knowledge base content:\\n\\n1. The Z-code engineering stack is FastAPI, React 18, and TypeScrip"
+  ],
+  [
+    "E2 QA 答案含相关关键词",
+    true,
+    "answer[:160]='Here is what I found in the knowledge base for \"What is the engineering stack?\":\\n\\nRelevant knowledge base content:\\n\\n1. The Z-code engineering stack is FastAPI, '"
+  ],
+  [
+    "E3 置信度非 0.85 写死",
+    true,
+    "confidence=0.67"
+  ],
+  [
+    "E4 top source 与问题相关",
+    true,
+    "top='The Z-code engineering stack is FastAPI, React 18, and TypeScript. The backend uses SQLAlchemy and SQLite.\\nIt is a fast '"
+  ],
+  [
+    "E5 /qa/history/.../feedback 接受 banana (无校验)",
+    false,
+    "422"
+  ],
+  [
+    "F1 PUT operator 含 default_kb 200",
+    true,
+    "200 body={\"language\":\"en\",\"theme\":\"dark\",\"notifications\":true,\"default_kb\":\"5d0f62f6-a15c-4820-8bd1-3af24b538362\",\"default_kb_name\":\"RegressKB\"}"
+  ],
+  [
+    "F2 GET settings 回读 default_kb",
+    true,
+    "operator.default_kb=5d0f62f6-a15c-4820-8bd1-3af24b538362"
+  ],
+  [
+    "F3 operator.language=en (不被默认 zh 覆盖)",
+    true,
+    "language=en"
+  ],
+  [
+    "F4 alice 改 admin 403",
+    false,
+    "422"
+  ],
+  [
+    "F5 admin 改 admin 200",
+    true,
+    "200"
+  ],
+  [
+    "F6 admin 写非法结构 (无 schema) 200",
+    false,
+    "422"
+  ],
+  [
+    "G1 /workspace/files?path=. 列出非空",
+    true,
+    "files[:3]=[{'name': 'README.md', 'path': 'README.md', 'is_dir': False, 'size': 18}]"
+  ],
+  [
+    "G2 path=../.. 403",
+    true,
+    "403"
+  ],
+  [
+    "G3 CU=active 200",
+    true,
+    "200"
+  ],
+  [
+    "G4 get status CU=active",
+    true,
+    "cu={'status': 'active', 'activeTools': ['terminal']}"
+  ],
+  [
+    "H1 DELETE KB 200",
+    true,
+    "200"
+  ],
+  [
+    "H2 删 KB 后 documents []",
+    true,
+    "空"
+  ]
+]

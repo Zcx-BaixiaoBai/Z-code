@@ -1,0 +1,272 @@
+{
+  "mobile": {
+    "width": 375,
+    "height": 800,
+    "pages": {
+      "/work": {
+        "bodyWidth": 375,
+        "bodyHeight": 800,
+        "htmlWidth": 375,
+        "windowWidth": 375,
+        "hasHorizontalOverflow": false,
+        "hasSidebar": true,
+        "hasHeader": true,
+        "hasMain": true,
+        "hasContainer": true,
+        "button_count": 14,
+        "link_count": 6
+      },
+      "/qa": {
+        "bodyWidth": 375,
+        "bodyHeight": 800,
+        "htmlWidth": 375,
+        "windowWidth": 375,
+        "hasHorizontalOverflow": false,
+        "hasSidebar": true,
+        "hasHeader": true,
+        "hasMain": true,
+        "hasContainer": true,
+        "button_count": 9,
+        "link_count": 6
+      },
+      "/kb": {
+        "bodyWidth": 375,
+        "bodyHeight": 800,
+        "htmlWidth": 375,
+        "windowWidth": 375,
+        "hasHorizontalOverflow": false,
+        "hasSidebar": true,
+        "hasHeader": true,
+        "hasMain": true,
+        "hasContainer": true,
+        "button_count": 6,
+        "link_count": 6
+      },
+      "/workspace": {
+        "bodyWidth": 375,
+        "bodyHeight": 800,
+        "htmlWidth": 375,
+        "windowWidth": 375,
+        "hasHorizontalOverflow": false,
+        "hasSidebar": true,
+        "hasHeader": true,
+        "hasMain": true,
+        "hasContainer": true,
+        "button_count": 11,
+        "link_count": 6
+      },
+      "/settings": {
+        "bodyWidth": 375,
+        "bodyHeight": 800,
+        "htmlWidth": 375,
+        "windowWidth": 375,
+        "hasHorizontalOverflow": false,
+        "hasSidebar": true,
+        "hasHeader": true,
+        "hasMain": true,
+        "hasContainer": true,
+        "button_count": 10,
+        "link_count": 6
+      },
+      "/admin/users": {
+        "bodyWidth": 375,
+        "bodyHeight": 800,
+        "htmlWidth": 375,
+        "windowWidth": 375,
+        "hasHorizontalOverflow": false,
+        "hasSidebar": true,
+        "hasHeader": true,
+        "hasMain": true,
+        "hasContainer": true,
+        "button_count": 7,
+        "link_count": 6
+      },
+      "/login": {
+        "bodyWidth": 375,
+        "windowWidth": 375,
+        "hasHorizontalOverflow": false,
+        "hasMain": true
+      }
+    }
+  },
+  "tablet": {
+    "width": 768,
+    "height": 900,
+    "pages": {
+      "/work": {
+        "bodyWidth": 768,
+        "bodyHeight": 900,
+        "htmlWidth": 768,
+        "windowWidth": 768,
+        "hasHorizontalOverflow": false,
+        "hasSidebar": true,
+        "hasHeader": true,
+        "hasMain": true,
+        "hasContainer": true,
+        "button_count": 13,
+        "link_count": 6
+      },
+      "/qa": {
+        "bodyWidth": 768,
+        "bodyHeight": 900,
+        "htmlWidth": 768,
+        "windowWidth": 768,
+        "hasHorizontalOverflow": false,
+        "hasSidebar": true,
+        "hasHeader": true,
+        "hasMain": true,
+        "hasContainer": true,
+        "button_count": 8,
+        "link_count": 6
+      },
+      "/kb": {
+        "bodyWidth": 768,
+        "bodyHeight": 900,
+        "htmlWidth": 768,
+        "windowWidth": 768,
+        "hasHorizontalOverflow": false,
+        "hasSidebar": true,
+        "hasHeader": true,
+        "hasMain": true,
+        "hasContainer": true,
+        "button_count": 5,
+        "link_count": 6
+      },
+      "/workspace": {
+        "bodyWidth": 768,
+        "bodyHeight": 900,
+        "htmlWidth": 768,
+        "windowWidth": 768,
+        "hasHorizontalOverflow": false,
+        "hasSidebar": true,
+        "hasHeader": true,
+        "hasMain": true,
+        "hasContainer": true,
+        "button_count": 10,
+        "link_count": 6
+      },
+      "/settings": {
+        "bodyWidth": 768,
+        "bodyHeight": 900,
+        "htmlWidth": 768,
+        "windowWidth": 768,
+        "hasHorizontalOverflow": false,
+        "hasSidebar": true,
+        "hasHeader": true,
+        "hasMain": true,
+        "hasContainer": true,
+        "button_count": 9,
+        "link_count": 6
+      },
+      "/admin/users": {
+        "bodyWidth": 768,
+        "bodyHeight": 900,
+        "htmlWidth": 768,
+        "windowWidth": 768,
+        "hasHorizontalOverflow": false,
+        "hasSidebar": true,
+        "hasHeader": true,
+        "hasMain": true,
+        "hasContainer": true,
+        "button_count": 6,
+        "link_count": 6
+      },
+      "/login": {
+        "bodyWidth": 768,
+        "windowWidth": 768,
+        "hasHorizontalOverflow": false,
+        "hasMain": true
+      }
+    }
+  },
+  "desktop": {
+    "width": 1440,
+    "height": 900,
+    "pages": {
+      "/work": {
+        "bodyWidth": 1440,
+        "bodyHeight": 900,
+        "htmlWidth": 1440,
+        "windowWidth": 1440,
+        "hasHorizontalOverflow": false,
+        "hasSidebar": true,
+        "hasHeader": true,
+        "hasMain": true,
+        "hasContainer": true,
+        "button_count": 13,
+        "link_count": 6
+      },
+      "/qa": {
+        "bodyWidth": 1440,
+        "bodyHeight": 900,
+        "htmlWidth": 1440,
+        "windowWidth": 1440,
+        "hasHorizontalOverflow": false,
+        "hasSidebar": true,
+        "hasHeader": true,
+        "hasMain": true,
+        "hasContainer": true,
+        "button_count": 8,
+        "link_count": 6
+      },
+      "/kb": {
+        "bodyWidth": 1440,
+        "bodyHeight": 900,
+        "htmlWidth": 1440,
+        "windowWidth": 1440,
+        "hasHorizontalOverflow": false,
+        "hasSidebar": true,
+        "hasHeader": true,
+        "hasMain": true,
+        "hasContainer": true,
+        "button_count": 5,
+        "link_count": 6
+      },
+      "/workspace": {
+        "bodyWidth": 1440,
+        "bodyHeight": 900,
+        "htmlWidth": 1440,
+        "windowWidth": 1440,
+        "hasHorizontalOverflow": false,
+        "hasSidebar": true,
+        "hasHeader": true,
+        "hasMain": true,
+        "hasContainer": true,
+        "button_count": 10,
+        "link_count": 6
+      },
+      "/settings": {
+        "bodyWidth": 1440,
+        "bodyHeight": 900,
+        "htmlWidth": 1440,
+        "windowWidth": 1440,
+        "hasHorizontalOverflow": false,
+        "hasSidebar": true,
+        "hasHeader": true,
+        "hasMain": true,
+        "hasContainer": true,
+        "button_count": 9,
+        "link_count": 6
+      },
+      "/admin/users": {
+        "bodyWidth": 1440,
+        "bodyHeight": 900,
+        "htmlWidth": 1440,
+        "windowWidth": 1440,
+        "hasHorizontalOverflow": false,
+        "hasSidebar": true,
+        "hasHeader": true,
+        "hasMain": true,
+        "hasContainer": true,
+        "button_count": 6,
+        "link_count": 6
+      },
+      "/login": {
+        "bodyWidth": 1440,
+        "windowWidth": 1440,
+        "hasHorizontalOverflow": false,
+        "hasMain": true
+      }
+    }
+  }
+}
