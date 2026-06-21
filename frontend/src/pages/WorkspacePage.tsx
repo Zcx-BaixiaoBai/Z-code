@@ -5,8 +5,9 @@ import { useToast } from '../components/Toast';
 import { ContextRing } from '../components/ContextRing';
 import { RightPanel } from '../components/RightPanel';
 import { WorkspaceControls } from '../components/WorkspaceControls';
+import { useI18n } from '../i18n';
 
-type RightTab = 'none' | 'browser' | 'files' | 'code';
+type RightTab = 'none' | 'browser' | 'files' | 'code' | 'terminal' | 'sidechat';
 
 const STATUS_DOT: Record<string, string> = {
   idle: 'var(--text-tertiary)',
@@ -31,6 +32,7 @@ export const WorkspacePage: React.FC = () => {
   const [filesPath, setFilesPath] = useState<string>('.');
   const [filesLoading, setFilesLoading] = useState(false);
   const toast = useToast();
+  const { t } = useI18n();
 
   useEffect(() => { load(); }, []);
 
@@ -62,6 +64,8 @@ export const WorkspacePage: React.FC = () => {
   const plan = status?.plan;
   const cu = status?.computerUse;
   const context = status?.context;
+  const cuStatus = cu?.status || 'idle';
+  const cuStatusLabel = cuStatus === 'active' ? t('ws.cu.active') : cuStatus === 'blocked' ? t('ws.cu.blocked') : t('ws.cu.idle');
 
   return (
     <div className="flex h-full" style={{ backgroundColor: 'var(--bg-primary)' }}>
@@ -72,15 +76,15 @@ export const WorkspacePage: React.FC = () => {
               <Target size={18} style={{ color: 'var(--text-secondary)' }} />
             </div>
             <div>
-              <div className="text-base font-semibold" style={{ color: 'var(--text-primary)' }}>Workspace</div>
+              <div className="text-base font-semibold" style={{ color: 'var(--text-primary)' }}>{t('ws.title')}</div>
               <div className="text-xs" style={{ color: 'var(--text-tertiary)' }}>
-                Cockpit for Goal, Plan, and Computer Use (read-only here)
+                {t('ws.subtitle')}
               </div>
             </div>
             <div className="ml-3 flex items-center gap-1.5">
-              <span className="inline-block h-2 w-2 rounded-full" style={{ backgroundColor: STATUS_DOT[cu?.status || 'idle'] }} />
+              <span className="inline-block h-2 w-2 rounded-full" style={{ backgroundColor: STATUS_DOT[cuStatus] }} />
               <span className="text-xs font-medium" style={{ color: 'var(--text-secondary)' }}>
-                Computer Use: <span style={{ color: 'var(--text-primary)' }}>{cu?.status || 'idle'}</span>
+                {t('ws.cu.status', { status: cuStatusLabel })}
               </span>
             </div>
           </div>
@@ -96,7 +100,7 @@ export const WorkspacePage: React.FC = () => {
           {/* Goal -- read-only summary */}
           <section className="surface p-5">
             <div className="flex items-center gap-2 text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>
-              <Target size={16} /> Goal
+              <Target size={16} /> {t('ws.goal.title')}
             </div>
             {goal?.title ? (
               <>
@@ -109,7 +113,7 @@ export const WorkspacePage: React.FC = () => {
               </>
             ) : (
               <div className="mt-2 text-sm" style={{ color: 'var(--text-tertiary)' }}>
-                No goal set. Use <b style={{ color: 'var(--text-secondary)' }}>Work</b> with the Goal toggle on, or set one from the Work composer.
+                {t('ws.goal.empty')} <b style={{ color: 'var(--text-secondary)' }}>{t('nav.work')}</b> {t('ws.goal.empty2')}
               </div>
             )}
           </section>
@@ -117,10 +121,10 @@ export const WorkspacePage: React.FC = () => {
           {/* Plan -- read-only steps */}
           <section className="surface p-5">
             <div className="flex items-center gap-2 text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>
-              <ListChecks size={16} /> Plan
+              <ListChecks size={16} /> {t('ws.plan.title')}
               {plan?.currentStep ? (
                 <span className="text-xs font-normal" style={{ color: 'var(--text-tertiary)' }}>
-                  &middot; current: {plan.currentStep}
+                  &middot; {t('ws.plan.current', { step: plan.currentStep })}
                 </span>
               ) : null}
             </div>
@@ -135,7 +139,7 @@ export const WorkspacePage: React.FC = () => {
               </ol>
             ) : (
               <div className="mt-2 text-sm" style={{ color: 'var(--text-tertiary)' }}>
-                No plan steps yet. Open <b style={{ color: 'var(--text-secondary)' }}>Work</b> with the Plan toggle on to have the agent auto-generate steps.
+                {t('ws.plan.empty')} <b style={{ color: 'var(--text-secondary)' }}>{t('nav.work')}</b> {t('ws.plan.empty2')}
               </div>
             )}
           </section>
@@ -143,20 +147,20 @@ export const WorkspacePage: React.FC = () => {
           {/* Computer Use -- read-only status + tools */}
           <section className="surface p-5">
             <div className="flex items-center gap-2 text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>
-              <MonitorSmartphone size={16} /> Computer Use
+              <MonitorSmartphone size={16} /> {t('ws.cu.title')}
               <span
                 className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium"
                 style={{
-                  borderColor: cu?.status === 'active' ? 'rgba(34,197,94,0.3)' : 'var(--border-subtle)',
-                  color: cu?.status === 'active' ? 'var(--success)' : 'var(--text-tertiary)',
-                  backgroundColor: cu?.status === 'active' ? 'rgba(34,197,94,0.1)' : 'transparent',
+                  borderColor: cuStatus === 'active' ? 'rgba(34,197,94,0.3)' : 'var(--border-subtle)',
+                  color: cuStatus === 'active' ? 'var(--success)' : 'var(--text-tertiary)',
+                  backgroundColor: cuStatus === 'active' ? 'rgba(34,197,94,0.1)' : 'transparent',
                 }}
               >
-                <span className="inline-block h-1.5 w-1.5 rounded-full" style={{ backgroundColor: STATUS_DOT[cu?.status || 'idle'] }} />
-                {cu?.status || 'idle'}
+                <span className="inline-block h-1.5 w-1.5 rounded-full" style={{ backgroundColor: STATUS_DOT[cuStatus] }} />
+                {cuStatusLabel}
               </span>
             </div>
-            <div className="mt-3 text-xs font-semibold" style={{ color: 'var(--text-tertiary)' }}>Active tools</div>
+            <div className="mt-3 text-xs font-semibold" style={{ color: 'var(--text-tertiary)' }}>{t('ws.cu.tools')}</div>
             {cu?.activeTools && cu.activeTools.length > 0 ? (
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {cu.activeTools.map((tool: string) => (
@@ -167,7 +171,7 @@ export const WorkspacePage: React.FC = () => {
               </div>
             ) : (
               <div className="mt-2 text-sm" style={{ color: 'var(--text-tertiary)' }}>
-                No tools active. Use <b style={{ color: 'var(--text-secondary)' }}>Work</b> with the Computer Use toggle on to engage the screen indicator.
+                {t('ws.cu.toolsEmpty')} <b style={{ color: 'var(--text-secondary)' }}>{t('nav.work')}</b> {t('ws.cu.toolsEmpty2')}
               </div>
             )}
           </section>

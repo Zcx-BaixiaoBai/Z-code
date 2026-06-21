@@ -37,6 +37,12 @@ class DispatchRequest(BaseModel):
     model: str = Field(default="default", max_length=64)
     permissions: List[str] = Field(default_factory=list, max_length=16)
     goal_title: Optional[str] = Field(default=None, max_length=256)
+    # M5: sandbox mode (worktree | read-only)
+    sandbox: Optional[str] = Field(default=None, max_length=16)
+    # M7: explicit kb_id; lets dispatch pick defaultForKb from admin settings
+    kb_id: Optional[str] = Field(default=None, max_length=64)
+    # L1: operator-edited plan
+    edited_plan: Optional[List[str]] = Field(default=None, max_length=16)
 
 
 async def _sse_pack(payload: dict) -> bytes:
@@ -88,8 +94,19 @@ def _active_tools(req: "DispatchRequest") -> List[str]:
 
 async def _compose_dispatch_answer(req: "DispatchRequest", db: Session) -> dict:
     """Build the full dispatch payload (same shape as the non-streaming endpoint)."""
-    model_endpoint = os.getenv("LLM_WIKI_ENDPOINT", "").strip()
-    model_name = req.model or os.getenv("LLM_WIKI_MODEL", "").strip() or "default"
+    # v15-llm-config: look up the model's provider config from admin
+    # settings, falling back to env vars. The apiKeyEnv on a ModelItem is
+    # the *name* of an env var on the server; we resolve its value here so
+    # the key itself never travels to the browser.
+    from app.routers.settings_router import resolve_model_config, _pick_default_model_for_kb
+    effective_model = req.model
+    if (not effective_model or effective_model == "default") and req.kb_id:
+        # M7: when the operator did not pick a specific model, fall back
+        # to the admin-configured default for the active KB.
+        effective_model = _pick_default_model_for_kb(db, req.kb_id) or "default"
+    _model_cfg = resolve_model_config(db, effective_model)
+    model_endpoint = _model_cfg["baseUrl"]
+    model_name = _model_cfg["modelName"] or effective_model or "default"
 
     system_lines = [
         "You are Z-code, the enterprise knowledge agent.",
@@ -101,23 +118,115 @@ async def _compose_dispatch_answer(req: "DispatchRequest", db: Session) -> dict:
         system_lines.append("The user has Plan enabled; outline the steps you will take.")
     if req.computer_use:
         system_lines.append("Computer-Use is enabled; you may call terminal/browser tools.")
+        # H4: when computer-use is on AND a sensitive permission
+        # ('web', 'edit', or 'run') is granted, the dispatch asks the
+        # operator to approve before any tool call. The frontend reads
+        # this from the response and pops the InlineApprovalBar.
+        if any(p in req.permissions for p in ("web", "edit", "run")):
+            return {
+                "answer": "",
+                "confidence": 0.0,
+                "model": model_name,
+                "plan_steps": (req.edited_plan if (req.plan and req.edited_plan) else _build_plan(req.question)) if req.plan else [],
+                "tools": _active_tools(req),
+                "requires_approval": {
+                    "tool": "computer_use",
+                    "description": f"Computer-Use is enabled with the following permissions: {', '.join(req.permissions)}. Approve to allow tool calls.",
+                    "detail": "web/edit/run tool execution",
+                },
+            }
     if req.permissions:
         system_lines.append(f"Granted permissions: {', '.join(req.permissions)}.")
     system_prompt = " \n".join(system_lines)
 
     if model_endpoint:
-        payload = {
-            "model": model_name,
-            "messages": [
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": req.question},
-            ],
-            "temperature": 0.2,
-        }
-        async with httpx.AsyncClient(timeout=60) as client:
-            resp = await client.post(model_endpoint, json=payload)
-            resp.raise_for_status()
-            data = resp.json()
+        protocol = _model_cfg.get("provider") or "openai-chat"
+        if protocol == "anthropic-messages":
+            # M6: Anthropic Messages API shape. The system prompt goes
+            # to a top-level `system` field, only the user turn in
+            # `messages`. Auth is x-api-key + anthropic-version.
+            payload = {
+                "model": model_name,
+                "max_tokens": 1024,
+                "system": system_prompt,
+                "messages": [{"role": "user", "content": req.question}],
+            }
+            headers = {
+                "anthropic-version": "2023-06-01",
+                "content-type": "application/json",
+            }
+            if _model_cfg.get("apiKey"):
+                headers["x-api-key"] = _model_cfg["apiKey"]
+        else:
+            payload = {
+                "model": model_name,
+                "messages": [
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": req.question},
+                ],
+                "temperature": 0.2,
+            }
+            headers = {}
+            if _model_cfg.get("apiKey"):
+                headers["Authorization"] = "Bearer " + _model_cfg["apiKey"]
+        try:
+            async with httpx.AsyncClient(timeout=60) as client:
+                resp = await client.post(model_endpoint, json=payload, headers=headers)
+                resp.raise_for_status()
+                data = resp.json()
+            if protocol == "anthropic-messages":
+                answer = None
+                content = (data or {}).get("content") or []
+                if isinstance(content, list):
+                    for blk in content:
+                        if isinstance(blk, dict) and blk.get("type") == "text":
+                            answer = (answer or "") + (blk.get("text") or "")
+                if not answer:
+                    answer = (data or {}).get("completion") or str(data)
+            else:
+                answer = None
+                if isinstance(data, dict):
+                    choices = data.get("choices") or []
+                    if choices:
+                        message = choices[0].get("message") or {}
+                        answer = message.get("content")
+                    if not answer:
+                        answer = data.get("answer") or data.get("output") or data.get("text")
+                if not answer:
+                    answer = str(data)
+        except Exception as _upstream_err:
+            # v15-fallback: the admin configured a model but the upstream
+            # is unreachable / unauthorized / timed out. Fall back to a
+            # KB-grounded reply that names the configured model so the
+            # operator knows what happened. The dispatch should always
+            # return *something* dispatchable so the front-end can render.
+            try:
+                relevant = await QAService._search_knowledge_base(db, req.question, kb_id=None)
+            except Exception:
+                relevant = []
+            if relevant:
+                context = QAService._build_context(relevant)
+                fallback_answer = (
+                    f"Configured model `{model_name}` at `{model_endpoint}` is unavailable "
+                    f"({type(_upstream_err).__name__}). Falling back to knowledge-base answer:\n\n"
+                    f"{context}"
+                )
+                confidence = 0.55
+            else:
+                fallback_answer = (
+                    f"Configured model `{model_name}` is unreachable ({type(_upstream_err).__name__}). "
+                    f"No knowledge-base match either. Please check the provider URL and the "
+                    f"`{_model_cfg.get('provider') or 'provider'}` configuration in Settings -> Models & Skills."
+                )
+                confidence = 0.0
+            return {
+                "answer": fallback_answer,
+                "confidence": confidence,
+                "model": model_name,
+                "fallback_reason": str(_upstream_err)[:200],
+                "plan_steps": (req.edited_plan if (req.plan and req.edited_plan) else _build_plan(req.question)) if req.plan else [],
+                "tools": _active_tools(req) if req.computer_use else [],
+            }
         answer = None
         if isinstance(data, dict):
             choices = data.get("choices") or []
@@ -132,7 +241,7 @@ async def _compose_dispatch_answer(req: "DispatchRequest", db: Session) -> dict:
             "answer": answer.strip(),
             "confidence": 0.9,
             "model": model_name,
-            "plan_steps": _build_plan(req.question) if req.plan else [],
+            "plan_steps": (req.edited_plan if (req.plan and req.edited_plan) else _build_plan(req.question)) if req.plan else [],
             "tools": _active_tools(req) if req.computer_use else [],
         }
 
@@ -142,11 +251,13 @@ async def _compose_dispatch_answer(req: "DispatchRequest", db: Session) -> dict:
             "answer": (
                 f"I could not find a confident match in the knowledge base for: "
                 f"\"{req.question[:120]}\".\n\nTry a more specific query, or ask "
-                f"an admin to add relevant documents."
+                f"an admin to add relevant documents.\n\n"
+                f"_No LLM endpoint configured; this is a templated answer._"
             ),
             "confidence": 0.0,
             "model": model_name,
-            "plan_steps": _build_plan(req.question) if req.plan else [],
+            "_template_fallback": True,
+            "plan_steps": (req.edited_plan if (req.plan and req.edited_plan) else _build_plan(req.question)) if req.plan else [],
             "tools": _active_tools(req) if req.computer_use else [],
         }
     context = QAService._build_context(relevant)
@@ -158,11 +269,17 @@ async def _compose_dispatch_answer(req: "DispatchRequest", db: Session) -> dict:
         f"{context}\n\n"
         f"_(grounded in {match_count} chunk(s); top match score {top_score})_"
     )
+    templated = not bool(_model_cfg.get("apiKey") and _model_cfg.get("baseUrl"))
+    if templated:
+        # I1: surface the templated origin so the operator does not
+        # mistake a KB fallback for an LLM reply.
+        answer += "\n\n_No LLM endpoint configured; this is a templated answer._"
     return {
         "answer": answer,
         "confidence": confidence,
         "model": model_name,
-        "plan_steps": _build_plan(req.question) if req.plan else [],
+        "_template_fallback": templated,
+        "plan_steps": (req.edited_plan if (req.plan and req.edited_plan) else _build_plan(req.question)) if req.plan else [],
         "tools": _active_tools(req) if req.computer_use else [],
     }
 

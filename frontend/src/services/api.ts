@@ -1,4 +1,4 @@
-﻿const BASE_URL = import.meta.env.VITE_API_URL || '';  // empty -> same-origin -> vite proxy in dev, nginx in prod
+const BASE_URL = import.meta.env.VITE_API_URL || '';  // empty -> same-origin -> vite proxy in dev, nginx in prod
 
 class ApiClient {
   private token: string | null = null;
@@ -26,7 +26,7 @@ class ApiClient {
     };
     if (token) headers['Authorization'] = `Bearer ${token}`;
 
-    // v7-字段-1: always send the httpOnly cookie too. `credentials: 'include'`
+    // v7-??????-1: always send the httpOnly cookie too. `credentials: 'include'`
     // is required so the browser attaches cookies for cross-origin requests
     // (Vite dev on :3000 -> FastAPI on :8000 is cross-origin).
     const response = await fetch(`${BASE_URL}${endpoint}`, {
@@ -36,8 +36,21 @@ class ApiClient {
     });
     if (response.status === 401) {
       this.clearToken();
-      window.location.href = '/login';
-      throw new Error('Unauthorized');
+      // v13-fix: try to surface the server's error message (e.g. 'Invalid
+      // username or password') instead of the generic 'Unauthorized'.
+      let detail = 'Unauthorized';
+      try {
+        const body = await response.clone().json();
+        if (body && body.detail) detail = String(body.detail);
+      } catch { /* response not JSON, keep generic message */ }
+      // Only force-redirect to /login if we are NOT already there -- otherwise
+      // the redirect kills the page state and the LoginPage cannot show the
+      // error message we just extracted.
+      const path = window.location.pathname;
+      if (path !== '/login' && path !== '/register') {
+        window.location.href = '/login';
+      }
+      throw new Error(detail);
     }
     if (!response.ok) {
       const error = await response.json().catch(() => ({ detail: 'Request failed' }));
@@ -81,12 +94,12 @@ export const authApi = {
   setPermission: (identityId: string, resourceType: string, actions: string[], resourceId?: string) =>
     client.post(`/api/v1/auth/identities/${identityId}/permissions`, { resource_type: resourceType, actions, resource_id: resourceId }),
   getIdentityPermissions: (identityId: string) => client.get(`/api/v1/auth/identities/${identityId}/permissions`),
-  // v7-字段-2/3: toggle user is_active / set token_limit
+  // v7-??????-2/3: toggle user is_active / set token_limit
   updateUser: (userId: string, data: { is_active?: boolean; token_limit?: number }) => client.request(`/api/v1/auth/users/${userId}`, { method: 'PATCH', body: JSON.stringify(data) }),
-  // v7-字段-4: reset a user's password (admin only). Returns the new password when generated=true.
+  // v7-??????-4: reset a user's password (admin only). Returns the new password when generated=true.
   resetPassword: (userId: string, data: { new_password?: string; generated?: boolean } = {}) =>
     client.request(`/api/v1/auth/users/${userId}/reset-password`, { method: 'POST', body: JSON.stringify(data) }),
-  // v7-字段-5: delete a user, optionally transferring ownership of KBs/docs/QA history.
+  // v7-??????-5: delete a user, optionally transferring ownership of KBs/docs/QA history.
   deleteUser: (userId: string, opts: { transfer_to?: string; force?: boolean } = {}) => {
     const qs = new URLSearchParams();
     if (opts.transfer_to) qs.set('transfer_to', opts.transfer_to);
@@ -130,12 +143,36 @@ export const workspaceApi = {
   updatePlan: (payload: { current_step?: string; steps?: string[] }) => client.put('/api/v1/workspace/plan', payload),
   updateComputerUse: (payload: { status?: string; active_tools?: string[] }) => client.put('/api/v1/workspace/computer-use', payload),
   listFiles: (path?: string) => client.get(`/api/v1/workspace/files?path=${encodeURIComponent(path || '.')}`),
+  probeCapabilities: (capabilities: string[]) =>
+    client.post('/api/v1/workspace/capabilities/probe', { capabilities }),
+  // v12-fix: Code tab preview. Returns {kind, content, ...} for text or base64 for binary.
+  getFile: (path: string) => client.get(`/api/v1/workspace/file?path=${encodeURIComponent(path)}`),
+};
+
+export const terminalApi = {
+  run: (command: string, cwd?: string, timeout_s = 10) =>
+    client.post('/api/v1/workspace/terminal/run', { command, cwd, timeout_s }),
+  buffer: (pid: string) => client.get(`/api/v1/workspace/terminal/buffer/${pid}`),
+  kill: (pid: string) => client.post('/api/v1/workspace/terminal/kill', { pid }),
+};
+
+export const workSessionsApi = {
+  list: () => client.get('/api/v1/work/sessions'),
+  get: (id: string) => client.get(`/api/v1/work/sessions/${id}`),
+  create: (title: string, initial_goal: string, session_id?: string) =>
+    client.post('/api/v1/work/sessions', { title, initial_goal, session_id }),
+  update: (id: string, body: { title?: string; initial_goal?: string }) =>
+    client.request(`/api/v1/work/sessions/${id}`, { method: 'PATCH', body: JSON.stringify(body) }),
+  remove: (id: string) => client.request(`/api/v1/work/sessions/${id}`, { method: 'DELETE' }),
 };
 
 export const settingsApi = {
   getSettings: () => client.get('/api/v1/settings'),
   updateOperator: (payload: { language?: string; theme?: string; notifications?: boolean; default_kb?: string | null; default_kb_name?: string | null }) => client.put('/api/v1/settings/operator', payload),
   updateAdmin: (payload: Record<string, unknown>) => client.put('/api/v1/settings/admin', payload),
+  listProviders: () => client.get('/api/v1/settings/providers'),
+  testModel: (payload: { provider?: string; baseUrl?: string; apiKeyEnv?: string; modelName?: string; modelId?: string }) =>
+    client.post('/api/v1/settings/test-model', payload),
 };
 
 export default client;
@@ -163,6 +200,8 @@ export const workApi = {
   // v8-B12: history endpoints (per-user, persisted on backend)
   history: (limit = 50) => client.get('/api/v1/work/history?limit=' + limit),
   clearHistory: () => client.delete('/api/v1/work/history'),
+  // v13: sessions endpoint (group history by goal_title for left sidebar)
+  sessions: () => client.get('/api/v1/work/sessions'),
 };
 
 

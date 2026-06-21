@@ -1,4 +1,4 @@
-﻿@tailwind base;
+@tailwind base;
 @tailwind components;
 @tailwind utilities;
 
@@ -49,11 +49,20 @@
     border-radius: 4px;
   }
   .input-field:focus-visible,
-  textarea:focus-visible,
-  .composer-input:focus-visible {
+  textarea:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 0;
     border-color: var(--accent);
+  }
+  /* v16-followup: composer textareas should not paint ANY focus frame.
+     The shell border + drop shadow is the entire focus story. */
+  .composer-input:focus-visible,
+  .composer-input:focus,
+  .qa-composer-input:focus-visible,
+  .qa-composer-input:focus {
+    outline: none !important;
+    box-shadow: none !important;
+    border-color: transparent !important;
   }
   /* WCAG 2.3.3 honor user motion preference */
   @media (prefers-reduced-motion: reduce) {
@@ -618,8 +627,12 @@
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 .composer-shell:focus-within {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent), 0 8px 32px rgba(37, 99, 235, 0.18);
+  /* v16-followup: do NOT paint a focus frame. The 1px border + drop
+     shadow at rest is enough; the textarea cursor is the focus
+     indicator. Adding any extra ring here just looks like a
+     double frame. */
+  border-color: var(--border-default);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.28);
 }
 
 .composer-toolbar {
@@ -772,7 +785,359 @@
   color: var(--text-primary);
 }
 
+/* v14-refined: round icon button (+ / permissions) in the composer footer.
+   Softer than v14: hairline border, no saturated accent fill when active. */
+.composer-icon-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  min-width: 26px;
+  padding: 0 6px;
+  gap: 4px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: var(--text-tertiary);
+  transition: all 0.12s ease;
+}
+.composer-icon-btn:hover {
+  border-color: var(--border-subtle);
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+.composer-icon-btn-on {
+  border-color: var(--border-subtle);
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+.composer-icon-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 14px;
+  height: 14px;
+  padding: 0 3px;
+  font-size: 9px;
+  font-weight: 700;
+  border-radius: 999px;
+  background-color: var(--text-tertiary);
+  color: var(--bg-primary);
+  margin-left: 2px;
+}
+
+/* v14: status text in composer footer */
+.composer-footer-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-tertiary);
+  font-size: 11px;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  min-width: 0;
+}
+.composer-status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+  background-color: var(--bg-tertiary);
+  color: var(--text-secondary);
+}
+
+/* v14: small inline mini button (next queued) */
+.composer-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: var(--text-tertiary);
+  font-size: 11px;
+  transition: all 0.15s ease;
+}
+.composer-mini-btn:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-tertiary);
+}
+
+/* v14-refined: model dropdown trigger button (no more inline pills) */
+.composer-model-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 8px 0 9px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  transition: all 0.12s ease;
+}
+.composer-model-trigger:hover {
+  border-color: var(--border-subtle);
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+.composer-model-trigger.is-open {
+  border-color: var(--border-subtle);
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+.composer-model-trigger-label {
+  max-width: 90px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* v14-refined: popover base. Hairline border, light shadow, no heavy accent. */
+.composer-popover {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 8px);
+  z-index: 60;
+  min-width: 220px;
+  max-width: 320px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-secondary);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  padding: 4px;
+  animation: soft-in 0.15s ease-out both;
+}
+.composer-popover-up {
+  transform-origin: bottom left;
+}
+.composer-popover-perms {
+  min-width: 240px;
+}
+.composer-popover-models {
+  min-width: 200px;
+}
+.composer-popover-section {
+  padding: 4px 4px 6px 4px;
+}
+.composer-popover-section + .composer-popover-section {
+  border-top: 1px solid var(--border-subtle);
+  margin-top: 4px;
+  padding-top: 8px;
+}
+.composer-popover-title {
+  padding: 2px 10px 5px 10px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-tertiary);
+}
+.composer-popover-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.composer-popover-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  transition: background-color 0.1s ease;
+}
+.composer-popover-toggle:hover {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+.composer-popover-toggle.is-on {
+  background-color: transparent;
+  color: var(--text-primary);
+}
+.composer-popover-toggle.is-warn {
+  color: #fbbf24;
+}
+.composer-popover-hint {
+  padding: 0 10px 4px 32px;
+  font-size: 11px;
+  color: var(--text-tertiary);
+  line-height: 1.35;
+}
+.composer-popover-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 2px 4px 4px 4px;
+}
+.composer-popover-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background-color: transparent;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: capitalize;
+  transition: all 0.12s ease;
+}
+.composer-popover-pill:hover {
+  border-color: var(--border-default);
+  color: var(--text-primary);
+}
+.composer-popover-pill.is-on {
+  border-color: var(--border-default);
+  color: var(--text-primary);
+}
+.composer-popover-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 2px 4px 4px 4px;
+}
+.composer-popover-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background-color: transparent;
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+.composer-popover-empty {
+  padding: 6px 12px;
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+.composer-popover-perms-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 2px 4px 4px 4px;
+}
+.composer-popover-perm-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: var(--text-secondary);
+  text-align: left;
+  transition: background-color 0.1s ease;
+}
+.composer-popover-perm-row:hover {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+.composer-popover-perm-row.is-on {
+  color: var(--text-primary);
+}
+.composer-popover-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  border: 1px solid var(--border-default);
+  background-color: transparent;
+  color: var(--bg-primary);
+  flex-shrink: 0;
+  transition: all 0.1s ease;
+}
+.composer-popover-check.is-checked {
+  background-color: var(--text-primary);
+  border-color: var(--text-primary);
+}
+.composer-popover-perm-hint {
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+/* v20-popover-rows: stack label + hint vertically so neither gets
+   squeezed to 0px by a long hint. The check mark sits in the
+   top-right corner of the row (absolute) so the label can use the
+   full row width. */
+.composer-model-row {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  width: 100%;
+  padding: 7px 28px 7px 10px;  /* extra right padding for the check */
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  text-align: left;
+  transition: background-color 0.1s ease;
+}
+.composer-model-row:hover {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+.composer-model-row.is-on {
+  color: var(--text-primary);
+}
+.composer-model-row-label {
+  display: block;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  width: 100%;
+}
+.composer-model-row-hint {
+  display: block;
+  font-size: 11px;
+  color: var(--text-tertiary);
+  white-space: normal;
+  word-break: break-word;
+  line-height: 1.4;
+  min-width: 0;
+  width: 100%;
+}
+.composer-model-row-check {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+
+/* v14: composer shell simplified - the toolbar above the textarea is gone.
+   Keep the shell anchored: footer items float on the bottom row. */
+.composer-shell {
+  position: relative;
+}
+
 /* Queue strip */
+
 .composer-queue-strip {
   display: flex;
   flex-direction: column;
@@ -1011,8 +1376,9 @@
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 .qa-composer-shell:focus-within {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent), 0 6px 24px rgba(37, 99, 235, 0.16);
+  /* v16-followup: see .composer-shell above -- no extra focus frame. */
+  border-color: var(--border-default);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22);
 }
 .qa-composer-input {
   width: 100%;

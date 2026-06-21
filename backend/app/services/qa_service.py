@@ -125,20 +125,37 @@ class QAService:
 
     @staticmethod
     async def _generate_answer(question: str, context: str, relevant_chunks: List[Dict] | None = None) -> Dict:
-        model_endpoint = os.getenv("LLM_WIKI_ENDPOINT", "").strip()
-        model_name = os.getenv("LLM_WIKI_MODEL", "").strip()
+        from app.routers.settings_router import resolve_model_config
+        # _generate_answer is currently called without a Session; fall back
+        # to env-var-based config in that case. The router endpoints supply
+        # a Session and use their own LLM dispatch path.
+        try:
+            from app.database.connection import SessionLocal
+            with SessionLocal() as _s:
+                _cfg = resolve_model_config(_s, "default")
+        except Exception:
+            _cfg = {
+                "baseUrl": os.getenv("LLM_WIKI_ENDPOINT", "").strip(),
+                "apiKey":  os.getenv("LLM_WIKI_API_KEY", "").strip(),
+                "modelName": os.getenv("LLM_WIKI_MODEL", "").strip() or "default",
+            }
+        model_endpoint = _cfg["baseUrl"]
+        model_name = _cfg["modelName"] or "default"
 
         if model_endpoint:
             payload = {
-                "model": model_name or "default",
+                "model": model_name,
                 "messages": [
                     {"role": "system", "content": "You are an enterprise knowledge assistant. Answer using the supplied knowledge context when available. If the context is insufficient, say so clearly and ask a focused follow-up."},
                     {"role": "user", "content": f"Question: {question}\n\nKnowledge context:\n{context}"},
                 ],
                 "temperature": 0.2,
             }
+            headers = {}
+            if _cfg.get("apiKey"):
+                headers["Authorization"] = "Bearer " + _cfg["apiKey"]
             async with httpx.AsyncClient(timeout=60) as client:
-                resp = await client.post(model_endpoint, json=payload)
+                resp = await client.post(model_endpoint, json=payload, headers=headers)
                 resp.raise_for_status()
                 data = resp.json()
 

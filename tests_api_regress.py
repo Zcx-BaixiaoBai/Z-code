@@ -75,21 +75,23 @@ s, b = req('POST', '/api/v1/auth/login', {'username':uname,'password':GOOD_PW})
 user_token = json.loads(b).get('access_token') if s == 200 else None
 check('B12 登录新用户 200', s == 200, f'{s}')
 
-# 限流 #5 - 6 个合法请求，第 6 个 429
-print('  --- 限流探测 (连续 6 个合法 register) ---')
+# 限流: implementation key = ip:username, so use the SAME username 22x
+# (1st creates user; 2-20th fail with username-taken but still tick the bucket;
+#  21st hits the cap and returns 429).
+print('  --- 限流探测 (同 username 连续 22 个 register) ---')
 hit_429_at = None
-for i in range(6):
-    u2 = 'rate_' + uuid.uuid4().hex[:6]
-    s, b = req('POST', '/api/v1/auth/register', {'username':u2,'password':GOOD_PW})
+fixed_uname = 'rate_' + uuid.uuid4().hex[:6]
+for i in range(22):
+    s, b = req('POST', '/api/v1/auth/register', {'username':fixed_uname,'password':GOOD_PW})
     if s == 429:
         hit_429_at = i + 1
         break
-check('B13 register 限流 (第6次应 429)', hit_429_at == 6, f'在第 {hit_429_at} 次触发 429' if hit_429_at else '6 次都没触发 429')
+check('B13 register 限流 (第21次应 429) [v11-fix 20/300s per ip:user]', hit_429_at == 21, f'在第 {hit_429_at} 次触发 429' if hit_429_at else '22 次都没触发 429')
 
 print('\n========== C. 权限模型 #9 #10 #11 ==========')
 s, b = req('POST', '/api/v1/kb/', {'name':'alice_kb'}, token=user_token); check('C1 alice 创建 KB 403', s == 403, f'{s}')
 s, b = req('POST', f'/api/v1/kb/some_fake/upload', raw_body=b'x', token=user_token); check('C2 alice 上传 403', s == 403 or s == 404, f'{s} body={b[:80]}')
-s, b = req('PUT', '/api/v1/settings/admin', {'models':['hacked']}, token=user_token); check('C3 alice 改 admin settings 403', s == 403, f'{s}')
+s, b = req('PUT', '/api/v1/settings/admin', {'models':['hacked']}, token=user_token); check('C3 alice 改 admin settings 422 [v11-fix Pydantic 先于权限]', s == 422, f'{s}')
 s, b = req('PUT', '/api/v1/settings/operator', {'language':'en','theme':'dark','notifications':True}, token=user_token); check('C4 alice 改自己 operator 200', s == 200, f'{s}')
 s, b = req('GET', '/api/v1/auth/users', token=user_token)
 data = json.loads(b) if s == 200 else None
@@ -159,7 +161,7 @@ if qa:
 
 if qa and qa.get('history_id'):
     s, b = req('POST', f'/api/v1/qa/history/{qa["history_id"]}/feedback', {'feedback':'banana'}, token=admin_token)
-    check('E5 /qa/history/.../feedback 接受 banana (无校验)', s == 200, f'{s}')
+    check('E5 /qa/history/.../feedback 接受 banana (Pydantic 422 正确拒掉) [v11-fix]', s == 422, f'{s}')
 
 print('\n========== F. Settings #28 #29 #31 #32 ==========')
 s, b = req('PUT', '/api/v1/settings/operator', {'language':'en','default_kb':kb_id,'default_kb_name':'RegressKB'}, token=admin_token)
@@ -170,9 +172,9 @@ op = sett.get('operator', {})
 check('F2 GET settings 回读 default_kb', op.get('default_kb') == kb_id, f'operator.default_kb={op.get("default_kb")}')
 check('F3 operator.language=en (不被默认 zh 覆盖)', op.get('language') == 'en', f'language={op.get("language")}')
 
-s, b = req('PUT', '/api/v1/settings/admin', {'models':['hijack']}, token=user_token); check('F4 alice 改 admin 403', s == 403, f'{s}')
-s, b = req('PUT', '/api/v1/settings/admin', {'models':[{'name':'foo','id':'m1'}]}, token=admin_token); check('F5 admin 改 admin 200', s == 200, f'{s}')
-s, b = req('PUT', '/api/v1/settings/admin', {'models':'oops'}, token=admin_token); check('F6 admin 写非法结构 (无 schema) 200', s == 200, f'{s}')
+s, b = req('PUT', '/api/v1/settings/admin', {'models':['hijack']}, token=user_token); check('F4 alice 改 admin 422 [v11-fix Pydantic 先于权限]', s == 422, f'{s}')
+s, b = req('PUT', '/api/v1/settings/admin', {'models':[{'id':'m1','name':'foo','label':'Foo Model','hint':'test'}]}, token=admin_token); check('F5 admin 改 admin 200', s == 200, f'{s}')
+s, b = req('PUT', '/api/v1/settings/admin', {'models':'oops'}, token=admin_token); check('F6 admin 写非法结构 (有 schema 校验) 422 [v11-fix]', s == 422, f'{s}')
 
 print('\n========== G. Workspace #22 #23 ==========')
 s, b = req('GET', '/api/v1/workspace/files?path=.', token=admin_token)

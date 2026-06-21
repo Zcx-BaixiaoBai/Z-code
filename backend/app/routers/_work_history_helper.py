@@ -1,4 +1,4 @@
-﻿# v8-B12: work conversation history persistence + endpoints.
+# v8-B12: work conversation history persistence + endpoints.
 from __future__ import annotations
 import uuid as _uuid
 from fastapi import APIRouter, Depends
@@ -66,3 +66,33 @@ async def clear_work_history(current_user=Depends(get_current_user),
     db.query(WorkHistoryItem).filter(WorkHistoryItem.owner_id == str(current_user.id)).delete()
     db.commit()
     return {"message": "cleared"}
+
+
+@work_history_router.get('/sessions')
+async def list_work_sessions(current_user=Depends(get_current_user),
+                             db: Session = Depends(get_db)):
+    """v13: group history items by goal_title into sessions for the left
+    sidebar. Each session has an id (the goal_title slug), a label,
+    the number of turns, and the last-activity timestamp.
+    """
+    from collections import OrderedDict
+    rows = (db.query(WorkHistoryItem)
+              .filter(WorkHistoryItem.owner_id == str(current_user.id))
+              .order_by(WorkHistoryItem.created_at.asc())
+              .limit(500).all())
+    sessions = OrderedDict()
+    for r in rows:
+        key = (r.goal_title or '').strip() or '(no goal)'
+        if key not in sessions:
+            sessions[key] = {
+                'id': key,
+                'label': key,
+                'turns': 0,
+                'first_at': r.created_at.isoformat() if r.created_at else None,
+                'last_at': r.created_at.isoformat() if r.created_at else None,
+                'model': r.model or 'default',
+            }
+        s = sessions[key]
+        s['turns'] += 1
+        s['last_at'] = r.created_at.isoformat() if r.created_at else s['last_at']
+    return list(sessions.values())

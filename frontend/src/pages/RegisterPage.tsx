@@ -1,12 +1,14 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { UserPlus, LogIn } from 'lucide-react';
 import { authApi } from '../services/api';
 import client from '../services/api';
 import { ZCodeLogo } from '../components/ZCodeLogo';
 import { useToast } from '../components/Toast';
+import { useI18n } from '../i18n';
 
 export const RegisterPage: React.FC = () => {
+  const { t } = useI18n();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
@@ -21,7 +23,7 @@ export const RegisterPage: React.FC = () => {
     setError('');
     if (!username.trim() || !password.trim()) return;
     if (password !== confirm) {
-      setError('Passwords do not match');
+      setError(t('register.mismatch'));
       return;
     }
     setLoading(true);
@@ -31,14 +33,14 @@ export const RegisterPage: React.FC = () => {
         password,
         display_name: displayName.trim() || username.trim(),
       });
-      toast.success('Account created. Signing you in...');
+      toast.success(t('register.success'));
       // Auto-login after registration
       const loginRes = await authApi.login(username.trim(), password);
       client.setToken(loginRes.access_token);
       localStorage.setItem('user', JSON.stringify(loginRes.user));
       navigate('/');
     } catch (err: any) {
-      setError(err?.message || 'Registration failed');
+      setError(err?.message || t('register.failed'));
     } finally {
       setLoading(false);
     }
@@ -55,16 +57,16 @@ export const RegisterPage: React.FC = () => {
             <ZCodeLogo size={48} />
           </div>
           <h1 className="text-2xl font-bold" style={{ color: 'var(--text-primary)' }}>
-            Create your Z-code account
+            {t('register.title')}
           </h1>
           <p className="mt-1 text-sm" style={{ color: 'var(--text-tertiary)' }}>
-            Enterprise knowledge workspace
+            {t('register.subtitle')}
           </p>
         </div>
         <form onSubmit={handleRegister} className="space-y-4">
           <div>
             <label htmlFor="register-username" className="block text-sm mb-1.5" style={{ color: 'var(--text-secondary)' }}>
-              Username
+              {t('register.username')}
             </label>
             <input
               id="register-username"
@@ -72,7 +74,7 @@ export const RegisterPage: React.FC = () => {
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               className="input-field"
-              placeholder="3-32 chars, letters / digits / . _ -"
+              placeholder={t('register.usernamePh')}
               disabled={loading}
               autoComplete="username"
               autoFocus
@@ -81,7 +83,7 @@ export const RegisterPage: React.FC = () => {
           </div>
           <div>
             <label htmlFor="register-displayname" className="block text-sm mb-1.5" style={{ color: 'var(--text-secondary)' }}>
-              Display name <span style={{ color: 'var(--text-tertiary)' }}>(optional)</span>
+              {t('register.displayName')} <span style={{ color: 'var(--text-tertiary)' }}>{t('register.optional')}</span>
             </label>
             <input
               id="register-displayname"
@@ -89,7 +91,7 @@ export const RegisterPage: React.FC = () => {
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
               className="input-field"
-              placeholder="How should we greet you?"
+              placeholder={t('register.displayNamePh')}
               disabled={loading}
               autoComplete="name"
               maxLength={64}
@@ -97,7 +99,7 @@ export const RegisterPage: React.FC = () => {
           </div>
           <div>
             <label htmlFor="register-password" className="block text-sm mb-1.5" style={{ color: 'var(--text-secondary)' }}>
-              Password
+              {t('register.password')}
             </label>
             <input
               id="register-password"
@@ -105,7 +107,7 @@ export const RegisterPage: React.FC = () => {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               className="input-field"
-              placeholder="At least 8 chars, 1 letter and 1 digit"
+              placeholder={t('register.passwordPh')}
               disabled={loading}
               autoComplete="new-password"
               maxLength={128}
@@ -113,7 +115,7 @@ export const RegisterPage: React.FC = () => {
           </div>
           <div>
             <label htmlFor="register-confirm" className="block text-sm mb-1.5" style={{ color: 'var(--text-secondary)' }}>
-              Confirm password
+              {t('register.confirm')}
             </label>
             <input
               id="register-confirm"
@@ -121,7 +123,7 @@ export const RegisterPage: React.FC = () => {
               value={confirm}
               onChange={(e) => setConfirm(e.target.value)}
               className="input-field"
-              placeholder="Re-enter your password"
+              placeholder={t('register.confirmPh')}
               disabled={loading}
               autoComplete="new-password"
               maxLength={128}
@@ -145,7 +147,7 @@ export const RegisterPage: React.FC = () => {
             className="btn-primary w-full justify-center py-3"
           >
             <UserPlus size={18} />
-            {loading ? 'Creating account...' : 'Create account'}
+            {loading ? t('register.creating') : t('register.submit')}
           </button>
           <div className="text-center pt-2">
             <Link
@@ -153,7 +155,7 @@ export const RegisterPage: React.FC = () => {
               className="inline-flex items-center gap-1.5 text-sm transition-colors duration-150"
               style={{ color: 'var(--text-secondary)' }}
             >
-              <LogIn size={14} /> Already have an account? Sign in
+              <LogIn size={14} /> {t('register.toLogin')}
             </Link>
           </div>
         </form>

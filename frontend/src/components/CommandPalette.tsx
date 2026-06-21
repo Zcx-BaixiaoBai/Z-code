@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Sparkles, MessageSquare, BookOpen, Users, Settings as SettingsIcon, Target,
@@ -26,13 +26,16 @@ export type Command = {
   run: (ctx: { close: () => void; navigate: (p: string) => void }) => void;
 };
 
+type Translator = (key: string, vars?: Record<string, string | number>) => string;
+
 interface CommandPaletteProps {
   open: boolean;
   onClose: () => void;
   commands: Command[];
+  t: Translator;
 }
 
-export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, commands }) => {
+export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, commands, t }) => {
   const [query, setQuery] = useState('');
   const [active, setActive] = useState(0);
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -91,7 +94,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, c
   // Group filtered commands by group key, preserving original order
   const groups: Record<string, Command[]> = {};
   filtered.forEach((c) => {
-    (groups[c.group || 'Other'] = groups[c.group || 'Other'] || []).push(c);
+    (groups[c.group || t('cmd.group.other')] = groups[c.group || t('cmd.group.other')] || []).push(c);
   });
 
   let runningIndex = -1;
@@ -113,19 +116,19 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, c
           <input
             ref={inputRef}
             type="text"
-            placeholder="Type a command or search..."
+            placeholder={t('cmd.placeholder')}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             className="flex-1 bg-transparent text-sm outline-none"
             style={{ color: 'var(--text-primary)' }}
-            aria-label="Command search"
+            aria-label={t('cmd.placeholder')}
           />
           <kbd className="rounded border px-1.5 py-0.5 text-[10px]" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-tertiary)' }}>esc</kbd>
         </div>
         <div ref={listRef} className="overflow-auto py-1" style={{ maxHeight: '50vh' }}>
           {filtered.length === 0 && (
             <div className="px-4 py-6 text-center text-sm" style={{ color: 'var(--text-tertiary)' }}>
-              No commands match "{query}".
+              {t('cmd.empty', { q: query })}
             </div>
           )}
           {Object.entries(groups).map(([group, items]) => (
@@ -168,11 +171,11 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, c
           <div className="flex items-center gap-2">
             <kbd className="rounded border px-1.5 py-0.5 text-[10px]" style={{ borderColor: 'var(--border-subtle)' }}>↑</kbd>
             <kbd className="rounded border px-1.5 py-0.5 text-[10px]" style={{ borderColor: 'var(--border-subtle)' }}>↓</kbd>
-            <span>navigate</span>
+            <span>{t('cmd.navigate')}</span>
             <kbd className="rounded border px-1.5 py-0.5 text-[10px] ml-2" style={{ borderColor: 'var(--border-subtle)' }}>↵</kbd>
-            <span>select</span>
+            <span>{t('cmd.select')}</span>
           </div>
-          <span>{filtered.length} command{filtered.length === 1 ? '' : 's'}</span>
+          <span>{filtered.length === 1 ? t('cmd.commands', { n: filtered.length }) : t('cmd.commandsPlural', { n: filtered.length })}</span>
         </div>
       </div>
     </div>
@@ -224,31 +227,33 @@ export function defaultCommands(opts: {
   cycleLanguage: () => void;
   signOut: () => void;
   refresh: () => void;
+  t: Translator;
 }): Command[] {
+  const { t } = opts;
   return [
-    { id: 'nav.work', title: 'Go to Work', hint: 'Open the agent composer', icon: Sparkles, group: 'Main',
+    { id: 'nav.work', title: t('cmd.nav.work'), hint: t('cmd.nav.workHint'), icon: Sparkles, group: t('cmd.group.main'),
       run: ({ navigate }) => navigate('/work') },
-    { id: 'nav.qa', title: 'Go to Q&A', hint: 'Ask the knowledge base', icon: MessageSquare, group: 'Main',
+    { id: 'nav.qa', title: t('cmd.nav.qa'), hint: t('cmd.nav.qaHint'), icon: MessageSquare, group: t('cmd.group.main'),
       run: ({ navigate }) => navigate('/qa') },
-    { id: 'nav.workspace', title: 'Go to Workspace', hint: 'Goal / Plan / Computer Use', icon: Target, group: 'Main',
+    { id: 'nav.workspace', title: t('cmd.nav.workspace'), hint: t('cmd.nav.workspaceHint'), icon: Target, group: t('cmd.group.main'),
       run: ({ navigate }) => navigate('/workspace') },
-    { id: 'nav.kb', title: 'Go to Knowledge Base', hint: 'Manage documents and folders', icon: BookOpen, group: 'Main',
+    { id: 'nav.kb', title: t('cmd.nav.kb'), hint: t('cmd.nav.kbHint'), icon: BookOpen, group: t('cmd.group.main'),
       run: ({ navigate }) => navigate('/kb') },
-    { id: 'nav.users', title: 'Go to Users', hint: 'Identities and accounts', icon: Users, group: 'Main',
+    { id: 'nav.users', title: t('cmd.nav.users'), hint: t('cmd.nav.usersHint'), icon: Users, group: t('cmd.group.main'),
       run: ({ navigate }) => navigate('/admin/users') },
-    { id: 'nav.settings', title: 'Go to Settings', hint: 'Preferences and admin', icon: SettingsIcon, group: 'Main',
+    { id: 'nav.settings', title: t('cmd.nav.settings'), hint: t('cmd.nav.settingsHint'), icon: SettingsIcon, group: t('cmd.group.main'),
       run: ({ navigate }) => navigate('/settings') },
-    { id: 'theme.toggle', title: 'Toggle theme', hint: 'Switch dark / light', icon: Moon, group: 'Theme',
+    { id: 'theme.toggle', title: t('cmd.theme.toggle'), hint: t('cmd.theme.toggleHint'), icon: Moon, group: t('cmd.group.theme'),
       run: ({ close }) => { opts.toggleTheme(); close(); } },
-    { id: 'lang.cycle', title: 'Cycle language', hint: 'English / Chinese', icon: Languages, group: 'Theme',
+    { id: 'lang.cycle', title: t('cmd.lang.cycle'), hint: t('cmd.lang.cycleHint'), icon: Languages, group: t('cmd.group.theme'),
       run: ({ close }) => { opts.cycleLanguage(); close(); } },
-    { id: 'help.shortcuts', title: 'Keyboard shortcuts', hint: 'Cmd+K / / / esc', icon: Bell, group: 'Help',
+    { id: 'help.shortcuts', title: t('cmd.help.shortcuts'), hint: t('cmd.help.shortcutsHint'), icon: Bell, group: t('cmd.group.help'),
       run: ({ close }) => { close(); } },
-    { id: 'help.status', title: 'Token status', hint: 'See /status: usage, cap, health', icon: Activity, group: 'Help',
+    { id: 'help.status', title: t('cmd.help.status'), hint: t('cmd.help.statusHint'), icon: Activity, group: t('cmd.group.help'),
       run: ({ close }) => { close(); window.dispatchEvent(new CustomEvent('zcode:open-status')); } },
-    { id: 'page.refresh', title: 'Refresh current page', hint: 'Reload server data', icon: RefreshCcw, group: 'Actions',
+    { id: 'page.refresh', title: t('cmd.page.refresh'), hint: t('cmd.page.refreshHint'), icon: RefreshCcw, group: t('cmd.group.actions'),
       run: ({ close }) => { opts.refresh(); close(); } },
-    { id: 'session.signout', title: 'Sign out', hint: 'Clear session and return to login', icon: LogOut, group: 'Actions',
+    { id: 'session.signout', title: t('cmd.session.signout'), hint: t('cmd.session.signoutHint'), icon: LogOut, group: t('cmd.group.actions'),
       run: ({ close }) => { opts.signOut(); close(); } },
   ];
 }

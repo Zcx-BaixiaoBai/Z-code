@@ -1,10 +1,12 @@
-﻿import React from 'react';
+import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Compass, ArrowLeft, Home } from 'lucide-react';
 import { ZCodeLogo } from '../components/ZCodeLogo';
+import { useI18n } from '../i18n';
 
 export const NotFoundPage: React.FC = () => {
   const navigate = useNavigate();
+  const { t } = useI18n();
   return (
     <div
       className="flex h-full w-full items-center justify-center animate-soft-in"
@@ -27,13 +29,13 @@ export const NotFoundPage: React.FC = () => {
           className="text-[10px] font-semibold uppercase tracking-[0.18em]"
           style={{ color: 'var(--text-tertiary)' }}
         >
-          Z-code Enterprise
+          {t('nf.tagline')}
         </div>
         <h1
           className="mt-1 text-3xl font-semibold leading-none"
           style={{ color: 'var(--text-primary)' }}
         >
-          404
+          {t('nf.code')}
         </h1>
         <div
           className="mt-3 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px]"
@@ -43,31 +45,30 @@ export const NotFoundPage: React.FC = () => {
             borderColor: 'var(--border-subtle)',
           }}
         >
-          <Compass size={11} /> Page not found
+          <Compass size={11} /> {t('nf.badge')}
         </div>
         <p
           className="mt-4 max-w-sm text-sm leading-relaxed"
           style={{ color: 'var(--text-secondary)' }}
         >
-          The page you were looking for has been moved, deleted, or never existed.
-          Head back to your workspace and continue where you left off.
+          {t('nf.body')}
         </p>
         <div className="mt-6 flex w-full flex-col gap-2 sm:flex-row sm:justify-center">
           <button
             className="btn-primary justify-center"
             onClick={() => navigate(-1)}
           >
-            <ArrowLeft size={14} /> Go back
+            <ArrowLeft size={14} /> {t('nf.back')}
           </button>
           <Link to="/work" className="btn-secondary justify-center">
-            <Home size={14} /> Go to Work
+            <Home size={14} /> {t('nf.toWork')}
           </Link>
         </div>
         <div
           className="mt-6 text-[11px]"
           style={{ color: 'var(--text-tertiary)' }}
         >
-          Tip: use the sidebar to jump between Work, QA, KB, Users, and Settings.
+          {t('nf.tip')}
         </div>
       </div>
     </div>

@@ -1,4 +1,4 @@
-﻿// Apply operator language and theme to <html> early so the first paint
+// Apply operator language and theme to <html> early so the first paint
 // is in the right colors (no dark→light flash on reload).
 (function() {
   try {
@@ -24,6 +24,7 @@ import ReactDOM from 'react-dom/client';
 import { BrowserRouter, Routes, Route, Navigate, useNavigate } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { ToastProvider } from './components/Toast';
+import { I18nProvider } from './i18n';
 import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
 import { QAPage } from './pages/QAPage';
@@ -116,11 +117,12 @@ const App: React.FC = () => {
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <ToastProvider>
-      <ErrorBoundary>
-        <App />
-      </ErrorBoundary>
-    </ToastProvider>
+    <I18nProvider>
+      <ToastProvider>
+        <ErrorBoundary>
+          <App />
+        </ErrorBoundary>
+      </ToastProvider>
+    </I18nProvider>
   </React.StrictMode>
 );
-

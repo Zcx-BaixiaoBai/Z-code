@@ -4,8 +4,10 @@ import { LogIn } from 'lucide-react';
 import { authApi } from '../services/api';
 import client from '../services/api';
 import { ZCodeLogo } from '../components/ZCodeLogo';
+import { useI18n } from '../i18n';
 
 export const LoginPage: React.FC = () => {
+  const { t } = useI18n();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -26,7 +28,7 @@ export const LoginPage: React.FC = () => {
       // v8-fix B9: navigate('/') lands on a redirect component that races with the auth check. Go straight to /work.
       navigate('/work', { replace: true });
     } catch (err: any) {
-      setError(err.message || 'Login failed');
+      setError(err.message || t('login.failed'));
     } finally {
       setLoading(false);
     }
@@ -39,15 +41,15 @@ export const LoginPage: React.FC = () => {
           <div className="mx-auto mb-4 flex items-center justify-center">
             <ZCodeLogo size={48} />
           </div>
-          <h1 className="text-2xl font-bold" style={{ color: 'var(--text-primary)' }}>Z-code</h1>
+          <h1 className="text-2xl font-bold" style={{ color: 'var(--text-primary)' }}>{t('login.title')}</h1>
           <p className="mt-1 text-sm" style={{ color: 'var(--text-tertiary)' }}>
-            Enterprise knowledge workspace
+            {t('login.subtitle')}
           </p>
         </div>
         <form onSubmit={handleLogin} className="space-y-4">
           <div>
             <label htmlFor="login-username" className="block text-sm mb-1.5" style={{ color: 'var(--text-secondary)' }}>
-              Username
+              {t('login.username')}
             </label>
             <input
               id="login-username"
@@ -55,7 +57,7 @@ export const LoginPage: React.FC = () => {
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               className="input-field"
-              placeholder="Enter username"
+              placeholder={t('login.usernamePh')}
               disabled={loading}
               autoComplete="username"
               autoFocus
@@ -63,7 +65,7 @@ export const LoginPage: React.FC = () => {
           </div>
           <div>
             <label htmlFor="login-password" className="block text-sm mb-1.5" style={{ color: 'var(--text-secondary)' }}>
-              Password
+              {t('login.password')}
             </label>
             <input
               id="login-password"
@@ -71,7 +73,7 @@ export const LoginPage: React.FC = () => {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               className="input-field"
-              placeholder="Enter password"
+              placeholder={t('login.passwordPh')}
               disabled={loading}
               autoComplete="current-password"
             />
@@ -90,10 +92,10 @@ export const LoginPage: React.FC = () => {
             {loading ? (
               <span className="inline-flex items-center gap-2">
                 <span className="inline-block h-3 w-3 rounded-full animate-pulse" style={{ backgroundColor: 'rgba(255,255,255,0.5)' }} />
-                Signing in...
+                {t('common.signingIn')}
               </span>
             ) : (
-              'Sign in'
+              t('login.submit')
             )}
           </button>
           <div className="text-center pt-2">
@@ -102,7 +104,7 @@ export const LoginPage: React.FC = () => {
               className="text-sm transition-colors duration-150"
               style={{ color: 'var(--text-secondary)' }}
             >
-              New here? Register an account
+              {t('login.toRegister')}
             </Link>
           </div>
         </form>
@@ -110,4 +112,3 @@ export const LoginPage: React.FC = () => {
     </main>
   );
 };
-

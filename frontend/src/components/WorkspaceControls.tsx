@@ -1,16 +1,20 @@
 ﻿import React from 'react';
-import { Globe, FolderOpen, Code2 } from 'lucide-react';
+import { Globe, FolderOpen, Code2, TerminalSquare, MessageSquare } from 'lucide-react';
+
+export type RightTabId = 'none' | 'browser' | 'files' | 'code' | 'terminal' | 'sidechat';
 
 interface WorkspaceControlsProps {
-  rightTab: 'none' | 'browser' | 'files' | 'code';
-  onChangeRightTab: (tab: 'none' | 'browser' | 'files' | 'code') => void;
+  rightTab: RightTabId;
+  onChangeRightTab: (tab: RightTabId) => void;
 }
 
 export const WorkspaceControls: React.FC<WorkspaceControlsProps> = ({ rightTab, onChangeRightTab }) => {
   const buttons = [
-    { id: 'browser' as const, icon: Globe, label: 'Browser' },
-    { id: 'files' as const, icon: FolderOpen, label: 'Files' },
-    { id: 'code' as const, icon: Code2, label: 'Code' },
+    { id: 'browser' as RightTabId, icon: Globe, label: 'Browser' },
+    { id: 'files' as RightTabId, icon: FolderOpen, label: 'Files' },
+    { id: 'code' as RightTabId, icon: Code2, label: 'Code' },
+    { id: 'terminal' as RightTabId, icon: TerminalSquare, label: 'Terminal' },
+    { id: 'sidechat' as RightTabId, icon: MessageSquare, label: 'Side Chat' },
   ];
 
   return (

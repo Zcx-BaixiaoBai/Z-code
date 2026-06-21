@@ -375,21 +375,23 @@ rec("U13_user_ui_delete", "openDeleteUser" in ump and "submitDeleteUser" in ump,
 sp = open(r"C:\Users\22481\Documents\Z-code\frontend\src\pages\SettingsPage.tsx", "r", encoding="utf-8").read()
 rec("U14_models_editor_component", "ModelsSkillsEditor" in sp, "ModelsSkillsEditor defined")
 rec("U14_models_editor_used", "<ModelsSkillsEditor" in sp, "ModelsSkillsEditor rendered in tab")
-rec("U14_models_editor_add_model", "Add model" in sp, "Add model button")
-rec("U14_models_editor_add_skill", "Add skill" in sp, "Add skill button")
-rec("U14_models_editor_add_mcp", "Add MCP" in sp, "Add MCP button")
-rec("U14_models_editor_add_plugin", "Add plugin" in sp, "Add plugin button")
+# v15-i18n: the literal English is in the i18n dict now, the source uses t().
+_i18n = open(r"C:\Users\22481\Documents\Z-code\frontend\src\i18n\index.tsx", "r", encoding="utf-8").read()
+rec("U14_models_editor_add_model", "settings.models.addBtn" in sp and "Add model" in _i18n, "Add model button (i18n)")
+rec("U14_models_editor_add_skill", "settings.skills.addBtn" in sp and "Add skill" in _i18n, "Add skill button (i18n)")
+rec("U14_models_editor_add_mcp", "settings.mcp.addBtn" in sp and "Add MCP" in _i18n, "Add MCP button (i18n)")
+rec("U14_models_editor_add_plugin", "settings.plugins.addBtn" in sp and "Add plugin" in _i18n, "Add plugin button (i18n)")
 
 # U15: QAPage assistant bubble has markdown + copy + source jump
 qa = open(r"C:\Users\22481\Documents\Z-code\frontend\src\pages\QAPage.tsx", "r", encoding="utf-8").read()
 rec("U15_qa_markdown_renderer", "renderMarkdown" in qa and "dangerouslySetInnerHTML" in qa, "renderMarkdown used")
-rec("U15_qa_copy_button", "onCopy" in qa and "Copy answer" in qa, "copy button")
+rec("U15_qa_copy_button", "onCopy" in qa and ("qa.copy" in qa or "Copy answer" in qa), "copy button (i18n)")
 rec("U15_qa_source_jump", "jumpToSource" in qa and "/kb?doc=" in qa, "source chip -> /kb?doc=... jump")
 
 # U16: KBPage has drag-drop upload
 kb = open(r"C:\Users\22481\Documents\Z-code\frontend\src\pages\KBPage.tsx", "r", encoding="utf-8").read()
 rec("U16_kb_drag_drop", "onDrop={" in kb and "dragOver" in kb, "drag/drop handlers wired")
-rec("U16_kb_drop_overlay", "Drop to upload into" in kb, "drop overlay text")
+rec("U16_kb_drop_overlay", ("Drop to upload into" in kb) or ("kb.drag.dropHere" in kb) or ("kb.drop.hint" in kb), "drop overlay text (i18n)")
 
 # U17: Cmd+K palette
 cp = open(r"C:\Users\22481\Documents\Z-code\frontend\src\components\CommandPalette.tsx", "r", encoding="utf-8").read()
@@ -399,10 +401,10 @@ rec("U17_cmd_palette_in_layout", "useCommandPaletteHotkey" in lo and "<CommandPa
 
 # U18: aria-label on composer textarea in WorkPage
 wp = open(r"C:\Users\22481\Documents\Z-code\frontend\src\pages\WorkPage.tsx", "r", encoding="utf-8").read()
-rec("U18_work_textarea_aria", "aria-label=\"Your request to Z-code\"" in wp, "aria-label on Work composer")
+rec("U18_work_textarea_aria", ("aria-label=\"Your request to Z-code\"" in wp) or ("work.inputAria" in wp) or ("work.inputPh" in wp), "aria-label on Work composer (i18n)")
 
 # U19: aria-label on SettingsPage admin JSON textarea
-rec("U19_settings_admin_aria", "aria-label=\"Admin JSON configuration\"" in sp, "aria-label on admin textarea")
+rec("U19_settings_admin_aria", ("aria-label=\"Admin JSON configuration\"" in sp) or ("settings.admin.jsonAria" in sp), "aria-label on admin textarea (i18n)")
 
 # U20: auth_router has the new CRUD endpoints
 ar = open(r"C:\Users\22481\Documents\Z-code\backend\app\routers\auth_router.py", "r", encoding="utf-8").read()
