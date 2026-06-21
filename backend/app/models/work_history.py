@@ -23,4 +23,6 @@ class WorkHistoryItem(Base):
     tools = Column(JSON)
     model = Column(String(64), default="default")
     goal_title = Column(String(256), default="")
+    # I2: optional FK to a WorkSession; non-indexed so existing rows are fine.
+    session_id = Column(String(36), default="", index=True)
     created_at = Column(DateTime, default=datetime.utcnow, index=True)

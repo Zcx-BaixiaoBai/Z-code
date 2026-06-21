@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   MessageSquare,
@@ -12,13 +12,17 @@ import {
   Sparkles,
   Menu,
   X as XIcon,
+  Plus,
+  Folder,
+  History,
 } from 'lucide-react';
 import { ZCodeLogo } from './ZCodeLogo';
 import { ConfirmModal } from './Modal';
 import { useToast } from './Toast';
 import { ComputerUseBanner } from './ComputerUseBanner';
 import { StatusBadge } from './StatusBadge';
-import { authApi } from '../services/api';
+import { authApi, workApi } from '../services/api';
+import { useI18n } from '../i18n';
 import {
   CommandPalette,
   defaultCommands,
@@ -34,7 +38,22 @@ interface LayoutProps {
   };
 }
 
+function relTime(iso: string): string {
+  try {
+    const d = new Date(iso);
+    const diff = Date.now() - d.getTime();
+    const m = Math.floor(diff / 60000);
+    if (m < 1) return 'just now';
+    if (m < 60) return m + 'm';
+    const h = Math.floor(m / 60);
+    if (h < 24) return h + 'h';
+    const days = Math.floor(h / 24);
+    return days + 'd';
+  } catch { return ''; }
+}
+
 export const Layout: React.FC<LayoutProps> = ({ children, user }) => {
+  const { t, locale, toggle: toggleLanguage } = useI18n();
   const [collapsed, setCollapsed] = useState(false);
   // v5-响应式-1: drawer mode for narrow viewports (< 768px).
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -67,14 +86,6 @@ export const Layout: React.FC<LayoutProps> = ({ children, user }) => {
     try { localStorage.setItem('zcode.theme', next); } catch {}
     document.documentElement.setAttribute('data-theme', next);
   };
-  const cycleLanguage = () => {
-    const cur = (localStorage.getItem('zcode.lang') || document.documentElement.lang || 'en').toLowerCase().startsWith('zh') ? 'zh' : 'en';
-    const next = cur === 'zh' ? 'en' : 'zh';
-    try { localStorage.setItem('zcode.lang', next); } catch {}
-    const map: Record<string, string> = { zh: 'zh-CN', en: 'en' };
-    document.documentElement.lang = map[next] || 'en';
-    toast.success(next === 'zh' ? '语言已切换到中文' : 'Language switched to English');
-  };
   const refreshPage = () => {
     try {
       // Trigger a soft refresh by reloading the current route.
@@ -82,26 +93,6 @@ export const Layout: React.FC<LayoutProps> = ({ children, user }) => {
       toast.info('Refreshing current page');
     } catch {}
   };
-  const paletteCommands = defaultCommands({
-    toggleTheme,
-    cycleLanguage,
-    refresh: refreshPage,
-    signOut: () => { setShowLogoutConfirm(true); },
-  });
-
-  // 1-level navigation: two groups only (codex-style: main features + system)
-  const mainNav = [
-    { icon: Sparkles, label: 'Work', path: '/work' },
-    { icon: MessageSquare, label: 'QA', path: '/qa' },
-    { icon: Target, label: 'Workspace', path: '/workspace' },
-    { icon: BookOpen, label: 'KB', path: '/kb' },
-  ];
-
-  const systemNav = [
-    { icon: Users, label: 'Users', path: '/admin/users' },
-    { icon: SettingsIcon, label: 'Settings', path: '/settings' },
-  ];
-
   const handleLogout = async () => {
     try { await authApi.logout(); } catch {}
     localStorage.removeItem('token');
@@ -109,6 +100,42 @@ export const Layout: React.FC<LayoutProps> = ({ children, user }) => {
     toast.success('Signed out successfully');
     navigate('/login');
   };
+  const paletteCommands = defaultCommands({
+    toggleTheme,
+    cycleLanguage: () => {
+      toggleLanguage();
+      toast.success(locale === 'zh-CN' ? t('lang.toEn') : t('lang.toZh'));
+    },
+    refresh: refreshPage,
+    signOut: handleLogout,
+    t,
+  });
+
+  // v13: Codex-style left sidebar: top action buttons + Projects (sessions) + Main + Settings
+  const [sessions, setSessions] = useState<Array<{id: string; label: string; turns: number; last_at: string | null; model: string}>>([]);
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      try {
+        const rows = await workApi.sessions();
+        if (alive) setSessions(Array.isArray(rows) ? rows : []);
+      } catch { /* swallow - non-critical */ }
+    })();
+    return () => { alive = false; };
+  }, [location.pathname]); // refetch on route change so a new dispatch shows up
+
+  // 1-level navigation: two groups only (codex-style: main features + system)
+  const mainNav = [
+    { icon: Sparkles, label: t('nav.work'), path: '/work' },
+    { icon: MessageSquare, label: t('nav.qa'), path: '/qa' },
+    { icon: Target, label: t('nav.workspace'), path: '/workspace' },
+    { icon: BookOpen, label: t('nav.kb'), path: '/kb' },
+  ];
+
+  const systemNav = [
+    { icon: Users, label: t('nav.users'), path: '/admin/users' },
+    { icon: SettingsIcon, label: t('nav.settings'), path: '/settings' },
+  ];
 
   const isActive = (path: string) =>
     location.pathname === path || location.pathname.startsWith(path + '/');
@@ -192,15 +219,78 @@ export const Layout: React.FC<LayoutProps> = ({ children, user }) => {
             </button>
           </div>
 
-          {/* Navigation: 2 groups only */}
+          {/* v13: Codex-style sessions list in sidebar */}
           <nav className="flex-1 space-y-0.5 overflow-auto px-2 pb-6">
-            {renderNavGroup(mainNav, 'Main')}
-            {renderNavGroup(systemNav, 'Settings')}
+            {/* New chat + Search shortcuts */}
+            {!collapsed && (
+              <div className="px-1 pt-1 space-y-1">
+                <button
+                  type="button"
+                  className="nav-item w-full"
+                  onClick={() => navigate('/work')}
+                  aria-label={t('nav.newChat')}
+                >
+                  <Plus size={16} />
+                  <span className="truncate">{t('nav.newChat')}</span>
+                </button>
+                <div className="nav-item w-full opacity-60 cursor-default" title="Search coming in v14">
+                  <History size={16} />
+                  <span className="truncate">{t('nav.search')}</span>
+                </div>
+              </div>
+            )}
+            {/* Projects (sessions) block - Codex-style */}
+            {!collapsed && (
+              <div className="mt-4">
+                <div className="section-label mb-1 px-3">{t('nav.projects')}</div>
+                {sessions.length === 0 ? (
+                  <div className="px-3 py-2 text-[11px]" style={{ color: 'var(--text-tertiary)' }}>
+                    Z-code
+                    <div className="mt-2 px-1 text-[11px] opacity-70">{t('work.noHistory')}</div>
+                  </div>
+                ) : (
+                  <div className="px-1 space-y-0.5">
+                    {sessions.slice(0, 12).map((s) => (
+                      <Link
+                        key={s.id}
+                        to={`/work?goal=${encodeURIComponent(s.label)}`}
+                        className={`nav-item ${location.search.includes(encodeURIComponent(s.label)) ? 'nav-item-active' : ''}`}
+                        title={s.label}
+                      >
+                        <Folder size={15} style={{ color: 'var(--text-tertiary)' }} />
+                        <div className="min-w-0 flex-1">
+                          <div className="truncate text-sm">{s.label}</div>
+                          <div className="truncate text-[10px]" style={{ color: 'var(--text-tertiary)' }}>
+                            {s.turns} turn{s.turns === 1 ? '' : 's'}{s.last_at ? ' · ' + relTime(s.last_at) : ''}
+                          </div>
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+            {collapsed && (
+              <div className="mt-4 space-y-0.5">
+                {sessions.slice(0, 8).map((s) => (
+                  <Link
+                    key={s.id}
+                    to={`/work?goal=${encodeURIComponent(s.label)}`}
+                    className="nav-item justify-center"
+                    title={s.label}
+                  >
+                    <Folder size={16} />
+                  </Link>
+                ))}
+              </div>
+            )}
+            {renderNavGroup(mainNav, t('nav.main'))}
+            {renderNavGroup(systemNav, t('nav.settings'))}
           </nav>
 
           {/* v8-B11: token status badge */}
           <div className="px-3 pb-2 flex items-center justify-between">
-            <span className="text-[10px] uppercase tracking-wider" style={{ color: 'var(--text-tertiary)' }}>Status</span>
+            <span className="text-[10px] uppercase tracking-wider" style={{ color: 'var(--text-tertiary)' }}>{t('nav.status')}</span>
             <StatusBadge />
           </div>
 
@@ -236,14 +326,14 @@ export const Layout: React.FC<LayoutProps> = ({ children, user }) => {
                     e.currentTarget.style.backgroundColor = 'transparent';
                     e.currentTarget.style.color = 'var(--text-tertiary)';
                   }}
-                  title="Sign out"
-                  aria-label="Sign out"
+                  title={t('common.signOut')}
+                  aria-label={t('common.signOut')}
                 >
                   <LogOut size={16} />
                 </button>
               </div>
             ) : (
-              <div className="text-sm" style={{ color: 'var(--text-tertiary)' }}>Not signed in</div>
+              <div className="text-sm" style={{ color: 'var(--text-tertiary)' }}>{t('nav.status')}</div>
             )}
           </div>
         </aside>
@@ -257,15 +347,14 @@ export const Layout: React.FC<LayoutProps> = ({ children, user }) => {
         open={showLogoutConfirm}
         onClose={() => setShowLogoutConfirm(false)}
         onConfirm={handleLogout}
-        title="Sign out"
-        description="Are you sure you want to sign out?"
-        confirmText="Sign out"
+        title={t('confirm.signOutTitle')}
+        description={t('confirm.signOutBody')}
+        confirmText={t('common.signOut')}
         variant="danger"
       />
 
       {/* v7-快捷-1: Cmd+K / Ctrl+K command palette */}
-      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} commands={paletteCommands} />
+      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} commands={paletteCommands} t={t} />
     </>
   );
 };
-

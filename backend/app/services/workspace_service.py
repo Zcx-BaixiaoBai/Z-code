@@ -151,3 +151,13 @@ class WorkspaceService:
                 session.active_tools = active_tools
         db.commit()
         return WorkspaceService.get_snapshot(db, user)
+
+# I3: authz gate. WORKSPACE_AUTHZ=admin requires is_admin=True;
+# default "open" lets any authenticated user list/read.
+def require_workspace_access(current_user) -> None:
+    import os as _os
+    authz = (_os.getenv("WORKSPACE_AUTHZ", "open") or "open").lower()
+    if authz == "admin":
+        from fastapi import HTTPException
+        if current_user is None or not getattr(current_user, "is_admin", False):
+            raise HTTPException(status_code=403, detail="Workspace is admin-only")

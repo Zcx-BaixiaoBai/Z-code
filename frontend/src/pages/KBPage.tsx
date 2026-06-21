@@ -7,6 +7,7 @@ import {
 import { kbApi } from '../services/api';
 import { ConfirmModal } from '../components/Modal';
 import { useToast } from '../components/Toast';
+import { useI18n } from '../i18n';
 
 interface KBNode {
   id: string;
@@ -50,7 +51,8 @@ const TreeNode: React.FC<{
   onRename: (id: string, name: string) => void;
   onDelete: (id: string) => void;
   onMove: (id: string, parentId: string | null) => void;
-}> = ({ node, depth, selectedKB, onSelect, onRename, onDelete, onMove }) => {
+  t: (k: string) => string;
+}> = ({ node, depth, selectedKB, onSelect, onRename, onDelete, onMove, t }) => {
   const [expanded, setExpanded] = useState(true);
   const [editing, setEditing] = useState(false);
   const [editName, setEditName] = useState(node.name);
@@ -132,8 +134,8 @@ const TreeNode: React.FC<{
               className="rounded p-0.5"
               style={{ color: 'var(--text-tertiary)' }}
               onClick={(e) => { e.stopPropagation(); setEditing(true); setEditName(node.name); }}
-              title={`Rename ${node.name}`}
-              aria-label={`Rename ${node.name}`}
+              title={t('kb.tree.rename') + ' ' + node.name}
+              aria-label={t('kb.tree.rename') + ' ' + node.name}
             >
               <Pencil size={12} />
             </button>
@@ -141,8 +143,8 @@ const TreeNode: React.FC<{
               className="rounded p-0.5"
               style={{ color: 'var(--text-tertiary)' }}
               onClick={(e) => { e.stopPropagation(); onDelete(node.id); }}
-              title={`Delete ${node.name}`}
-              aria-label={`Delete ${node.name}`}
+              title={t('kb.tree.delete') + ' ' + node.name}
+              aria-label={t('kb.tree.delete') + ' ' + node.name}
             >
               <Trash2 size={12} />
             </button>
@@ -163,6 +165,7 @@ const TreeNode: React.FC<{
               onRename={onRename}
               onDelete={onDelete}
               onMove={onMove}
+              t={t}
             />
           ))}
         </div>
@@ -189,6 +192,7 @@ export const KBPage: React.FC = () => {
   const [showNewFolder, setShowNewFolder] = useState(false);
   const [deleteConfirm, setDeleteConfirm] = useState<{type: 'kb'|'doc', id: string} | null>(null);
   const toast = useToast();
+  const { t } = useI18n();
 
   useEffect(() => { loadTree(); }, []);
   useEffect(() => { if (selectedKB) loadDocuments(selectedKB); }, [selectedKB]);
@@ -208,9 +212,9 @@ export const KBPage: React.FC = () => {
     try {
       await kbApi.uploadDocument(selectedKB, file);
       await loadDocuments(selectedKB);
-      toast.success(`Uploaded ${file.name}`);
+      toast.success(t('kb.toast.uploaded', { name: file.name }));
     } catch (e: any) {
-      toast.error(e?.message || 'Upload failed');
+      toast.error(e?.message || t('kb.toast.uploadFailed'));
     } finally { setUploading(false); }
   };
   const handleUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -243,7 +247,7 @@ export const KBPage: React.FC = () => {
     dragDepthRef.current = 0;
     setDragOver(false);
     if (!selectedKB) {
-      toast.warning('Pick a knowledge base first, then drop files');
+      toast.warning(t('kb.toast.pickFirst'));
       return;
     }
     const files = Array.from(e.dataTransfer.files || []);
@@ -265,10 +269,10 @@ export const KBPage: React.FC = () => {
     try {
       await kbApi.rename(id, name);
       await loadTree();
-      toast.success('Renamed');
+      toast.success(t('kb.toast.renamed'));
     } catch (e: any) {
       await loadTree();
-      toast.error(e?.message || 'Rename failed');
+      toast.error(e?.message || t('kb.toast.renameFailed'));
     }
   };
 
@@ -283,10 +287,10 @@ export const KBPage: React.FC = () => {
     try {
       await kbApi.move(id, parentId ?? undefined);
       await loadTree();
-      toast.success('Moved');
+      toast.success(t('kb.toast.moved'));
     } catch (e: any) {
       await loadTree();
-      toast.error(e?.message || 'Move failed');
+      toast.error(e?.message || t('kb.toast.moveFailed'));
     }
   };
 
@@ -344,18 +348,18 @@ export const KBPage: React.FC = () => {
       >
         <div className="flex items-center justify-between border-b px-4 py-3" style={{ borderColor: 'var(--border-subtle)' }}>
           <div className="flex items-center gap-2 text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>
-            <BookOpen size={16} /> Knowledge Base
+            <BookOpen size={16} /> {t('kb.title')}
           </div>
           <div className="flex items-center gap-1">
             <button
               className="btn-ghost p-1.5"
               onClick={() => setShowNewFolder(!showNewFolder)}
-              title="New folder"
-              aria-label="New folder"
+              title={t('kb.tree.newFolder')}
+              aria-label={t('kb.tree.newFolder')}
             >
               <FolderPlus size={15} />
             </button>
-            <button className="btn-ghost p-1.5" onClick={loadTree} title="Refresh tree" aria-label="Refresh knowledge base tree">
+            <button className="btn-ghost p-1.5" onClick={loadTree} title={t('kb.tree.refresh')}>
               <RefreshCcw size={15} />
             </button>
           </div>
@@ -365,9 +369,9 @@ export const KBPage: React.FC = () => {
         {showNewFolder && (
           <div className="border-b px-3 py-2" style={{ borderColor: 'var(--border-subtle)' }}>
             <div className="flex gap-1.5">
-              <input aria-label="Folder name"
+              <input aria-label={t('kb.modal.newFolder.placeholder')}
                 className="input-field py-1.5 text-xs flex-1"
-                placeholder="Folder name"
+                placeholder={t('kb.modal.newFolder.placeholder')}
                 value={newFolderName}
                 onChange={(e) => setNewFolderName(e.target.value)}
                 onKeyDown={(e) => { if (e.key === 'Enter') handleCreateFolder(); }}
@@ -395,11 +399,12 @@ export const KBPage: React.FC = () => {
               onRename={handleRename}
               onDelete={confirmDeleteKB}
               onMove={handleMove}
+              t={t}
             />
           ))}
           {tree.length === 0 && (
             <div className="py-8 text-center text-sm" style={{ color: 'var(--text-tertiary)' }}>
-              No knowledge bases yet. Create a folder to get started.
+              暂无知识库。请先新建一个文件夹开始。
             </div>
           )}
         </div>
@@ -426,7 +431,7 @@ export const KBPage: React.FC = () => {
           >
             <div className="flex flex-col items-center gap-2 text-sm font-medium" style={{ color: 'var(--accent)' }}>
               <FileUp size={28} />
-              <div>Drop to upload into {tree.find((n) => n.id === selectedKB)?.name || 'this KB'}</div>
+              <div>{t('kb.drag.dropHere', { name: tree.find((n) => n.id === selectedKB)?.name || t('kb.detail.unknown') })}</div>
             </div>
           </div>
         )}
@@ -434,9 +439,9 @@ export const KBPage: React.FC = () => {
           <div className="flex items-center gap-3 flex-1">
             <div className="relative flex-1 max-w-md">
               <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: 'var(--text-tertiary)' }} />
-              <input aria-label="Search documents..."
+              <input aria-label={t('kb.search.ph')}
                 className="input-field pl-8 py-2 text-sm"
-                placeholder="Search documents..."
+                placeholder={t('kb.search.ph')}
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
@@ -445,7 +450,7 @@ export const KBPage: React.FC = () => {
           <div className="flex items-center gap-2">
             <label className="btn-secondary cursor-pointer text-sm">
               <Upload size={15} />
-              {uploading ? 'Uploading...' : 'Upload'}
+              {uploading ? t('kb.detail.uploading') : t('kb.action.upload')}
               <input type="file" className="hidden" onChange={handleUpload} disabled={!selectedKB || uploading} />
             </label>
           </div>
@@ -455,11 +460,11 @@ export const KBPage: React.FC = () => {
           <table className="w-full text-left text-sm">
             <thead style={{ backgroundColor: 'var(--bg-tertiary)' }}>
               <tr>
-                <th className="px-4 py-2.5 text-xs font-medium" style={{ color: 'var(--text-tertiary)' }}>Title</th>
-                <th className="px-4 py-2.5 text-xs font-medium w-24" style={{ color: 'var(--text-tertiary)' }}>Type</th>
-                <th className="px-4 py-2.5 text-xs font-medium w-24" style={{ color: 'var(--text-tertiary)' }}>Size</th>
-                <th className="px-4 py-2.5 text-xs font-medium w-24" style={{ color: 'var(--text-tertiary)' }}>Status</th>
-                <th className="px-4 py-2.5 text-xs font-medium" style={{ color: 'var(--text-tertiary)' }}>Summary</th>
+                <th className="px-4 py-2.5 text-xs font-medium" style={{ color: 'var(--text-tertiary)' }}>{t('kb.col.title')}</th>
+                <th className="px-4 py-2.5 text-xs font-medium w-24" style={{ color: 'var(--text-tertiary)' }}>{t('kb.col.type')}</th>
+                <th className="px-4 py-2.5 text-xs font-medium w-24" style={{ color: 'var(--text-tertiary)' }}>{t('kb.col.size')}</th>
+                <th className="px-4 py-2.5 text-xs font-medium w-24" style={{ color: 'var(--text-tertiary)' }}>{t('kb.col.status')}</th>
+                <th className="px-4 py-2.5 text-xs font-medium" style={{ color: 'var(--text-tertiary)' }}>{t('kb.col.summary')}</th>
               </tr>
             </thead>
             <tbody>
@@ -489,11 +494,11 @@ export const KBPage: React.FC = () => {
                     <span
                       className="rounded-lg px-2 py-0.5 text-xs"
                       style={{
-                        backgroundColor: doc.status === 'indexed' ? 'rgba(34,197,94,0.1)' : doc.status === 'error' ? 'rgba(239,68,68,0.1)' : 'rgba(234,179,8,0.1)',
+                        backgroundColor: doc.status === 'indexed' ? 'rgba(34,197,94,0.1)' : doc.status === 'failed' ? 'rgba(239,68,68,0.1)' : 'rgba(234,179,8,0.1)',
                         color: doc.status === 'indexed' ? '#4ade80' : doc.status === 'error' ? '#f87171' : '#facc15',
                       }}
                     >
-                      {doc.status}
+                      {doc.status === 'indexed' ? t('kb.detail.status.indexed') : doc.status === 'failed' ? t('kb.detail.status.failed') : t('kb.detail.status.pending')}
                     </span>
                   </td>
                   <td className="px-4 py-3 line-clamp-2 max-w-[320px] text-xs" style={{ color: 'var(--text-tertiary)' }}>
@@ -504,7 +509,7 @@ export const KBPage: React.FC = () => {
               {filteredDocs.length === 0 && (
                 <tr>
                   <td colSpan={5} className="px-4 py-12 text-center" style={{ color: 'var(--text-tertiary)' }}>
-                    {selectedKB ? 'No documents found. Upload files to get started.' : 'Select a knowledge base node to view documents.'}
+                    {selectedKB ? t('kb.detail.uploadHere') : t('kb.detail.empty')}
                   </td>
                 </tr>
               )}
@@ -530,36 +535,36 @@ export const KBPage: React.FC = () => {
                 className="mt-2 rounded-xl border p-3 text-xs"
                 style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'rgba(255,255,255,0.02)', color: 'var(--text-secondary)' }}
               >
-                Chunks: {detail.chunk_count} · Status: {detail.status}
+                {t('kb.detail.chunks')}: {detail.chunk_count} · {t('kb.col.status')}: {detail.status}
               </div>
             </div>
 
             {/* Summary */}
             <div className="rounded-xl border p-3" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'rgba(255,255,255,0.02)' }}>
-              <div className="text-xs font-semibold mb-1.5" style={{ color: 'var(--text-tertiary)' }}>Summary</div>
+              <div className="text-xs font-semibold mb-1.5" style={{ color: 'var(--text-tertiary)' }}>{t('kb.detail.summary')}</div>
               <div className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                {detail.summary || 'No summary generated.'}
+                {detail.summary || t('kb.detail.noSummary')}
               </div>
             </div>
 
             {/* Keywords */}
             <div>
-              <div className="text-xs font-semibold mb-1.5" style={{ color: 'var(--text-tertiary)' }}>Indexed keywords</div>
+              <div className="text-xs font-semibold mb-1.5" style={{ color: 'var(--text-tertiary)' }}>{t('kb.detail.keywords')}</div>
               <textarea
-                aria-label="Document keywords (comma-separated)"
+                aria-label={t('kb.detail.keywords')}
                 className="input-field min-h-[80px] text-sm resize-y"
                 value={keywordsDraft}
                 onChange={(e) => setKeywordsDraft(e.target.value)}
               />
               <button className="btn-secondary mt-2 text-sm" onClick={handleSaveKeywords}>
-                <Save size={14} /> Save keywords
+                <Save size={14} /> {t('kb.detail.saveKeywords')}
               </button>
             </div>
 
             {/* Relations */}
             <div className="rounded-xl border p-3" style={{ borderColor: 'var(--border-subtle)' }}>
               <div className="flex items-center gap-1.5 text-xs font-semibold mb-2" style={{ color: 'var(--text-tertiary)' }}>
-                <Link2 size={13} /> Relations
+                <Link2 size={13} /> {t('kb.detail.relations')}
               </div>
               <div className="space-y-2 mb-3">
                 {detail.relations.map((r) => (
@@ -586,13 +591,13 @@ export const KBPage: React.FC = () => {
                   </div>
                 ))}
                 {detail.relations.length === 0 && (
-                  <div className="text-xs py-2" style={{ color: 'var(--text-tertiary)' }}>No relations yet.</div>
+                  <div className="text-xs py-2" style={{ color: 'var(--text-tertiary)' }}>{t('kb.detail.noRelations')}</div>
                 )}
               </div>
               <div className="space-y-2">
-                <input aria-label="Target document ID"
+                <input aria-label={t('kb.detail.targetDocId')}
                   className="input-field text-sm"
-                  placeholder="Target document ID"
+                  placeholder={t('kb.detail.targetDocId')}
                   value={targetDocId}
                   onChange={(e) => setTargetDocId(e.target.value)}
                 />
@@ -601,11 +606,12 @@ export const KBPage: React.FC = () => {
                   value={relationType}
                   onChange={(e) => setRelationType(e.target.value)}
                 >
-                  <option value="reference">reference</option>
-                  <option value="keyword">keyword</option>
-                  <option value="similar">similar</option>
+                  <option value="reference">{t('kb.relation.reference')}</option>
+                  <option value="keyword">{t('kb.relation.keyword')}</option>
+                  <option value="similar">{t('kb.relation.similar')}</option>
                 </select>
                 <button className="btn-primary w-full text-sm" onClick={handleAddRelation}>
+                  {t('kb.detail.createRelation')}
                   Create relation
                 </button>
               </div>
@@ -617,14 +623,14 @@ export const KBPage: React.FC = () => {
                 className="btn-secondary w-full text-sm"
                 onClick={handleReprocess}
               >
-                <RefreshCcw size={14} /> Reindex document
+                <RefreshCcw size={14} /> {t('kb.detail.reindex')}
               </button>
               <button
                 className="w-full inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-medium transition-colors"
                 style={{ borderColor: 'rgba(239,68,68,0.3)', color: '#f87171', backgroundColor: 'rgba(239,68,68,0.05)' }}
                 onClick={confirmDeleteDoc}
               >
-                <Trash2 size={14} /> Delete document
+                <Trash2 size={14} /> {t('kb.detail.deleteDoc')}
               </button>
             </div>
           </div>
@@ -637,7 +643,7 @@ export const KBPage: React.FC = () => {
               <BookOpen size={32} style={{ color: 'var(--text-tertiary)' }} />
             </div>
             <div className="text-sm" style={{ color: 'var(--text-tertiary)' }}>
-              Select a document to manage indexing, keywords, and relations.
+              {t('kb.detail.selectDoc')}
             </div>
           </div>
         )}
@@ -652,13 +658,13 @@ export const KBPage: React.FC = () => {
           else await handleDeleteDocument();
           setDeleteConfirm(null);
         }}
-        title={deleteConfirm?.type === 'doc' ? 'Delete document' : 'Delete KB node'}
+        title={deleteConfirm?.type === 'doc' ? t('kb.detail.deleteDoc') : t('kb.modal.deleteKb')}
         description={
           deleteConfirm?.type === 'doc'
-            ? 'This will permanently remove the document and all its indexed chunks and relations.'
-            : 'This will permanently remove the node and all its documents and subfolders.'
+            ? t('kb.modal.deleteConfirmDoc')
+            : t('kb.modal.deleteConfirmKb')
         }
-        confirmText="Delete"
+        confirmText={t('common.delete')}
         variant="danger"
       />
     </div>
