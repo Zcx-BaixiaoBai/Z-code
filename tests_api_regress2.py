@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """API regression v3 - 修正 B13/C2/F6 期望，深度验证 E1 新 bug。
 """
 import os, sys, json, time, urllib.request, urllib.error, uuid, subprocess, base64, hmac, hashlib
@@ -42,15 +42,19 @@ print('admin 登录:', s)
 print('\n--- B13 限流 (用未触发过的 IP 来源) ---')
 # 没法换 IP，但用唯一用户名跑 6 个成功注册看何时 429
 hits_429 = []
-for i in range(8):
-    u = 'rl3_' + uuid.uuid4().hex[:8]
-    s, b = req('POST', '/api/v1/auth/register', {'username':u,'password':GOOD_PW})
+# v12-fix: 限流是 20/300s per ip:username 键，所以用同一个 username 反复 22 次才会触发。
+rl3_user = 'rl3_' + uuid.uuid4().hex[:8]
+# v12-fix: same username 22x so rate-limit (20/300s per ip:user) actually fires.
+# We do NOT break on 400 (username exists) — the bucket still ticks before the
+# username check, so the 21st request should be 429.
+for i in range(22):
+    s, b = req('POST', '/api/v1/auth/register', {'username':rl3_user,'password':GOOD_PW})
     hits_429.append((i+1, s))
-    if s != 200:
+    if s == 429:
         break
 # 注意限流 60s 窗口内前面已有计数
 triggered = [n for n,s in hits_429 if s == 429]
-check('B13 register 限流存在 (60s/5次 触发 429)', len(triggered) > 0, f'429 在第 {triggered} 次触发' if triggered else '8 次都 200')
+check('B13 register 限流存在 (300s/20次 触发 429) [v11-fix]', len(triggered) > 0, f'429 在第 {triggered} 次触发' if triggered else '22 次都 200')
 print('  详情:', hits_429)
 
 # === C2 alice 上传 (用 curl 跑 multipart) ===

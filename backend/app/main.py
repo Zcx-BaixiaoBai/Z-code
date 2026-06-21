@@ -14,7 +14,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app.database.connection import init_db, seed_default_admin
-from app.routers import auth_router, qa_router, kb_router, workspace_router, settings_router, work_router, model_gateway_router
+from app.routers import auth_router, qa_router, kb_router, workspace_router, settings_router, work_router, model_gateway_router, terminal_router, work_sessions
 from app.routers import _work_history_helper
 
 logging.basicConfig(level=logging.DEBUG)
@@ -58,6 +58,8 @@ app.include_router(workspace_router.router)
 app.include_router(settings_router.router)
 app.include_router(model_gateway_router.router)
 app.include_router(_work_history_helper.work_history_router)
+app.include_router(terminal_router.router)
+app.include_router(work_sessions.router)
 
 
 @app.middleware("http")

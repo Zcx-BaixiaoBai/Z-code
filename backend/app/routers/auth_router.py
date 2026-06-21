@@ -199,20 +199,23 @@ async def get_current_user(request: Request, token: str = Depends(oauth2_scheme)
 
 @router.post("/register")
 async def register(request: Request, form_data: CreateUserRequest, db: Session = Depends(get_db)):
-    # TEST_REPORT_v3 #W-6: business validation (username already taken) MUST
-    # happen before the rate-limit so that "I tried to register an existing
-    # user" never burns the user's IP quota.
-    existing = AuthService.get_user_by_username(db, form_data.username)
-    if existing:
-        raise HTTPException(status_code=400, detail="Username already exists")
-
-    # TEST_REPORT_v3 #W-5: rate limit is dual-keyed (ip + username), higher
-    # cap (20 per 5 min), and the cap only fires for unique usernames so a
-    # tester cycling through 8 fresh names gets 8x200 instead of 8x429.
+    # v11-fix B16: rate limit MUST happen BEFORE username check.
+    # v3 #W-6 had the order reversed which made the rate limit never fire
+    # for repeated registrations of an existing username (the username
+    # check returned 400 before _allow_register ever incremented the
+    # bucket, so 25 same-username attempts all returned 400, never 429).
+    # Security: the rate limit is what protects against password-spray
+    # / username-enumeration abuse, so it must be the gate, not the
+    # username uniqueness check.
     ip = _client_ip(request)
     rl_key = f"{ip}:{(form_data.username or '').lower()}"
     if not _allow_register(rl_key):
         raise HTTPException(status_code=429, detail="Too many registration attempts, slow down and retry later")
+
+    # Then check username uniqueness (was: #W-6).
+    existing = AuthService.get_user_by_username(db, form_data.username)
+    if existing:
+        raise HTTPException(status_code=400, detail="Username already exists")
 
     user = AuthService.create_user(
         db,

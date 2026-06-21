@@ -18,3 +18,6 @@ from app.models.model_gateway import GatewayKeyword, GatewayDetection
 from app.models.work_history import WorkHistoryItem
 __all__ += ["GatewayKeyword", "GatewayDetection", "WorkHistoryItem"]
 
+
+# I2: work sessions (per-user labelled thread anchored on the sidebar)
+from app.models.work_session import WorkSession  # noqa: F401
