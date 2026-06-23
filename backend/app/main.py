@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """Z-code Enterprise application entrypoint.
 
 Forked from QwenPaw Enterprise (https://github.com/agentscope-ai/QwenPaw).
@@ -14,7 +14,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app.database.connection import init_db, seed_default_admin
-from app.routers import auth_router, qa_router, kb_router, workspace_router, settings_router, work_router, model_gateway_router, terminal_router, work_sessions
+from app.routers import auth_router, qa_router, kb_router, remote_kb_router, analytics_router, workspace_router, settings_router, work_router, model_gateway_router, terminal_router, work_sessions
 from app.routers import _work_history_helper
 
 logging.basicConfig(level=logging.DEBUG)
@@ -82,9 +82,19 @@ async def catch_exceptions_middleware(request: Request, call_next):
         return resp
 
 
-@app.get("/")
-async def root():
-    return {"message": "Z-code Enterprise API", "version": "1.0.0"}
+# v22-desktop: when the React build is present, the "/" route is
+# served by StaticFiles below (returns index.html for SPA fallback).
+# Keep the JSON info route only for the API-only / dev mode.
+import sys as _sys2
+_dist_dir_check = (
+    os.path.join(getattr(_sys2, "_MEIPASS", ""), "frontend_dist")
+    if getattr(_sys2, "_MEIPASS", None)
+    else os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "..", "frontend", "dist"))
+)
+if not os.path.isdir(_dist_dir_check):
+    @app.get("/")
+    async def root():
+        return {"message": "Z-code Enterprise API", "version": "1.0.0"}
 
 
 @app.get("/health")
@@ -99,4 +109,61 @@ if __name__ == "__main__":
 
 
 app.include_router(work_router.router)
+app.include_router(remote_kb_router.router)
+app.include_router(analytics_router.router)
+
+# v22-desktop: serve the built React frontend from frontend/dist/.
+# In dev:  backend/app/main.py -> <project>/frontend/dist
+# In a PyInstaller bundle: _MEIPASS/frontend_dist (data dir we declared
+# in zcode-desktop.spec). Either way, we mount StaticFiles at "/".
+import sys as _sys
+_bundle_root = getattr(_sys, "_MEIPASS", None)
+if _bundle_root:
+    _dist_dir = os.path.join(_bundle_root, "frontend_dist")
+else:
+    _dist_dir = os.path.normpath(
+        os.path.join(os.path.dirname(__file__), "..", "..", "frontend", "dist")
+    )
+if os.path.isdir(_dist_dir):
+    from fastapi.staticfiles import StaticFiles
+    from fastapi.responses import FileResponse
+    import fastapi as _fastapi
+
+    # 1) Mount /assets/* etc. for the actual static files.
+    #    StaticFiles with html=True only does SPA fallback for directory
+    #    paths, not arbitrary URLs like /login, so we layer our own
+    #    catch-all on top.
+    app.mount("/assets", StaticFiles(directory=os.path.join(_dist_dir, "assets")), name="desktop-assets")
+
+    # 2) Catch-all SPA fallback. Anything that isn't /api/* or /health
+    #    or a real static file path gets the React index.html. This is
+    #    what makes /login, /work, /qa, etc. all load the React app
+    #    and let BrowserRouter handle the URL.
+    @app.exception_handler(404)
+    async def _spa_fallback(request, exc):
+        path = request.url.path
+        # Never override API 404s (the API has its own 404 contract).
+        if path.startswith("/api/") or path == "/health":
+            return _fastapi.responses.JSONResponse(
+                status_code=404, content={"detail": "Not Found"}
+            )
+        # Serve index.html for everything else.
+        index_file = os.path.join(_dist_dir, "index.html")
+        if os.path.exists(index_file):
+            return FileResponse(index_file, media_type="text/html")
+        return _fastapi.responses.JSONResponse(
+            status_code=404, content={"detail": "index.html not built"}
+        )
+
+    # 3) Root path also serves the React app.
+    @app.get("/")
+    async def _spa_root():
+        index_file = os.path.join(_dist_dir, "index.html")
+        if os.path.exists(index_file):
+            return FileResponse(index_file, media_type="text/html")
+        return {"message": "Z-code Enterprise API"}
+
+    logger.info("desktop: serving frontend dist at / from %s", _dist_dir)
+else:
+    logger.info("desktop: no frontend/dist/ found; API-only at %s", _dist_dir)
 

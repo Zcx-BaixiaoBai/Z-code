@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """Work (Agent dispatch) API surface.
 
 Wires the Work page composer into the real backend so that toggles (Goal,
@@ -347,6 +347,14 @@ async def dispatch_stream(req: DispatchRequest,
         return StreamingResponse(_err(), media_type="text/event-stream")
 
     full = await _compose_dispatch_answer(req, db)
+
+    # v28-history: persist streaming dispatch so analytics sees it too
+    record_work_history(db, str(current_user.id), role="assistant",
+        question=req.question, answer=full.get("answer") or "",
+        plan_steps=full.get("plan_steps") or [],
+        tools=full.get("tools") or [],
+        model=req.model or "default",
+        goal_title=req.goal_title or "")
 
     async def _gen():
         async for chunk in _sse_stream_lines(full.get("answer") or ""):
