@@ -9,6 +9,15 @@
     --bg-secondary: #111113;
     --bg-tertiary: #18181b;
     --bg-elevated: #1e1e21;
+    /* v22-light: header bar background. Frosted glass over the page
+       content. In dark mode it's near-black with 85% opacity. */
+    --bg-header: rgba(10, 10, 10, 0.85);
+    --scrollbar-thumb: rgba(255, 255, 255, 0.1);
+    --scrollbar-thumb-hover: rgba(255, 255, 255, 0.2);
+    /* v22-light: subtle hover/secondary surfaces that use a white tint
+       in dark mode need a dark tint in light mode to stay visible. */
+    --surface-tint: rgba(255, 255, 255, 0.03);
+    --surface-tint-strong: rgba(255, 255, 255, 0.06);
     --border-subtle: rgba(255, 255, 255, 0.06);
     --border-default: rgba(255, 255, 255, 0.1);
     --text-primary: #ececec;
@@ -29,6 +38,13 @@
     --bg-secondary: #ffffff;
     --bg-tertiary: #f1f5f9;
     --bg-elevated: #e2e8f0;
+    /* v22-light: in light mode, the frosted header is white-with-alpha
+       so scrolling content shows through subtly. */
+    --bg-header: rgba(255, 255, 255, 0.85);
+    /* v22-light: dark tint to keep "subtle surface" tints visible
+       on a white card (mirrors the white tint on a dark card). */
+    --surface-tint: rgba(15, 23, 42, 0.025);
+    --surface-tint-strong: rgba(15, 23, 42, 0.05);
     --border-subtle: #e2e8f0;
     --border-default: #cbd5e1;
     --text-primary: #0f172a;
@@ -81,6 +97,9 @@
       --bg-secondary: #ffffff;
       --bg-tertiary: #f1f5f9;
       --bg-elevated: #e2e8f0;
+      --bg-header: rgba(255, 255, 255, 0.85);
+      --surface-tint: rgba(15, 23, 42, 0.025);
+      --surface-tint-strong: rgba(15, 23, 42, 0.05);
       --border-subtle: #e2e8f0;
       --border-default: #cbd5e1;
       --text-primary: #0f172a;
@@ -263,7 +282,7 @@
   .surface-muted {
     @apply rounded-2xl border;
     border-color: var(--border-subtle);
-    background-color: rgba(255, 255, 255, 0.02);
+    background-color: var(--surface-tint);
   }
 
   /* Pills */
@@ -326,7 +345,7 @@
     color: var(--text-primary);
   }
   .btn-secondary:hover {
-    border-color: rgba(255, 255, 255, 0.15);
+    border-color: var(--text-tertiary);
     background-color: var(--bg-elevated);
   }
 
@@ -380,7 +399,7 @@
   .input-field {
     @apply w-full rounded-xl border px-3.5 py-2.5 text-sm transition-colors duration-150;
     border-color: var(--border-subtle);
-    background-color: rgba(255, 255, 255, 0.03);
+    background-color: var(--surface-tint);
     color: var(--text-primary);
   }
   .input-field::placeholder {
@@ -408,9 +427,9 @@
 
   /* Header bar */
   .header-bar {
-    @apply sticky top-0 z-10 flex items-center justify-between border-b px-6 py-3;
+    @apply sticky top-0 z-10 flex items-center justify-between px-6 py-3;
     border-color: var(--border-subtle);
-    background-color: rgba(10, 10, 10, 0.85);
+    background-color: var(--bg-header);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
   }
@@ -431,7 +450,7 @@
     animation: modal-slide-up 0.2s ease-out;
   }
   .modal-header {
-    @apply flex items-start justify-between border-b px-5 py-4;
+    @apply flex items-start justify-between px-5 py-4;
     border-color: var(--border-subtle);
   }
   .modal-title {
@@ -496,11 +515,11 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--scrollbar-thumb, rgba(255, 255, 255, 0.1));
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.18);
+  background: var(--scrollbar-thumb-hover, rgba(255, 255, 255, 0.18));
 }
 
   .qa-history-active {
@@ -577,7 +596,7 @@
   letter-spacing: 0.01em;
   background: linear-gradient(90deg, #2563eb 0%, #3b82f6 45%, #2563eb 100%);
   box-shadow: 0 2px 18px rgba(37, 99, 235, 0.45);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.12);
   pointer-events: none;
 }
 .computer-use-banner.is-blocked {
@@ -931,7 +950,7 @@
   padding: 4px 4px 6px 4px;
 }
 .composer-popover-section + .composer-popover-section {
-  border-top: 1px solid var(--border-subtle);
+  box-shadow: 0 -1px 0 var(--border-subtle);
   margin-top: 4px;
   padding-top: 8px;
 }
@@ -1152,7 +1171,7 @@
   padding: 8px 12px;
   border-radius: 14px;
   border: 1px solid var(--border-subtle);
-  background-color: rgba(255, 255, 255, 0.025);
+  background-color: var(--surface-tint);
   font-size: 13px;
   color: var(--text-secondary);
 }
@@ -1361,7 +1380,7 @@
   gap: 8px;
   padding: 8px 12px;
   border-radius: 12px;
-  background-color: rgba(255, 255, 255, 0.02);
+  background-color: var(--surface-tint);
   border: 1px solid var(--border-subtle);
 }
 .ws-summary-row + .ws-summary-row { margin-top: 8px; }

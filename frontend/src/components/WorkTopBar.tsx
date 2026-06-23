@@ -123,11 +123,11 @@ export const WorkTopBar: React.FC<WorkTopBarProps> = ({
           <button
             type="button"
             onClick={() => setProjectOpen((v) => !v)}
-            className="flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs"
+            className="flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs transition-colors"
             style={{
-              border: '1px solid var(--border-subtle)',
               backgroundColor: projectOpen ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
               color: 'var(--text-primary)',
+              boxShadow: projectOpen ? '0 2px 8px rgba(0,0,0,0.18)' : 'none',
             }}
             aria-haspopup="menu"
             aria-expanded={projectOpen}
@@ -192,11 +192,11 @@ export const WorkTopBar: React.FC<WorkTopBarProps> = ({
           <button
             type="button"
             onClick={() => setGithubMenuOpen((v) => !v)}
-            className="flex items-center justify-center rounded-md p-1.5"
+            className="flex items-center justify-center rounded-md p-1.5 transition-colors"
             style={{
-              border: '1px solid var(--border-subtle)',
               backgroundColor: githubMenuOpen ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
               color: 'var(--text-secondary)',
+              boxShadow: githubMenuOpen ? '0 2px 8px rgba(0,0,0,0.18)' : 'none',
             }}
             aria-haspopup="menu"
             aria-expanded={githubMenuOpen}
@@ -266,11 +266,11 @@ export const WorkTopBar: React.FC<WorkTopBarProps> = ({
         <button
           type="button"
           onClick={() => setRightOpen((v) => !v)}
-          className="flex items-center justify-center rounded-md p-1.5"
+          className="flex items-center justify-center rounded-md p-1.5 transition-colors"
           style={{
-            border: '1px solid var(--border-subtle)',
             backgroundColor: rightOpen ? 'var(--bg-tertiary)' : 'var(--bg-secondary)',
             color: rightOpen ? 'var(--accent)' : 'var(--text-secondary)',
+            boxShadow: rightOpen ? '0 2px 8px rgba(0,0,0,0.18)' : 'none',
           }}
           aria-label={rightOpen ? t('work.topbar.collapse') : t('work.topbar.expand')}
           aria-expanded={rightOpen}

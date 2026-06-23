@@ -27,7 +27,7 @@ function fmtSize(b?: number | null) {
 
 export const WorkspacePage: React.FC = () => {
   const [status, setStatus] = useState<any>(null);
-  const [rightTab, setRightTab] = useState<RightTab>('files');
+  const [rightTab, setRightTab] = useState<RightTab>('none');
   const [files, setFiles] = useState<FsEntry[]>([]);
   const [filesPath, setFilesPath] = useState<string>('.');
   const [filesLoading, setFilesLoading] = useState(false);

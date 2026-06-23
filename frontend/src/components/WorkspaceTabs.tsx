@@ -178,36 +178,53 @@ export const WorkspaceTabs: React.FC<WorkspaceTabsProps> = ({
 
   return (
     <div
-      className="border-l flex flex-col animate-panel-in relative"
+      className="flex flex-col animate-panel-in relative"
       style={{
         width: wsWidth + "px",
         minWidth: WS_WIDTH_MIN + "px",
         maxWidth: Math.floor((typeof window !== "undefined" ? window.innerWidth : 1280) * WS_WIDTH_MAX_PCT) + "px",
-        borderColor: "var(--border-subtle)",
         backgroundColor: "var(--bg-secondary)",
+        boxShadow: "-4px 0 12px rgba(0,0,0,0.10)",
       }}
     >
       {/* v21-resizable: drag handle on the LEFT edge. 4px wide, expands
           to 6px on hover with a subtle highlight. */}
+      {/* v28-resize: always-visible 6px handle on the left edge with a
+          1px hairline indicator in the middle. On hover the handle
+          widens its visible region so the operator knows it is grabbable.
+          A small grip dot in the middle is also drawn so the handle
+          reads as a control, not just a seam. */}
       <div
         onPointerDown={startResize}
         title={t('ws.resize')}
         aria-label="Resize workspace"
-        className="absolute top-0 bottom-0 left-0 z-10 cursor-col-resize"
-        style={{
-          width: "4px",
-          marginLeft: "-2px",
-          background: "transparent",
-        }}
-        onMouseEnter={(e) => { e.currentTarget.style.background = "var(--border-default)"; }}
-        onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; }}
-      />
+        className="group absolute top-0 bottom-0 left-0 z-10 cursor-col-resize"
+        style={{ width: "6px", marginLeft: "-3px" }}
+      >
+        {/* Always-on hairline so the user knows the seam is draggable */}
+        <div
+          className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2"
+          style={{ width: "1px", backgroundColor: "var(--border-default)", opacity: 0.6 }}
+        />
+        {/* Hover: stronger highlight + grip dots in the middle */}
+        <div
+          className="absolute top-0 bottom-0 left-0 right-0 opacity-0 group-hover:opacity-100 transition-opacity"
+          style={{ backgroundColor: "var(--accent)", opacity: 0.18 }}
+        />
+        <div
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col gap-[3px] opacity-0 group-hover:opacity-100 transition-opacity"
+        >
+          <span style={{ width: "2px", height: "2px", borderRadius: "50%", backgroundColor: "var(--text-tertiary)" }} />
+          <span style={{ width: "2px", height: "2px", borderRadius: "50%", backgroundColor: "var(--text-tertiary)" }} />
+          <span style={{ width: "2px", height: "2px", borderRadius: "50%", backgroundColor: "var(--text-tertiary)" }} />
+        </div>
+      </div>
       {/* Tab bar: a row of tab chips, each with an X to close,
          plus a `+` at the end that opens a small picker to add
          a new tab of any kind. */}
       <div
-        className="flex items-center gap-1 border-b px-2 py-1.5"
-        style={{ borderColor: 'var(--border-subtle)' }}
+        className="flex items-center gap-1 px-2 py-1.5"
+        style={{ boxShadow: '0 1px 0 var(--border-subtle)' }}
       >
         {tabs.map((tab) => {
           const meta = KIND_META[tab.kind];
@@ -223,7 +240,7 @@ export const WorkspaceTabs: React.FC<WorkspaceTabsProps> = ({
               style={{
                 backgroundColor: on ? 'var(--bg-tertiary)' : 'transparent',
                 color: on ? 'var(--text-primary)' : 'var(--text-secondary)',
-                border: '1px solid ' + (on ? 'var(--border-default)' : 'transparent'),
+                boxShadow: on ? '0 2px 8px rgba(0,0,0,0.18)' : 'none',
               }}
               title={meta.hint}
             >
@@ -253,7 +270,7 @@ export const WorkspaceTabs: React.FC<WorkspaceTabsProps> = ({
             className="flex items-center justify-center rounded-md p-1"
             style={{
               color: 'var(--text-tertiary)',
-              border: '1px solid var(--border-subtle)',
+              backgroundColor: 'var(--bg-secondary)',
             }}
             aria-label={t('ws.tab.addTab')}
             title={t('ws.tab.addTab')}
@@ -371,8 +388,8 @@ const FilesView: React.FC = () => {
   };
   return (
     <div className="flex h-full flex-col">
-      <div className="flex items-center gap-1.5 border-b px-3 py-2 text-xs" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}>
-        <div className="flex rounded-md border" style={{ borderColor: 'var(--border-subtle)' }}>
+      <div className="flex items-center gap-1.5 px-3 py-2 text-xs" style={{ boxShadow: '0 1px 0 var(--border-subtle)', color: 'var(--text-secondary)' }}>
+        <div className="flex rounded-md overflow-hidden" style={{ backgroundColor: 'var(--bg-tertiary)' }}>
           <button
             type="button"
             className="px-2 py-0.5 text-[10px]"
@@ -459,7 +476,7 @@ const CodeView: React.FC = () => {
   };
   return (
     <div className="flex h-full">
-      <div className="w-48 border-r overflow-auto flex flex-col" style={{ borderColor: 'var(--border-subtle)' }}>
+      <div className="w-48 overflow-auto flex flex-col" style={{ boxShadow: '1px 0 0 var(--border-subtle)' }}>
         <div className="px-3 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider" style={{ color: 'var(--text-tertiary)' }}>
           {t('ws.code.title')}
         </div>
@@ -506,9 +523,48 @@ const BrowserView: React.FC = () => {
   const { t } = useI18n();
   const [url, setUrl] = useState<string>('https://example.com');
   const [draft, setDraft] = useState<string>(url);
+  // v28-aspect: preset ratios for the embedded browser. 'free' = fill the
+  // panel; any 'WxH' value = maintain that aspect ratio, centered.
+  const RATIO_PRESETS: Array<{ id: string; label: string; w?: number; h?: number }> = [
+    { id: 'free',   label: 'Free (fill panel)' },
+    { id: '1960x1080', label: '1960 x 1080', w: 1960, h: 1080 },
+    { id: '1920x1080', label: '1920 x 1080', w: 1920, h: 1080 },
+    { id: '2560x1440', label: '2560 x 1440', w: 2560, h: 1440 },
+    { id: '1280x720',  label: '1280 x 720',  w: 1280, h: 720  },
+    { id: 'custom', label: 'Custom...' },
+  ];
+  const [ratioId, setRatioId] = useState<string>('free');
+  const [customW, setCustomW] = useState<number>(1920);
+  const [customH, setCustomH] = useState<number>(1080);
+  const ratio = RATIO_PRESETS.find((r) => r.id === ratioId) || RATIO_PRESETS[0];
+  const targetW = ratio.w ?? (ratioId === 'custom' ? customW : 0);
+  const targetH = ratio.h ?? (ratioId === 'custom' ? customH : 0);
+  // The container that wraps the iframe. When a ratio is active, we
+  // compute the largest box that fits in the available space and
+  // maintains W:H. When 'free', the iframe fills the container.
+  const wrapRef = React.useRef<HTMLDivElement | null>(null);
+  const [box, setBox] = useState<{ w: number; h: number }>({ w: 0, h: 0 });
+  useEffect(() => {
+    if (ratioId === 'free' || !wrapRef.current) return;
+    const el = wrapRef.current;
+    const calc = () => {
+      const aw = el.clientWidth;
+      const ah = el.clientHeight;
+      if (aw === 0 || ah === 0 || targetW === 0 || targetH === 0) return;
+      const ar = targetW / targetH;
+      // Fit the aspect ratio inside the available rect
+      let w = aw, h = aw / ar;
+      if (h > ah) { h = ah; w = ah * ar; }
+      setBox({ w: Math.floor(w), h: Math.floor(h) });
+    };
+    calc();
+    const ro = new ResizeObserver(calc);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [ratioId, targetW, targetH]);
   return (
     <div className="flex h-full flex-col">
-      <div className="flex items-center gap-1.5 border-b px-2 py-1.5" style={{ borderColor: 'var(--border-subtle)' }}>
+      <div className="flex items-center gap-1.5 px-2 py-1.5" style={{ boxShadow: '0 1px 0 var(--border-subtle)' }}>
         <Globe size={11} style={{ color: 'var(--text-tertiary)' }} />
         <input
           className="input-field flex-1 text-[11px] py-1"
@@ -517,6 +573,43 @@ const BrowserView: React.FC = () => {
           onKeyDown={(e) => { if (e.key === 'Enter') setUrl(draft); }}
           placeholder={t('ws.terminal.urlPh')}
         />
+        <select
+          value={ratioId}
+          onChange={(e) => setRatioId(e.target.value)}
+          className="rounded border px-1 py-0.5 text-[10px]"
+          style={{
+            borderColor: 'var(--border-subtle)',
+            backgroundColor: 'var(--bg-tertiary)',
+            color: 'var(--text-secondary)',
+          }}
+          title="Aspect ratio"
+          aria-label="Browser aspect ratio"
+        >
+          {RATIO_PRESETS.map((r) => (
+            <option key={r.id} value={r.id}>{r.label}</option>
+          ))}
+        </select>
+        {ratioId === 'custom' ? (
+          <span className="flex items-center gap-1 text-[10px]" style={{ color: 'var(--text-tertiary)' }}>
+            <input
+              type="number"
+              className="input-field w-12 text-[10px] py-0.5"
+              value={customW}
+              onChange={(e) => setCustomW(parseInt(e.target.value) || 1)}
+              min={1}
+              aria-label="Custom width"
+            />
+            <span>x</span>
+            <input
+              type="number"
+              className="input-field w-12 text-[10px] py-0.5"
+              value={customH}
+              onChange={(e) => setCustomH(parseInt(e.target.value) || 1)}
+              min={1}
+              aria-label="Custom height"
+            />
+          </span>
+        ) : null}
         <button
           type="button"
           className="rounded p-1"
@@ -528,7 +621,31 @@ const BrowserView: React.FC = () => {
           <ArrowUpRight size={11} />
         </button>
       </div>
-      <iframe title="browser" src={url} className="flex-1 border-0" style={{ backgroundColor: 'var(--bg-primary)' }} />
+      {ratioId === 'free' ? (
+        <iframe title="browser" src={url} className="flex-1 border-0 w-full" style={{ backgroundColor: 'var(--bg-primary)', minHeight: 0, minWidth: 0 }} />
+      ) : (
+        <div ref={wrapRef} className="flex-1 flex items-center justify-center overflow-auto" style={{ minHeight: 0, minWidth: 0, backgroundColor: 'var(--bg-secondary)' }}>
+          {box.w > 0 && box.h > 0 ? (
+            <iframe
+              title="browser"
+              src={url}
+              className="border"
+              style={{
+                width: box.w + 'px',
+                height: box.h + 'px',
+                backgroundColor: 'var(--bg-primary)',
+                borderColor: 'var(--border-default)',
+                boxShadow: '0 4px 20px rgba(0, 0, 0, 0.25)',
+              }}
+            />
+          ) : null}
+          {box.w === 0 || box.h === 0 ? (
+            <div className="text-[11px]" style={{ color: 'var(--text-tertiary)' }}>
+              {targetW} x {targetH}
+            </div>
+          ) : null}
+        </div>
+      )}
     </div>
   );
 };
@@ -603,7 +720,7 @@ const TerminalView: React.FC = () => {
   }, [lines]);
   return (
     <div className="flex h-full flex-col">
-      <div className="flex items-center gap-1.5 border-b px-2 py-1.5" style={{ borderColor: 'var(--border-subtle)' }}>
+      <div className="flex items-center gap-1.5 px-2 py-1.5" style={{ boxShadow: '0 1px 0 var(--border-subtle)' }}>
         <TerminalSquare size={11} style={{ color: 'var(--text-tertiary)' }} />
         <input
           className="input-field flex-1 text-[11px] py-1 font-mono"

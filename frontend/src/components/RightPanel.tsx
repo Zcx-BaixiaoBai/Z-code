@@ -8,11 +8,11 @@ import { workspaceApi } from '../services/api';
 
 interface RightPanelProps {
 
-  tab: 'browser' | 'files' | 'code' | 'terminal' | 'sidechat' | null;
+ tab: 'browser' | 'files' | 'code' | 'terminal' | 'sidechat' | null;
 
-  src?: string;
+ src?: string;
 
-  onClose: () => void;
+ onClose: () => void;
 
 }
 
@@ -20,13 +20,13 @@ interface RightPanelProps {
 
 interface FileEntry {
 
-  name: string;
+ name: string;
 
-  path: string;
+ path: string;
 
-  is_dir: boolean;
+ is_dir: boolean;
 
-  size?: number;
+ size?: number;
 
 }
 
@@ -34,526 +34,653 @@ interface FileEntry {
 
 export const RightPanel: React.FC<RightPanelProps> = ({ tab, src, onClose }) => {
 
-  const [browserUrl, setBrowserUrl] = useState(src || 'https://example.com');
+ const [browserUrl, setBrowserUrl] = useState(src || 'https://example.com');
+ // v28-aspect: browser aspect ratio presets (matches WorkspaceTabs)
+ const RP_RATIO_PRESETS: Array<{ id: string; label: string; w?: number; h?: number }> = [
+ { id: 'free', label: 'Free' },
+ { id: '1960x1080', label: '1960x1080', w: 1960, h: 1080 },
+ { id: '1920x1080', label: '1920x1080', w: 1920, h: 1080 },
+ { id: '2560x1440', label: '2560x1440', w: 2560, h: 1440 },
+ { id: '1280x720', label: '1280x720', w: 1280, h: 720 },
+ ];
+ const [rpRatioId, setRpRatioId] = useState<string>('free');
+ const rpRatio = RP_RATIO_PRESETS.find((r) => r.id === rpRatioId) || RP_RATIO_PRESETS[0];
+ const rpTargetW = rpRatio.w ?? 0;
+ const rpTargetH = rpRatio.h ?? 0;
+ const rpWrapRef = React.useRef<HTMLDivElement | null>(null);
+ const [rpBox, setRpBox] = useState<{ w: number; h: number }>({ w: 0, h: 0 });
+ useEffect(() => {
+ if (rpRatioId === 'free' || !rpWrapRef.current) return;
+ const el = rpWrapRef.current;
+ const calc = () => {
+ const aw = el.clientWidth;
+ const ah = el.clientHeight;
+ if (aw === 0 || ah === 0 || rpTargetW === 0 || rpTargetH === 0) return;
+ const ar = rpTargetW / rpTargetH;
+ let w = aw, h = aw / ar;
+ if (h > ah) { h = ah; w = ah * ar; }
+ setRpBox({ w: Math.floor(w), h: Math.floor(h) });
+ };
+ calc();
+ const ro = new ResizeObserver(calc);
+ ro.observe(el);
+ return () => ro.disconnect();
+ }, [rpRatioId, rpTargetW, rpTargetH]);
+
+ const [currentPath, setCurrentPath] = useState('.');
+
+ const [files, setFiles] = useState<FileEntry[]>([]);
+
+ const [loading, setLoading] = useState(false);
+
+ const [codePath, setCodePath] = useState<string>('.');
+
+ const [codeFiles, setCodeFiles] = useState<FileEntry[]>([]);
+
+ const [codeFile, setCodeFile] = useState<string | null>(null);
+
+ const [codeContent, setCodeContent] = useState<string>('');
+
+ const [codeLoading, setCodeLoading] = useState(false);
 
-  const [currentPath, setCurrentPath] = useState('.');
+ // v28-resize: panel width persisted in localStorage.
+ const RP_WIDTH_MIN = 280;
+ const RP_WIDTH_MAX_PCT = 0.7;
+ const RP_WIDTH_KEY = 'zcode.rpWidth';
+ const [rpWidth, setRpWidth] = useState<number>(() => {
+ if (typeof window === 'undefined') return 420;
+ try {
+ const v = parseInt(localStorage.getItem(RP_WIDTH_KEY) || '', 10);
+ if (Number.isFinite(v) && v >= RP_WIDTH_MIN) return v;
+ } catch {}
+ return 420;
+ });
+ const rpMaxWidth = Math.floor((typeof window !== 'undefined' ? window.innerWidth : 1280) * RP_WIDTH_MAX_PCT);
+ const rpDragRef = React.useRef<{ startX: number; startW: number; cap: number } | null>(null);
+ const startResize = (e: React.PointerEvent<HTMLDivElement>) => {
+ e.preventDefault();
+ rpDragRef.current = { startX: e.clientX, startW: rpWidth, cap: rpMaxWidth };
+ const onMove = (ev: PointerEvent) => {
+ const st = rpDragRef.current;
+ if (!st) return;
+ const dx = ev.clientX - st.startX;
+ const next = Math.max(RP_WIDTH_MIN, Math.min(st.cap, st.startW + dx));
+ setRpWidth(next);
+ };
+ const onUp = () => {
+ rpDragRef.current = null;
+ try { localStorage.setItem(RP_WIDTH_KEY, String(Math.round(rpWidth))); } catch {}
+ document.removeEventListener('pointermove', onMove);
+ document.removeEventListener('pointerup', onUp);
+ };
+ document.addEventListener('pointermove', onMove);
+ document.addEventListener('pointerup', onUp);
+ };
 
-  const [files, setFiles] = useState<FileEntry[]>([]);
 
-  const [loading, setLoading] = useState(false);
 
-  const [codePath, setCodePath] = useState<string>('.');
+ useEffect(() => {
 
-  const [codeFiles, setCodeFiles] = useState<FileEntry[]>([]);
+ if (tab === 'code') loadCodeList(codePath);
 
-  const [codeFile, setCodeFile] = useState<string | null>(null);
+ }, [tab, codePath]);
 
-  const [codeContent, setCodeContent] = useState<string>('');
 
-  const [codeLoading, setCodeLoading] = useState(false);
 
+ const loadCodeList = async (p: string) => {
 
+ setCodeLoading(true);
 
-  useEffect(() => {
+ try {
 
-    if (tab === 'code') loadCodeList(codePath);
+ const r = await workspaceApi.listFiles(p);
 
-  }, [tab, codePath]);
+ setCodeFiles(r?.files || []);
 
+ } catch { setCodeFiles([]); } finally { setCodeLoading(false); }
 
+ };
 
-  const loadCodeList = async (p: string) => {
 
-    setCodeLoading(true);
 
-    try {
+ const openCodeFile = async (path: string) => {
 
-      const r = await workspaceApi.listFiles(p);
+ setCodeFile(path);
 
-      setCodeFiles(r?.files || []);
+ setCodeContent('');
 
-    } catch { setCodeFiles([]); } finally { setCodeLoading(false); }
+ setCodeLoading(true);
 
-  };
+ try {
 
+ // v12-fix: use the new /workspace/file endpoint to actually read
+ // file content. Text files get raw content; binary files get
+ // a base64 payload + a download hint.
+ const r: any = await workspaceApi.getFile(path);
+ if (r?.kind === 'text') {
+ const head = r.truncated
+ ? `${r.content}\n\n... (truncated, ${r.size} bytes total)`
+ : r.content;
+ setCodeContent(head);
+ } else if (r?.kind === 'binary') {
+ setCodeContent(
+ `(Binary file, ${r.size} bytes)\n\n` +
+ `Encoding: ${r.encoding}\n` +
+ `Use the Download button to save the file.`,
+ );
+ } else {
+ setCodeContent('(Empty file)');
+ }
+ } catch (e: any) {
 
+ setCodeContent(`Failed to load: ${e?.message || path}`);
 
-  const openCodeFile = async (path: string) => {
+ } finally { setCodeLoading(false); }
 
-    setCodeFile(path);
+ };
 
-    setCodeContent('');
 
-    setCodeLoading(true);
 
-    try {
+ useEffect(() => {
 
-      // v12-fix: use the new /workspace/file endpoint to actually read
-      // file content. Text files get raw content; binary files get
-      // a base64 payload + a download hint.
-      const r: any = await workspaceApi.getFile(path);
-      if (r?.kind === 'text') {
-        const head = r.truncated
-          ? `${r.content}\n\n... (truncated, ${r.size} bytes total)`
-          : r.content;
-        setCodeContent(head);
-      } else if (r?.kind === 'binary') {
-        setCodeContent(
-          `(Binary file, ${r.size} bytes)\n\n` +
-          `Encoding: ${r.encoding}\n` +
-          `Use the Download button to save the file.`,
-        );
-      } else {
-        setCodeContent('(Empty file)');
-      }
-    } catch (e: any) {
+ if (tab === 'files') loadFiles(currentPath);
 
-      setCodeContent(`Failed to load: ${e?.message || path}`);
+ }, [tab, currentPath]);
 
-    } finally { setCodeLoading(false); }
 
-  };
 
+ const loadFiles = async (path: string) => {
 
+ setLoading(true);
 
-  useEffect(() => {
+ try {
 
-    if (tab === 'files') loadFiles(currentPath);
+ const res = await workspaceApi.listFiles(path);
 
-  }, [tab, currentPath]);
+ setFiles(res?.files || []);
 
+ } catch {
 
+ setFiles([]);
 
-  const loadFiles = async (path: string) => {
+ } finally {
 
-    setLoading(true);
+ setLoading(false);
 
-    try {
+ }
 
-      const res = await workspaceApi.listFiles(path);
+ };
 
-      setFiles(res?.files || []);
 
-    } catch {
 
-      setFiles([]);
+ const navigateTo = (path: string) => setCurrentPath(path);
 
-    } finally {
+ const goUp = () => {
 
-      setLoading(false);
+ const parts = currentPath.split(/[/\\]/);
 
-    }
+ parts.pop();
 
-  };
+ setCurrentPath(parts.length ? parts.join('/') : '.');
 
+ };
 
 
-  const navigateTo = (path: string) => setCurrentPath(path);
 
-  const goUp = () => {
+ const formatSize = (bytes?: number) => {
 
-    const parts = currentPath.split(/[/\\]/);
+ if (!bytes) return '-';
 
-    parts.pop();
+ if (bytes < 1024) return `${bytes} B`;
 
-    setCurrentPath(parts.length ? parts.join('/') : '.');
+ if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
 
-  };
+ return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 
+ };
 
 
-  const formatSize = (bytes?: number) => {
 
-    if (!bytes) return '-';
+ return (
 
-    if (bytes < 1024) return `${bytes} B`;
+ <div
 
-    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+ className="flex flex-col animate-panel-in relative"
 
-    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+ style={{
+ width: rpWidth + 'px',
+ minWidth: RP_WIDTH_MIN + 'px',
+ maxWidth: rpMaxWidth + 'px',
+ boxShadow: '-4px 0 12px rgba(0,0,0,0.10)',
+ backgroundColor: 'var(--bg-secondary)',
+ }}
 
-  };
+ >
 
+ {/* v28-resize: visible 6px handle on the left edge */}
+ <div
+ onPointerDown={startResize}
+ title="Drag to resize"
+ aria-label="Resize panel"
+ className="group absolute top-0 bottom-0 left-0 z-10 cursor-col-resize"
+ style={{ width: '6px', marginLeft: '-3px' }}
+ >
+ <div className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2" style={{ width: '1px', backgroundColor: 'var(--border-default)', opacity: 0.6 }} />
+ <div className="absolute top-0 bottom-0 left-0 right-0 opacity-0 group-hover:opacity-100 transition-opacity" style={{ backgroundColor: 'var(--accent)', opacity: 0.18 }} />
+ <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col gap-[3px] opacity-0 group-hover:opacity-100 transition-opacity">
+ <span style={{ width: '2px', height: '2px', borderRadius: '50%', backgroundColor: 'var(--text-tertiary)' }} />
+ <span style={{ width: '2px', height: '2px', borderRadius: '50%', backgroundColor: 'var(--text-tertiary)' }} />
+ <span style={{ width: '2px', height: '2px', borderRadius: '50%', backgroundColor: 'var(--text-tertiary)' }} />
+ </div>
+ </div>
 
+ {/* Panel header */}
 
-  return (
+ <div className="flex items-center justify-between px-4 py-3" style={{ boxShadow: '0 1px 0 var(--border-subtle)' }}>
 
-    <div
+ <div className="flex items-center gap-2 text-sm font-medium" style={{ color: 'var(--text-primary)' }}>
 
-      className="w-[420px] min-w-[320px] max-w-[520px] border-l flex flex-col animate-panel-in"
+ {tab === 'browser' && <><Globe size={16} /> Browser</>}
 
-      style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-secondary)' }}
+ {tab === 'files' && <><FolderOpen size={16} /> Files</>}
 
-    >
+ {tab === 'code' && <><Code2 size={16} /> Code</>}
 
-      {/* Panel header */}
+ </div>
 
-      <div className="flex items-center justify-between border-b px-4 py-3" style={{ borderColor: 'var(--border-subtle)' }}>
+ <button className="btn-ghost p-1.5" onClick={onClose} aria-label="Close panel" title="Close">
 
-        <div className="flex items-center gap-2 text-sm font-medium" style={{ color: 'var(--text-primary)' }}>
+ <X size={16} />
 
-          {tab === 'browser' && <><Globe size={16} /> Browser</>}
+ </button>
 
-          {tab === 'files' && <><FolderOpen size={16} /> Files</>}
+ </div>
 
-          {tab === 'code' && <><Code2 size={16} /> Code</>}
 
-        </div>
 
-        <button className="btn-ghost p-1.5" onClick={onClose} aria-label="Close panel" title="Close">
+ <div className="flex-1 overflow-auto p-4">
 
-          <X size={16} />
+ {/* Browser tab with v28 aspect-ratio selector */}
 
-        </button>
+ {tab === 'browser' && (
 
-      </div>
+ <div className="flex h-full flex-col gap-2">
 
+ <div className="flex items-center gap-2">
 
+ <input
 
-      <div className="flex-1 overflow-auto p-4">
+ value={browserUrl}
 
-        {/* Browser tab */}
+ onChange={(e) => setBrowserUrl(e.target.value)}
 
-        {tab === 'browser' && (
+ placeholder="Enter URL"
 
-          <div className="space-y-3">
+ className="input-field text-xs flex-1"
 
-            <div className="flex items-center gap-2">
+ onKeyDown={(e) => { if (e.key === 'Enter') setBrowserUrl(browserUrl); }}
 
-              <input
+ />
 
-                value={browserUrl}
+ <select
 
-                onChange={(e) => setBrowserUrl(e.target.value)}
+ value={rpRatioId}
 
-                placeholder="Enter URL"
+ onChange={(e) => setRpRatioId(e.target.value)}
 
-                className="input-field text-xs flex-1"
+ className="rounded border px-1 py-1 text-[11px]"
 
-                onKeyDown={(e) => { if (e.key === 'Enter') setBrowserUrl(browserUrl); }}
+ style={{
 
-              />
+ boxShadow: '0 1px 0 var(--border-subtle)',
+ backgroundColor: 'var(--bg-tertiary)',
+ color: 'var(--text-secondary)',
+ }}
 
-              <button
+ title="Aspect ratio"
+ aria-label="Browser aspect ratio"
 
-                className="btn-ghost p-2"
+ >
+ {RP_RATIO_PRESETS.map((r) => (
+ <option key={r.id} value={r.id}>{r.label}</option>
+ ))}
+ </select>
 
-                onClick={() => setBrowserUrl(browserUrl)}
+ <button
 
-                title="Refresh embedded browser"
+ className="btn-ghost p-2"
 
-                aria-label="Refresh embedded browser"
+ onClick={() => setBrowserUrl(browserUrl)}
 
-              >
+ title="Refresh embedded browser"
 
-                <RefreshCcw size={14} />
+ aria-label="Refresh embedded browser"
 
-              </button>
+ >
 
-              <a
+ <RefreshCcw size={14} />
 
-                href={browserUrl}
+ </button>
 
-                target="_blank"
+ <a
 
-                rel="noreferrer"
+ href={browserUrl}
 
-                className="btn-ghost p-2"
+ target="_blank"
 
-                title="Open in new tab"
+ rel="noreferrer"
 
-              >
+ className="btn-ghost p-2"
 
-                <ArrowUpRight size={14} />
+ title="Open in new tab"
 
-              </a>
+ >
 
-            </div>
+ <ArrowUpRight size={14} />
 
-            <div
+ </a>
 
-              className="rounded-xl border overflow-hidden"
+ </div>
 
-              style={{ borderColor: 'var(--border-subtle)', height: 'calc(100vh - 200px)' }}
+ {rpRatioId === 'free' ? (
+ <div
 
-            >
+ className="rounded-xl border overflow-hidden flex-1 min-h-0"
+ style={{ borderColor: 'var(--border-subtle)' }}
 
-              <iframe
+ >
 
-                src={browserUrl}
+ <iframe
 
-                className="w-full h-full border-0"
+ src={browserUrl}
 
-                sandbox="allow-scripts allow-same-origin allow-forms"
+ className="w-full h-full border-0"
 
-                title="Embedded browser"
+ sandbox="allow-scripts allow-same-origin allow-forms"
 
-              />
+ title="Embedded browser"
 
-            </div>
+ style={{ minHeight: 0, minWidth: 0 }}
 
-          </div>
+ />
 
-        )}
+ </div>
+ ) : (
+ <div ref={rpWrapRef} className="flex-1 flex items-center justify-center overflow-auto rounded-xl border" style={{ minHeight: 0, minWidth: 0, borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-secondary)' }}>
+ {rpBox.w > 0 && rpBox.h > 0 ? (
+ <iframe
+ src={browserUrl}
+ title="Embedded browser"
+ sandbox="allow-scripts allow-same-origin allow-forms"
+ style={{ width: rpBox.w + 'px', height: rpBox.h + 'px', backgroundColor: 'var(--bg-primary)', boxShadow: '0 4px 20px rgba(0,0,0,0.25)' }}
+ />
+ ) : (
+ <div className="text-xs" style={{ color: 'var(--text-tertiary)' }}>{rpTargetW} x {rpTargetH}</div>
+ )}
+ </div>
+ )}
+ </div>
 
+ )}
 
 
-        {/* Files tab */}
 
-        {tab === 'files' && (
+ {/* Files tab */}
 
-          <div className="space-y-2">
+ {tab === 'files' && (
 
-            {/* Breadcrumb */}
+ <div className="space-y-2">
 
-            <div className="flex items-center gap-1 mb-3">
+ {/* Breadcrumb */}
 
-              <button className="btn-ghost p-1.5" onClick={() => navigateTo('.')} title="Home" aria-label="Go to workspace root">
+ <div className="flex items-center gap-1 mb-3">
 
-                <Home size={14} />
+ <button className="btn-ghost p-1.5" onClick={() => navigateTo('.')} title="Home" aria-label="Go to workspace root">
 
-              </button>
+ <Home size={14} />
 
-              {currentPath !== '.' && (
+ </button>
 
-                <>
+ {currentPath !== '.' && (
 
-                  <ChevronRight size={12} style={{ color: 'var(--text-tertiary)' }} />
+ <>
 
-                  <button className="btn-ghost p-1 text-xs" onClick={goUp} aria-label="Go up one directory">
+ <ChevronRight size={12} style={{ color: 'var(--text-tertiary)' }} />
 
-                    ..
+ <button className="btn-ghost p-1 text-xs" onClick={goUp} aria-label="Go up one directory">
 
-                  </button>
+ ..
 
-                </>
+ </button>
 
-              )}
+ </>
 
-              <span className="text-xs ml-1 truncate" style={{ color: 'var(--text-tertiary)' }}>
+ )}
 
-                {currentPath}
+ <span className="text-xs ml-1 truncate" style={{ color: 'var(--text-tertiary)' }}>
 
-              </span>
+ {currentPath}
 
-              <button className="btn-ghost p-1.5 ml-auto" onClick={() => loadFiles(currentPath)} title="Refresh file list" aria-label="Refresh file list">
+ </span>
 
-                <RefreshCcw size={14} />
+ <button className="btn-ghost p-1.5 ml-auto" onClick={() => loadFiles(currentPath)} title="Refresh file list" aria-label="Refresh file list">
 
-              </button>
+ <RefreshCcw size={14} />
 
-            </div>
+ </button>
 
+ </div>
 
 
-            {/* File list */}
 
-            {loading ? (
+ {/* File list */}
 
-              <div className="py-8 text-center text-sm" style={{ color: 'var(--text-tertiary)' }}>Loading...</div>
+ {loading ? (
 
-            ) : (
+ <div className="py-8 text-center text-sm" style={{ color: 'var(--text-tertiary)' }}>Loading...</div>
 
-              <div className="space-y-0.5">
+ ) : (
 
-                {files.map((file) => (
+ <div className="space-y-0.5">
 
-                  <button
+ {files.map((file) => (
 
-                    key={file.path}
+ <button
 
-                    className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-left transition-colors duration-100"
+ key={file.path}
 
-                    style={{ color: 'var(--text-secondary)' }}
+ className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-left transition-colors duration-100"
 
-                    onClick={() => file.is_dir ? navigateTo(file.path) : undefined}
+ style={{ color: 'var(--text-secondary)' }}
 
-                    onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--bg-tertiary)'; }}
+ onClick={() => file.is_dir ? navigateTo(file.path) : undefined}
 
-                    onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; }}
+ onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--bg-tertiary)'; }}
 
-                    aria-label={(file.is_dir ? `Open folder ${file.name || "untitled"}` : `File ${file.name || "untitled"}${file.size ? `, ${formatSize(file.size)}` : ""}`) || "File item"}
+ onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; }}
 
-                  >
+ aria-label={(file.is_dir ? `Open folder ${file.name || "untitled"}` : `File ${file.name || "untitled"}${file.size ? `, ${formatSize(file.size)}` : ""}`) || "File item"}
 
-                    {file.is_dir ? (
+ >
 
-                      <FolderOpen size={15} style={{ color: 'var(--accent)' }} />
+ {file.is_dir ? (
 
-                    ) : (
+ <FolderOpen size={15} style={{ color: 'var(--accent)' }} />
 
-                      <File size={15} style={{ color: 'var(--text-tertiary)' }} />
+ ) : (
 
-                    )}
+ <File size={15} style={{ color: 'var(--text-tertiary)' }} />
 
-                    <span className="truncate flex-1">{file.name}</span>
+ )}
 
-                    {!file.is_dir && (
+ <span className="truncate flex-1">{file.name}</span>
 
-                      <span className="text-[11px]" style={{ color: 'var(--text-tertiary)' }}>
+ {!file.is_dir && (
 
-                        {formatSize(file.size)}
+ <span className="text-[11px]" style={{ color: 'var(--text-tertiary)' }}>
 
-                      </span>
+ {formatSize(file.size)}
 
-                    )}
+ </span>
 
-                  </button>
+ )}
 
-                ))}
+ </button>
 
-                {files.length === 0 && (
+ ))}
 
-                  <div className="py-8 text-center text-sm" style={{ color: 'var(--text-tertiary)' }}>
+ {files.length === 0 && (
 
-                    {currentPath === '.' ? 'No files in workspace root.' : 'Empty directory.'}
+ <div className="py-8 text-center text-sm" style={{ color: 'var(--text-tertiary)' }}>
 
-                  </div>
+ {currentPath === '.' ? 'No files in workspace root.' : 'Empty directory.'}
 
-                )}
+ </div>
 
-              </div>
+ )}
 
-            )}
+ </div>
 
-          </div>
+ )}
 
-        )}
+ </div>
 
+ )}
 
 
-        {/* Code tab */}
 
-        {tab === 'code' && (
+ {/* Code tab */}
 
-          <div className="space-y-3">
+ {tab === 'code' && (
 
-            <div className="flex items-center gap-1 text-xs" style={{ color: 'var(--text-tertiary)' }}>
+ <div className="space-y-3">
 
-              <button className="btn-ghost p-1.5" onClick={() => setCodePath('.')} title="Workspace root">
+ <div className="flex items-center gap-1 text-xs" style={{ color: 'var(--text-tertiary)' }}>
 
-                <Home size={13} />
+ <button className="btn-ghost p-1.5" onClick={() => setCodePath('.')} title="Workspace root">
 
-              </button>
+ <Home size={13} />
 
-              <ChevronRight size={11} />
+ </button>
 
-              <span className="truncate">{codePath}</span>
+ <ChevronRight size={11} />
 
-              <button className="btn-ghost p-1.5 ml-auto" onClick={() => loadCodeList(codePath)} title="Refresh">
+ <span className="truncate">{codePath}</span>
 
-                <RefreshCcw size={13} />
+ <button className="btn-ghost p-1.5 ml-auto" onClick={() => loadCodeList(codePath)} title="Refresh">
 
-              </button>
+ <RefreshCcw size={13} />
 
-            </div>
+ </button>
 
-            {codeFile ? (
+ </div>
 
-              <div className="rounded-xl border" style={{ borderColor: 'var(--border-subtle)' }}>
+ {codeFile ? (
 
-                <div className="flex items-center justify-between px-3 py-2 border-b" style={{ borderColor: 'var(--border-subtle)' }}>
+ <div className="rounded-xl border" style={{ borderColor: 'var(--border-subtle)' }}>
 
-                  <div className="flex items-center gap-2 text-xs" style={{ color: 'var(--text-primary)' }}>
+ <div className="flex items-center justify-between px-3 py-2 " style={{ boxShadow: '0 1px 0 var(--border-subtle)' }}>
 
-                    <File size={12} /> {codeFile}
+ <div className="flex items-center gap-2 text-xs" style={{ color: 'var(--text-primary)' }}>
 
-                  </div>
+ <File size={12} /> {codeFile}
 
-                  <button className="btn-ghost p-1 text-[11px]" onClick={() => setCodeFile(null)}>Close</button>
+ </div>
 
-                </div>
+ <button className="btn-ghost p-1 text-[11px]" onClick={() => setCodeFile(null)}>Close</button>
 
-                <pre className="p-3 text-[11px] overflow-auto" style={{ color: 'var(--text-secondary)', backgroundColor: 'rgba(0,0,0,0.25)', maxHeight: 320, whiteSpace: 'pre-wrap' }}>
+ </div>
 
-                  {codeLoading ? 'Loading...' : codeContent}
+ <pre className="p-3 text-[11px] overflow-auto" style={{ color: 'var(--text-secondary)', backgroundColor: 'rgba(0,0,0,0.25)', maxHeight: 320, whiteSpace: 'pre-wrap' }}>
 
-                </pre>
+ {codeLoading ? 'Loading...' : codeContent}
 
-              </div>
+ </pre>
 
-            ) : (
+ </div>
 
-              <div className="space-y-0.5">
+ ) : (
 
-                {codeFiles.map((f) => (
+ <div className="space-y-0.5">
 
-                  <button
+ {codeFiles.map((f) => (
 
-                    key={f.path}
+ <button
 
-                    onClick={() => f.is_dir ? setCodePath(f.path) : openCodeFile(f.path)}
+ key={f.path}
 
-                    className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-left"
+ onClick={() => f.is_dir ? setCodePath(f.path) : openCodeFile(f.path)}
 
-                    style={{ color: 'var(--text-secondary)' }}
+ className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-left"
 
-                    onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--bg-tertiary)'; }}
+ style={{ color: 'var(--text-secondary)' }}
 
-                    onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; }}
+ onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--bg-tertiary)'; }}
 
-                  >
+ onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; }}
 
-                    {f.is_dir ? <FolderOpen size={14} style={{ color: 'var(--accent)' }} /> : <File size={14} style={{ color: 'var(--text-tertiary)' }} />}
+ >
 
-                    <span className="truncate flex-1">{f.name}</span>
+ {f.is_dir ? <FolderOpen size={14} style={{ color: 'var(--accent)' }} /> : <File size={14} style={{ color: 'var(--text-tertiary)' }} />}
 
-                  </button>
+ <span className="truncate flex-1">{f.name}</span>
 
-                ))}
+ </button>
 
-                {codeFiles.length === 0 && (
+ ))}
 
-                  <div className="py-6 text-center text-xs" style={{ color: 'var(--text-tertiary)' }}>
+ {codeFiles.length === 0 && (
 
-                    Empty workspace. Drop files in <code>backend/workspace</code>.
+ <div className="py-6 text-center text-xs" style={{ color: 'var(--text-tertiary)' }}>
 
-                  </div>
+ Empty workspace. Drop files in <code>backend/workspace</code>.
 
-                )}
+ </div>
 
-              </div>
+ )}
 
-            )}
+ </div>
 
-          </div>
-        )}
+ )}
 
-        {/* Terminal tab (v13) */}
-        {tab === 'terminal' && (
-          <div className="space-y-2 font-mono text-xs" style={{ color: 'var(--text-primary)' }}>
-            <div className="flex items-center gap-2 text-[11px] uppercase tracking-wider" style={{ color: 'var(--text-tertiary)' }}>
-              <TerminalSquare size={12} /> Terminal
-            </div>
-            <pre className="rounded-xl border p-3" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'rgba(0,0,0,0.3)', color: '#10b981', minHeight: 240 }}>{`$ zcode@workspace:~$ ls -la
+ </div>
+ )}
+
+ {/* Terminal tab (v13) */}
+ {tab === 'terminal' && (
+ <div className="space-y-2 font-mono text-xs" style={{ color: 'var(--text-primary)' }}>
+ <div className="flex items-center gap-2 text-[11px] uppercase tracking-wider" style={{ color: 'var(--text-tertiary)' }}>
+ <TerminalSquare size={12} /> Terminal
+ </div>
+ <pre className="rounded-xl border p-3" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'rgba(0,0,0,0.3)', color: '#10b981', minHeight: 240 }}>{`$ zcode@workspace:~$ ls -la
 total 8
-drwxr-xr-x  3 zcode zcode  96 Jun 15 10:30 .
-drwxr-xr-x  8 zcode zcode 256 Jun 15 10:30 ..
--rw-r--r--  1 zcode zcode  18 Jun 15 10:30 README.md
+drwxr-xr-x 3 zcode zcode 96 Jun 15 10:30 .
+drwxr-xr-x 8 zcode zcode 256 Jun 15 10:30 ..
+-rw-r--r-- 1 zcode zcode 18 Jun 15 10:30 README.md
 $ _`}</pre>
-            <p className="text-[11px]" style={{ color: 'var(--text-tertiary)' }}>
-              v13: this is a placeholder. The full Computer-Use terminal lands with the v14 sandbox.
-            </p>
-          </div>
-        )}
+ <p className="text-[11px]" style={{ color: 'var(--text-tertiary)' }}>
+ v13: this is a placeholder. The full Computer-Use terminal lands with the v14 sandbox.
+ </p>
+ </div>
+ )}
 
-        {/* Side Chat tab (v13) */}
-        {tab === 'sidechat' && (
-          <div className="space-y-3" data-testid="sidechat-panel">
-            <div className="flex items-center gap-2 text-[11px] uppercase tracking-wider" style={{ color: 'var(--text-tertiary)' }}>
-              <MessageSquare size={12} /> Side chat
-            </div>
-            <div className="rounded-xl border p-3 text-sm" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-tertiary)', color: 'var(--text-secondary)' }}>
-              Use side chat to keep a quick scratchpad conversation that runs alongside the main task.
-              v13 placeholder.
-            </div>
-          </div>
-        )}
+ {/* Side Chat tab (v13) */}
+ {tab === 'sidechat' && (
+ <div className="space-y-3" data-testid="sidechat-panel">
+ <div className="flex items-center gap-2 text-[11px] uppercase tracking-wider" style={{ color: 'var(--text-tertiary)' }}>
+ <MessageSquare size={12} /> Side chat
+ </div>
+ <div className="rounded-xl border p-3 text-sm" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-tertiary)', color: 'var(--text-secondary)' }}>
+ Use side chat to keep a quick scratchpad conversation that runs alongside the main task.
+ v13 placeholder.
+ </div>
+ </div>
+ )}
 
-      </div>
+ </div>
 
-    </div>
+ </div>
 
-  );
+ );
 
 };

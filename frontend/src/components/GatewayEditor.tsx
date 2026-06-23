@@ -137,7 +137,7 @@ export const GatewayEditor: React.FC<Props> = ({ isAdmin }) => {
               </thead>
               <tbody>
                 {keywords.map((k) => (
-                  <tr key={k.id} className="border-t" style={{ borderColor: 'var(--border-subtle)' }}>
+                  <tr key={k.id} className="" style={{ boxShadow: '0 1px 0 var(--border-subtle)' }}>
                     <td className="py-1 font-medium">{k.name}</td>
                     <td className="max-w-[200px] truncate" title={k.patterns.join(', ')}>{k.patterns.join(', ')}</td>
                     <td>{k.action}{k.intercept ? '' : ' (audit-only)'}{!k.enabled ? ' · disabled' : ''}</td>
@@ -216,7 +216,7 @@ export const GatewayEditor: React.FC<Props> = ({ isAdmin }) => {
               </thead>
               <tbody>
                 {detections.map((d) => (
-                  <tr key={d.id} className="border-t" style={{ borderColor: 'var(--border-subtle)' }}>
+                  <tr key={d.id} className="" style={{ boxShadow: '0 1px 0 var(--border-subtle)' }}>
                     <td className="py-1">{d.created_at ? new Date(d.created_at).toLocaleString() : ''}</td>
                     <td>{d.keyword_name}</td>
                     <td>{d.detection_type}</td>

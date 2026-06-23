@@ -178,13 +178,13 @@ export const Layout: React.FC<LayoutProps> = ({ children, user }) => {
         <aside
           className={
             (isNarrow
-              ? `fixed inset-y-0 left-0 z-40 w-64 transform border-r transition-transform duration-200 ease-in-out ${
+              ? `fixed inset-y-0 left-0 z-40 w-64 transform shadow-[2px_0_8px_rgba(0,0,0,0.08)] transition-transform duration-200 ease-in-out ${
                   drawerOpen ? 'translate-x-0' : '-translate-x-full'
                 }`
-              : `flex flex-col border-r transition-[width] duration-200 ease-in-out ${collapsed ? 'w-16' : 'w-60'}`
+              : `flex flex-col shadow-[2px_0_8px_rgba(0,0,0,0.08)] transition-[width] duration-200 ease-in-out ${collapsed ? 'w-16' : 'w-60'}`
             ) + ' flex flex-col'
           }
-          style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-secondary)' }}
+          style={{ backgroundColor: 'var(--bg-secondary)' }}
           aria-hidden={isNarrow && !drawerOpen}
         >
           {/* Logo area */}
@@ -295,7 +295,7 @@ export const Layout: React.FC<LayoutProps> = ({ children, user }) => {
           </div>
 
           {/* User area */}
-          <div className="border-t p-3" style={{ borderColor: 'var(--border-subtle)' }}>
+          <div className="p-3 shadow-[0_-1px_4px_rgba(0,0,0,0.05)]">
             {user ? (
               <div className="flex items-center gap-3">
                 <div

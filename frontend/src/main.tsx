@@ -73,11 +73,21 @@ const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) =
     })();
     return () => { cancelled = true; };
   }, [token]);
-  // v5-N1-bis fix: the 401 handler in the useEffect above does a hard
-  // window.location.replace('/login'), so we don't need any soft-redirect
-  // here. Keep the null-returns so the (briefly) broken subtree does
-  // not flash protected content to the user.
-  if (!token) return null;
+  // v22-desktop-fix: when the user has no token at all (just opened the
+  // app for the first time, or hit "/" in the address bar), we used to
+  // return null and the page was blank. Now we hard-redirect to /login
+  // so the operator always sees the login form first.
+  // The 401-in-useEffect handler above already does the same redirect
+  // when the token is bad, so this only fires for "no token at all".
+  if (!token) {
+    // Use replace so the back button doesn't go back to "/".
+    // The path we want to land on is the current location; preserve it
+    // as ?next= so /login can return here after auth.
+    const here = window.location.pathname + window.location.search;
+    const next = here && here !== "/" ? `?next=${encodeURIComponent(here)}` : "";
+    window.location.replace("/login" + next);
+    return null;
+  }
   if (state === 'expired') return null;
   return <>{children}</>;
 };

@@ -6,9 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Z-code</title>
     <script>try{document.documentElement.setAttribute("data-zcode-lang",(localStorage.getItem("zcode.lang")||"en"))}catch(e){}</script>
+  <script>try{var _t=localStorage.getItem("zcode.theme");if(!_t){document.documentElement.setAttribute("data-theme","dark");document.documentElement.style.backgroundColor="#0a0a0a";document.documentElement.style.color="#ececec";}else{document.documentElement.setAttribute("data-theme",_t);}}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
   </head>
   <body>
     <div id="root"></div>
+    <script>try{var t=localStorage.getItem("token");if(!t&&location.pathname!=="/login"&&location.pathname!=="/register"){var h=location.pathname+location.search;var n=h&&h!=="/"?"?next="+encodeURIComponent(h):"";location.replace("/login"+n);}}catch(e){}</script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
